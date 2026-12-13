@@ -1,0 +1,4009 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#030307">
+<title>Гармония сна - каталог матрасов</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#030307;
+  --panel:rgba(16,16,22,0.72);
+  --border:rgba(255,255,255,0.10);
+  --text:#ffffff;
+  --muted:#8a8a93;
+  --accent:#ffffff;
+  --accent-2:#d1d1d1;
+  --accent-3:#999999;
+  --accent-glow:rgba(255,255,255,0.28);
+  --font:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --r-lg:28px;
+  --r-md:18px;
+  --r-sm:14px;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --ease-spring:cubic-bezier(.34,1.4,.5,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:var(--font);-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.5;min-height:100vh;position:relative}
+button,input,textarea,select{font-family:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+::selection{background:var(--accent-2);color:#050510}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:4px}
+::-webkit-scrollbar-thumb:hover{background:rgba(220,220,220,.5)}
+
+.scroll-progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:1000;pointer-events:none;contain:strict}
+.scroll-progress-bar{
+  height:100%;width:0;
+  background:linear-gradient(90deg,transparent,#fff,var(--accent-2),transparent);
+  box-shadow:0 0 14px rgba(235,235,235,.75),0 0 30px rgba(190,190,190,.4);
+  transition:width .08s linear;border-radius:0 2px 2px 0;
+  will-change:width;
+}
+
+.cursor-glow{
+  position:fixed;width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(140,140,225,.12) 0%,rgba(120,110,220,.04) 40%,transparent 65%);
+  pointer-events:none;z-index:1;transform:translate(-50%,-50%);
+  left:-1000px;top:-1000px;mix-blend-mode:screen;will-change:transform;
+  opacity:0;transition:opacity .5s;
+}
+body:hover .cursor-glow{opacity:1}
+@media (max-width:900px){.cursor-glow{display:none}}
+
+#bg-layer{
+  position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 0%,#08080f 0%,#04040a 55%,#020205 100%);
+  isolation:isolate;
+  contain:strict;
+}
+.bg-flow{
+  position:absolute;inset:-30%;
+  background:
+    radial-gradient(circle at 22% 28%, rgba(70,85,180,.22) 0%, rgba(70,85,180,0) 45%),
+    radial-gradient(circle at 78% 22%, rgba(110,70,180,.18) 0%, rgba(110,70,180,0) 45%),
+    radial-gradient(circle at 68% 78%, rgba(55,105,180,.16) 0%, rgba(55,105,180,0) 45%),
+    radial-gradient(circle at 28% 82%, rgba(60,90,160,.18) 0%, rgba(60,90,160,0) 45%);
+  filter:blur(70px);
+  animation:flowDrift 38s ease-in-out infinite alternate;
+  will-change:transform;
+  transform:translateZ(0);
+}
+@keyframes flowDrift{
+  0%{transform:translate3d(0,0,0) scale(1)}
+  33%{transform:translate3d(2%,-1.5%,0) scale(1.05)}
+  66%{transform:translate3d(-2%,2%,0) scale(1.02)}
+  100%{transform:translate3d(-1%,1%,0) scale(1.06)}
+}
+.bg-conic{
+  position:absolute;top:50%;left:50%;width:160vmax;height:160vmax;
+  transform:translate3d(-50%,-50%,0);
+  background:conic-gradient(from 0deg,
+    rgba(70,90,180,.10),
+    rgba(110,70,175,.08),
+    rgba(65,120,180,.10),
+    rgba(130,85,180,.08),
+    rgba(70,90,180,.10));
+  filter:blur(110px);
+  animation:conicSpin 90s linear infinite;opacity:.85;
+  mix-blend-mode:screen;will-change:transform;
+  transform-origin:center;
+}
+@keyframes conicSpin{from{transform:translate3d(-50%,-50%,0) rotate(0deg)}to{transform:translate3d(-50%,-50%,0) rotate(360deg)}}
+.bg-topglow{
+  position:absolute;top:-10%;left:50%;transform:translate3d(-50%,0,0);
+  width:min(1200px,120vw);height:55vh;
+  background:radial-gradient(ellipse at top,rgba(150,160,230,.08) 0%,transparent 65%);
+  pointer-events:none;
+}
+.bg-orb{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;mix-blend-mode:screen;will-change:transform;transform:translateZ(0)}
+.bg-orb.o1{width:520px;height:520px;top:8%;left:6%;background:radial-gradient(circle,rgba(95,120,220,.22),transparent 70%);animation:orbFloat1 26s ease-in-out infinite alternate}
+.bg-orb.o2{width:420px;height:420px;top:55%;right:8%;background:radial-gradient(circle,rgba(140,90,220,.18),transparent 70%);animation:orbFloat2 32s ease-in-out infinite alternate}
+.bg-orb.o3{width:380px;height:380px;bottom:-5%;left:38%;background:radial-gradient(circle,rgba(70,140,220,.16),transparent 70%);animation:orbFloat3 29s ease-in-out infinite alternate}
+@keyframes orbFloat1{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(140px,80px,0) scale(1.15)}}
+@keyframes orbFloat2{0%{transform:translate3d(0,0,0) scale(1.05)}100%{transform:translate3d(-120px,-90px,0) scale(.95)}}
+@keyframes orbFloat3{0%{transform:translate3d(0,0,0) scale(.95)}100%{transform:translate3d(60px,-110px,0) scale(1.1)}}
+.bg-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(220,220,220,.02) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(220,220,220,.02) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(ellipse 60% 50% at 50% 40%,#000 10%,transparent 70%);
+  -webkit-mask-image:radial-gradient(ellipse 60% 50% at 50% 40%,#000 10%,transparent 70%);
+}
+.bg-vignette{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 85% 80% at 50% 45%,transparent 0%,rgba(0,0,0,.5) 65%,rgba(0,0,0,.9) 100%);
+}
+.bg-noise{
+  position:absolute;inset:0;opacity:.04;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+.bg-stars{
+  position:absolute;inset:0;
+  background-image:
+    radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,.5), transparent),
+    radial-gradient(1px 1px at 70% 15%, rgba(255,255,255,.35), transparent),
+    radial-gradient(1.5px 1.5px at 45% 65%, rgba(220,220,220,.4), transparent),
+    radial-gradient(1px 1px at 85% 80%, rgba(255,255,255,.3), transparent),
+    radial-gradient(1px 1px at 12% 78%, rgba(220,220,255,.45), transparent),
+    radial-gradient(1.5px 1.5px at 60% 40%, rgba(255,255,255,.3), transparent);
+  background-size:100% 100%;
+  opacity:.6;
+}
+@media (prefers-reduced-motion:reduce){
+  .bg-flow,.bg-conic,.bg-orb,.bg-grid{animation:none}
+}
+
+.float-icons{position:fixed;inset:0;z-index:1;pointer-events:none;display:none}
+.float-icons{display:block}
+.f-icon{
+  position:absolute;top:var(--y,20%);z-index:var(--z,1);will-change:transform,opacity;
+  transition:transform 1.05s cubic-bezier(.34,1.4,.5,1),opacity .8s var(--ease);
+  transition-delay:var(--exit-delay,0s);pointer-events:none;
+}
+.f-icon[data-side="left"]{left:var(--x,-30px)}
+.f-icon[data-side="right"]{right:var(--x,-30px)}
+body:not(.home-page) .f-icon{opacity:0}
+body:not(.home-page) .f-icon[data-side="left"]{transform:translate(-220%,-40px) scale(.55)}
+body:not(.home-page) .f-icon[data-side="right"]{transform:translate(220%,40px) scale(.55)}
+.f-icon-parallax{will-change:transform}
+.f-icon-float{animation:var(--anim,iconFloatA) var(--dur,9s) ease-in-out infinite;animation-delay:var(--delay,0s);will-change:transform}
+@keyframes iconFloatA{0%,100%{transform:rotate(var(--rot,0deg)) translate(0,0)}25%{transform:rotate(calc(var(--rot,0deg) + 2deg)) translate(6px,-12px)}50%{transform:rotate(var(--rot,0deg)) translate(-4px,-18px)}75%{transform:rotate(calc(var(--rot,0deg) - 2deg)) translate(8px,-8px)}}
+@keyframes iconFloatB{0%,100%{transform:rotate(var(--rot,0deg)) translate(0,0) scale(1)}33%{transform:rotate(calc(var(--rot,0deg) + 3deg)) translate(-10px,-16px) scale(1.04)}66%{transform:rotate(calc(var(--rot,0deg) - 1.5deg)) translate(6px,-6px) scale(.98)}}
+@keyframes iconFloatC{0%,100%{transform:rotate(var(--rot,0deg)) translate(0,0)}20%{transform:rotate(calc(var(--rot,0deg) - 3deg)) translate(4px,-6px)}50%{transform:rotate(calc(var(--rot,0deg) + 1.5deg)) translate(-8px,-16px)}80%{transform:rotate(calc(var(--rot,0deg) - 2deg)) translate(5px,-10px)}}
+@keyframes iconFloatD{0%,100%{transform:rotate(var(--rot,0deg)) translate(0,0)}40%{transform:rotate(calc(var(--rot,0deg) + 4deg)) translate(12px,-10px)}75%{transform:rotate(calc(var(--rot,0deg) - 2deg)) translate(-6px,-20px)}}
+@keyframes iconFloatE{0%,100%{transform:rotate(var(--rot,0deg)) translate(0,0) scale(1)}25%{transform:rotate(calc(var(--rot,0deg) - 2deg)) translate(-6px,-14px) scale(1.03)}60%{transform:rotate(calc(var(--rot,0deg) + 3deg)) translate(8px,-4px) scale(.97)}}
+@keyframes iconFloatF{0%,100%{transform:rotate(var(--rot,0deg)) translate(0,0)}30%{transform:rotate(calc(var(--rot,0deg) + 3deg)) translate(-8px,-18px)}65%{transform:rotate(calc(var(--rot,0deg) - 2deg)) translate(10px,-6px)}}
+.f-icon-card{
+  position:relative;width:var(--size,160px);height:var(--size,160px);
+  border-radius:calc(var(--size,160px) * 0.22);
+  background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.015));
+  border:1px solid rgba(255,255,255,.15);
+  backdrop-filter:blur(20px) saturate(180%);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);
+  display:flex;align-items:center;justify-content:center;pointer-events:auto;cursor:pointer;
+  transition:transform .7s cubic-bezier(.34,1.4,.5,1),border-color .5s,background .5s,filter .5s;
+  filter:drop-shadow(0 24px 45px rgba(0,0,0,.60)) drop-shadow(0 0 30px rgba(190,190,190,.16));
+  will-change:transform,filter;
+}
+.f-icon[data-side="left"] .f-icon-card{
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.10) 10%,rgba(0,0,0,.45) 28%,#000 46%,#000 100%);
+  mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.10) 10%,rgba(0,0,0,.45) 28%,#000 46%,#000 100%);
+}
+.f-icon[data-side="right"] .f-icon-card{
+  -webkit-mask-image:linear-gradient(to left,transparent 0%,rgba(0,0,0,.10) 10%,rgba(0,0,0,.45) 28%,#000 46%,#000 100%);
+  mask-image:linear-gradient(to left,transparent 0%,rgba(0,0,0,.10) 10%,rgba(0,0,0,.45) 28%,#000 46%,#000 100%);
+}
+.f-icon-card::before{
+  content:'';position:absolute;inset:0;border-radius:inherit;
+  background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.22),transparent 62%);
+  opacity:.55;pointer-events:none;transition:opacity .5s;
+}
+.f-icon-card::after{
+  content:'';position:absolute;inset:-1px;border-radius:inherit;
+  background:linear-gradient(135deg,rgba(255,255,255,.38),transparent 40%,transparent 60%,rgba(210,210,210,.28));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;padding:1px;pointer-events:none;opacity:.65;transition:opacity .5s;
+}
+.f-icon-card svg{
+  width:calc(var(--size,160px) * 0.38);height:calc(var(--size,160px) * 0.38);
+  color:#fff;opacity:.85;position:relative;z-index:1;
+  transition:opacity .5s,filter .5s,transform .6s cubic-bezier(.34,1.4,.5,1);
+}
+.f-icon-card:hover{
+  transform:scale(1.10) rotate(-2deg);border-color:rgba(255,255,255,.55);
+  background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,.05));
+  filter:drop-shadow(0 32px 60px rgba(0,0,0,.78)) drop-shadow(0 0 55px rgba(210,210,210,.55));
+}
+.f-icon-card:hover::before{opacity:1}
+.f-icon-card:hover::after{opacity:1}
+.f-icon-card:hover svg{opacity:1;filter:drop-shadow(0 0 16px rgba(255,255,255,.8));transform:scale(1.06)}
+@media (max-width:1279px){
+  .f-icon-card{width:calc(var(--size,160px) * 0.55);height:calc(var(--size,160px) * 0.55);border-radius:calc(var(--size,160px) * 0.13)}
+  .f-icon-card svg{width:calc(var(--size,160px) * 0.21);height:calc(var(--size,160px) * 0.21)}
+}
+@media (prefers-reduced-motion:reduce){.f-icon-float{animation:none}}
+
+#intro{
+  position:fixed;inset:0;z-index:9999;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 0%,#08080f 0%,#04040a 55%,#020205 100%);
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  transition:opacity .9s var(--ease),filter .9s var(--ease);
+}
+#intro.fade-out{opacity:0;filter:blur(20px) scale(1.08);pointer-events:none}
+.intro-content{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.intro-logo{
+  width:120px;height:120px;border-radius:28px;
+  display:flex;justify-content:center;align-items:center;
+  background:#fff;color:#0a0a14;font-weight:800;font-size:52px;letter-spacing:-4px;
+  box-shadow:0 0 80px rgba(255,255,255,.6),0 0 160px rgba(160,140,255,.45);
+  animation:logoIn .9s var(--ease) both;
+  position:relative;
+}
+@keyframes logoIn{0%{opacity:0;transform:scale(.5) rotate(-12deg);filter:blur(20px)}100%{opacity:1;transform:none;filter:none}}
+.intro-logo::after{content:'';position:absolute;inset:-14px;border-radius:38px;border:1px solid rgba(255,255,255,.4);animation:ringSpin 8s linear infinite}
+.intro-logo::before{content:'';position:absolute;inset:-28px;border-radius:48px;border:1px solid rgba(210,210,210,.2);animation:ringSpin 14s linear infinite reverse}
+.intro-title{margin-top:28px;font-size:20px;font-weight:800;letter-spacing:10px;color:#fff;text-transform:uppercase;animation:fadeInFlicker 1.8s ease forwards}
+.intro-sub{margin-top:10px;font-size:10px;letter-spacing:5px;color:#7a7a85;text-transform:uppercase;opacity:0;animation:fadeIn 1s ease 1.4s forwards}
+#flash{position:fixed;inset:0;background:#fff;z-index:10000;opacity:0;pointer-events:none;transition:opacity .5s ease-out}
+
+header{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:16px 24px;display:flex;justify-content:space-between;align-items:center;
+  transition:padding .4s var(--ease);
+}
+header::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(2,2,5,.92) 0,rgba(2,2,5,.5) 60%,transparent 100%);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  mask-image:linear-gradient(180deg,#000 0,#000 60%,transparent 100%);
+  -webkit-mask-image:linear-gradient(180deg,#000 0,#000 60%,transparent 100%);
+  z-index:-1;pointer-events:none;
+}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:4px;font-size:14px;cursor:pointer;user-select:none;transition:letter-spacing .4s var(--ease)}
+.logo:hover{letter-spacing:5.5px}
+.logo-mark{
+  width:34px;height:34px;border-radius:10px;background:#fff;color:#0a0a14;
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;letter-spacing:-1px;flex-shrink:0;
+  transition:transform .5s var(--ease-spring),box-shadow .4s;
+  box-shadow:0 0 0 rgba(255,255,255,0);
+}
+.logo:hover .logo-mark{transform:rotate(-8deg) scale(1.08);box-shadow:0 0 24px rgba(255,255,255,.55)}
+.logo .brand-name{color:#fff;letter-spacing:3px}
+
+.btn{
+  position:relative;padding:16px 26px;border-radius:var(--r-md);border:1px solid transparent;
+  font-size:13px;font-weight:800;
+  transition:transform .45s var(--ease),box-shadow .45s var(--ease),background .35s var(--ease),border-color .35s var(--ease),color .35s var(--ease),letter-spacing .4s var(--ease);
+  text-transform:uppercase;letter-spacing:1.5px;
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  overflow:hidden;z-index:2;color:inherit;text-decoration:none;white-space:nowrap;will-change:transform;background:transparent;
+}
+.btn:hover{letter-spacing:2px}
+.btn:active{transform:scale(.96)}
+.btn-primary{background:#fff;color:#050510;box-shadow:0 0 25px rgba(255,255,255,.22),0 8px 24px rgba(0,0,0,.4)}
+.btn-primary::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(120deg,transparent 25%,rgba(220,220,220,.35) 50%,transparent 75%);
+  transform:translateX(-120%);transition:transform .9s var(--ease);pointer-events:none;
+}
+.btn-primary:hover::before{transform:translateX(120%)}
+.btn-primary:hover{box-shadow:0 0 40px rgba(235,235,235,.55),0 12px 32px rgba(0,0,0,.5)}
+.btn-ghost{background:rgba(255,255,255,.04);color:#fff;border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(10px)}
+.btn-ghost::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(220,220,220,.22),transparent 60%);
+  opacity:0;transition:opacity .5s;pointer-events:none;
+}
+.btn-ghost:hover{background:rgba(220,220,220,.08);border-color:rgba(235,235,235,.5);transform:translateY(-2px);box-shadow:0 12px 32px rgba(0,0,0,.4),0 0 30px rgba(190,190,190,.15)}
+.btn-ghost:hover::before{opacity:1}
+.btn svg{flex-shrink:0;transition:transform .4s var(--ease)}
+.btn:hover svg{transform:translateX(3px)}
+
+main{position:relative;z-index:2}
+.page{display:none;padding:120px 24px 170px;max-width:1280px;margin:0 auto;min-height:100vh}
+.page.active{display:block;animation:pageIn .6s var(--ease)}
+@keyframes pageIn{from{opacity:0;transform:translate3d(0,18px,0)}to{opacity:1;transform:none}}
+
+.reveal{
+  opacity:0;transform:translate3d(0,18px,0);
+  transition:opacity .7s var(--ease),transform .7s var(--ease);
+  will-change:opacity,transform;
+}
+.reveal.in{opacity:1;transform:none}
+
+.section-head{text-align:center;margin-bottom:56px}
+.section-label{
+  display:inline-block;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+  color:#c8c8d2;padding:6px 16px;border-radius:20px;
+  background:rgba(220,220,220,.08);border:1px solid rgba(235,235,235,.20);margin-bottom:20px;
+  backdrop-filter:blur(10px);transition:all .4s var(--ease);
+}
+.section-label:hover{color:#fff;border-color:rgba(235,235,235,.5);letter-spacing:4px}
+.section-title{
+  display:block;font-size:clamp(28px,4.2vw,54px);font-weight:800;letter-spacing:-.04em;line-height:1.12;
+  background:linear-gradient(120deg,#fff 0%,#fff 30%,#d1d1d1 50%,#fff 70%,#fff 100%);
+  background-size:250% 100%;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  position:relative;padding-top:2px;animation:titleShine 8s ease-in-out infinite;
+  will-change:background-position;
+}
+@keyframes titleShine{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
+.section-sub{font-size:15px;color:var(--muted);margin-top:14px;max-width:620px;margin-left:auto;margin-right:auto}
+
+#page-home{padding-top:150px;text-align:center}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:10px;padding:10px 20px;border-radius:20px;
+  background:rgba(220,220,220,.06);border:1px solid rgba(235,235,235,.22);
+  font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#e6e6f0;
+  margin-bottom:28px;backdrop-filter:blur(10px);position:relative;
+}
+.hero-badge::before{
+  content:'';position:absolute;inset:-1px;border-radius:inherit;
+  background:linear-gradient(120deg,transparent 30%,rgba(235,235,235,.5) 50%,transparent 70%);
+  background-size:250% 100%;animation:badgeShine 5s linear infinite;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;padding:1px;pointer-events:none;
+}
+@keyframes badgeShine{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+.hero-h1{
+  font-size:clamp(40px,7.5vw,96px);font-weight:800;letter-spacing:-3.5px;line-height:1.02;color:#fff;
+  position:relative;display:block;
+}
+.hero-h1 .line{display:block;padding:0 .1em}
+.hero-h1 .line>span{
+  display:inline-block;
+  animation:heroLetter .8s var(--ease) both;
+  will-change:transform,opacity;
+}
+.hero-h1 .line:nth-child(1)>span{animation-delay:calc(.04s * var(--i, 0))}
+.hero-h1 .line:nth-child(2)>span{animation-delay:calc(.04s * var(--i, 0) + .18s)}
+@keyframes heroLetter{from{opacity:0;transform:translate3d(0,105%,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+.hero-h1 .accent{
+  background:linear-gradient(120deg,#fff 0%,#d1d1d1 50%,#fff 100%);
+  background-size:200% 100%;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  animation:accentGradient 6s ease-in-out infinite,heroLetter .8s var(--ease) .18s both;
+  position:relative;display:inline-block;will-change:background-position,transform,opacity;
+}
+.hero-h1 .accent::after{
+  content:'';position:absolute;inset:-10px -30px;
+  background:radial-gradient(ellipse at center,rgba(210,210,210,.28) 0%,transparent 65%);
+  filter:blur(22px);z-index:-1;
+}
+@keyframes accentGradient{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
+
+.hero-cta{display:flex;gap:14px;justify-content:center;margin-top:44px;flex-wrap:wrap;padding:0 10px}
+.hero-cta .btn{min-width:220px;flex:0 1 auto}
+
+.hero-stats{
+  display:flex;justify-content:center;gap:56px;margin-top:72px;flex-wrap:wrap;padding:32px;border-radius:24px;
+  background:rgba(220,220,220,.03);border:1px solid rgba(235,235,235,.10);
+  backdrop-filter:blur(10px);position:relative;overflow:hidden;
+}
+.hero-stats::before{
+  content:'';position:absolute;top:0;left:20%;right:20%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(235,235,235,.7),transparent);
+  animation:statLine 6s ease-in-out infinite;
+}
+@keyframes statLine{0%,100%{left:30%;right:30%;opacity:.5}50%{left:5%;right:5%;opacity:1}}
+.stat{text-align:center;min-width:80px;transition:transform .4s var(--ease)}
+.stat:hover{transform:translateY(-3px)}
+.stat b{
+  display:block;font-size:clamp(28px,3.2vw,44px);font-weight:800;letter-spacing:-1.5px;
+  background:linear-gradient(180deg,#fff,#7a7a95);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  font-variant-numeric:tabular-nums;
+}
+.stat span{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:2px;font-weight:600;margin-top:6px}
+
+.hero-visual{
+  position:relative;margin-top:56px;height:min(600px,62vw);max-width:960px;margin-left:auto;margin-right:auto;
+  border-radius:32px;overflow:hidden;
+  background:linear-gradient(155deg,rgba(75,75,75,.30),rgba(15,18,30,.7) 60%,rgba(6,8,14,.9));
+  border:1px solid rgba(235,235,235,.16);
+  box-shadow:0 40px 100px rgba(0,0,0,.65),inset 0 1px 0 rgba(235,235,235,.12),0 0 80px rgba(190,190,190,.10);
+}
+.hero-visual::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(220,220,220,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(220,220,220,.05) 1px,transparent 1px);
+  background-size:52px 52px;
+  mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,#000 10%,transparent 80%);
+  -webkit-mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,#000 10%,transparent 80%);
+}
+.hero-visual canvas{width:100%;height:100%;display:block;position:relative;z-index:1}
+.hero-visual-tag{
+  position:absolute;top:18px;left:18px;z-index:3;
+  display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:20px;
+  background:rgba(8,10,20,.75);border:1px solid rgba(235,235,235,.28);
+  font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#e0dcff;
+  backdrop-filter:blur(10px);
+}
+
+.ticker{
+  margin-top:56px;display:flex;overflow:hidden;
+  background:rgba(220,220,220,.03);border-top:1px solid rgba(235,235,235,.10);border-bottom:1px solid rgba(235,235,235,.10);
+  padding:16px 0;color:#a9a9b6;font-size:10px;font-weight:800;letter-spacing:.14em;white-space:nowrap;
+}
+.ticker-track{display:flex;gap:60px;flex:none;padding-right:60px;animation:marquee 34s linear infinite;will-change:transform}
+.ticker-track span{display:inline-flex;align-items:center;gap:10px}
+.ticker-track span b{color:#fff;font-weight:900}
+.ticker:hover .ticker-track{animation-play-state:paused}
+@keyframes marquee{to{transform:translate3d(-100%,0,0)}}
+
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;counter-reset:step}
+.step{
+  padding:28px;border-radius:24px;
+  background:rgba(220,220,220,.025);border:1px solid rgba(235,235,235,.10);
+  position:relative;transition:transform .5s var(--ease),border-color .4s,background .4s,box-shadow .5s;
+  backdrop-filter:blur(10px);overflow:hidden;will-change:transform;
+}
+.step::before{
+  counter-increment:step;content:counter(step,decimal-leading-zero);
+  position:absolute;top:20px;right:24px;font-size:38px;font-weight:800;
+  color:rgba(235,235,235,.12);letter-spacing:-2px;
+  transition:color .4s,transform .5s var(--ease);
+}
+.step:hover{border-color:rgba(235,235,235,.4);transform:translateY(-6px);background:rgba(220,220,220,.06);box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 40px rgba(190,190,190,.10)}
+.step:hover::before{color:rgba(235,235,235,.35);transform:scale(1.15) rotate(-4deg)}
+.step h4{font-size:16px;font-weight:800;margin-bottom:8px;letter-spacing:-.3px}
+.step p{font-size:13px;color:var(--muted);line-height:1.6}
+
+.catalog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.cat-card{
+  position:relative;padding:24px;border-radius:24px;
+  background:linear-gradient(160deg,rgba(220,220,220,.05),rgba(255,255,255,.012));
+  border:1px solid rgba(235,235,235,.10);cursor:pointer;overflow:hidden;
+  transition:transform .55s var(--ease),border-color .5s,box-shadow .55s,background .5s;
+  backdrop-filter:blur(12px);will-change:transform;
+}
+.cat-card::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(235,235,235,.15),transparent 55%);
+  opacity:0;transition:opacity .5s;pointer-events:none;
+}
+.cat-card::after{
+  content:'';position:absolute;top:0;left:30%;right:30%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(235,235,235,.75),transparent);
+  opacity:0;transition:opacity .5s,left .5s,right .5s;pointer-events:none;
+}
+.cat-card:hover{
+  border-color:rgba(235,235,235,.42);transform:translateY(-8px);
+  box-shadow:0 32px 70px rgba(0,0,0,.55),0 0 0 1px rgba(235,235,235,.06),0 0 50px rgba(190,190,190,.14);
+}
+.cat-card:hover::before{opacity:1}
+.cat-card:hover::after{opacity:1;left:0;right:0}
+.cat-visual{
+  position:relative;height:200px;border-radius:18px;overflow:hidden;margin-bottom:18px;
+  background:linear-gradient(155deg,rgba(70,70,70,.4),rgba(15,18,30,.6));
+  border:1px solid rgba(235,235,235,.10);
+}
+.cat-visual::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(220,220,220,.06) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(220,220,220,.06) 1px,transparent 1px);
+  background-size:32px 32px;
+  mask-image:linear-gradient(to bottom,transparent,black);
+  -webkit-mask-image:linear-gradient(to bottom,transparent,black);
+}
+.cat-visual canvas{width:100%;height:100%;display:block;position:relative;transition:transform .6s var(--ease)}
+.cat-card:hover .cat-visual canvas{transform:scale(1.06)}
+.cat-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.cat-tag{
+  font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#c8c8d2;
+  padding:4px 10px;border-radius:20px;background:rgba(220,220,220,.08);border:1px solid rgba(235,235,235,.20);
+}
+.cat-arrow{
+  width:34px;height:34px;border-radius:50%;
+  background:rgba(220,220,220,.06);border:1px solid rgba(235,235,235,.20);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  transition:transform .5s var(--ease-spring),background .4s,color .4s,box-shadow .4s;
+  transform:rotate(-45deg);
+}
+.cat-card:hover .cat-arrow{background:#fff;color:#050510;transform:rotate(0deg) scale(1.15);box-shadow:0 0 24px rgba(235,235,235,.5)}
+.cat-arrow svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.cat-name{font-size:19px;font-weight:800;letter-spacing:-.4px;margin:14px 0 6px;transition:letter-spacing .4s var(--ease)}
+.cat-card:hover .cat-name{letter-spacing:-.1px}
+.cat-desc{font-size:13px;color:var(--muted);line-height:1.55;min-height:38px}
+.cat-price{margin-top:14px;display:flex;align-items:baseline;gap:6px;font-size:11px;color:var(--muted);font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.cat-price b{font-size:18px;color:#fff;letter-spacing:-.5px;font-weight:800}
+
+.hero-copy{max-width:620px;margin:20px auto 0;padding:0 18px;text-align:center;color:#b8b8c2;font-size:16px;line-height:1.7}
+.reviews-section{margin-top:110px;padding:48px 0;border-top:1px solid var(--border)}
+.reviews-summary{display:flex;align-items:center;gap:12px;margin-bottom:22px;color:var(--muted);font-size:13px}
+.reviews-score{font-size:24px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+.reviews-stars{color:#f2d27b;letter-spacing:2px}
+.reviews-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,.7fr);gap:22px;align-items:start}
+.reviews-list{display:grid;gap:12px}
+.review-card,.review-form{padding:22px;border:1px solid var(--border);border-radius:16px;background:rgba(255,255,255,.035)}
+.review-card header{position:static;padding:0;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.review-card header::before{display:none}
+.review-card h3{font-size:15px;font-weight:700}
+.review-card time{color:var(--muted);font-size:12px}
+.review-card p{color:#d1d1d8;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.review-form h3{font-size:18px;margin-bottom:6px}
+.review-form>p{color:var(--muted);font-size:13px;line-height:1.5;margin-bottom:16px}
+.review-field{display:grid;gap:7px;margin:12px 0;color:#d4d4dc;font-size:13px}
+.review-field input,.review-field select,.review-field textarea{width:100%;min-height:44px;padding:11px 12px;border:1px solid rgba(255,255,255,.16);border-radius:10px;background:#101014;color:#fff}
+.review-field textarea{min-height:112px;resize:vertical}
+.review-form .btn{width:100%;margin-top:6px}
+.review-message{min-height:20px;margin-top:10px;color:#bdbdc6;font-size:13px}
+.support-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+.faq-list{display:grid;gap:10px}
+.faq-item{padding:17px 18px;border:1px solid var(--border);border-radius:12px;background:rgba(255,255,255,.035)}
+.faq-item summary{font-weight:700;cursor:pointer;line-height:1.5}
+.faq-item p{margin:12px 0 0;color:#b8b8c2;font-size:14px;line-height:1.65}
+.support-check{margin-top:18px;padding-top:18px;border-top:1px solid var(--border)}
+.support-check h3{margin-bottom:6px}
+.support-result{min-height:24px;margin-top:12px;color:#c5c5ce;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+.support-grid{grid-template-columns:minmax(240px,.72fr) minmax(0,1.28fr)}
+.support-chat{display:flex;flex-direction:column;min-height:620px;max-height:760px;overflow:hidden;border:1px solid var(--border);border-radius:16px;background:rgba(14,14,18,.88)}
+.support-chat-head{padding:17px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.support-chat-head strong{font-size:15px}.support-chat-head span{font-size:12px;color:var(--muted)}
+.chat-messages{flex:1;min-height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:20px;background:radial-gradient(ellipse at 50% 100%,rgba(255,255,255,.035),transparent 65%)}
+.chat-empty{margin:auto;max-width:280px;text-align:center;color:var(--muted);font-size:14px;line-height:1.65}
+.chat-message{max-width:min(82%,520px);padding:11px 14px;border:1px solid rgba(255,255,255,.1);border-radius:15px;background:#222227;color:#eee;overflow-wrap:anywhere}
+.chat-message.customer{align-self:flex-end;background:#f0f0f0;color:#151515;border-color:#f0f0f0;border-bottom-right-radius:5px}
+.chat-message.admin{align-self:flex-start;border-bottom-left-radius:5px}
+.chat-message p{white-space:pre-wrap;line-height:1.5}
+.chat-message time{display:block;margin-top:6px;text-align:right;font-size:10px;color:#909099}
+.chat-message.customer time{color:#686868}
+.chat-profile{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px 12px}
+#support-profile[hidden]{display:none!important}
+.chat-profile label{display:grid;gap:5px;font-size:11px;color:#bdbdc6}
+.chat-profile input,.chat-compose textarea{width:100%;border:1px solid rgba(255,255,255,.16);border-radius:10px;background:#101014;color:#fff;padding:10px 12px;font:inherit}
+.chat-compose{display:flex;align-items:flex-end;gap:10px;padding:14px 16px;border-top:1px solid var(--border)}
+.chat-compose textarea{min-height:46px;max-height:120px;resize:vertical}
+.chat-compose button{flex:none;min-height:44px;padding:0 17px;border-radius:10px}
+.chat-status{min-height:20px;padding:0 16px 10px;color:#bdbdc6;font-size:12px}
+@media(max-width:760px){.support-grid{grid-template-columns:1fr}.support-chat{min-height:540px;max-height:680px}}
+@media(max-width:760px){.reviews-layout{grid-template-columns:1fr}.reviews-section{margin-top:76px;padding-top:34px}.hero-copy{font-size:14px}}
+@media(max-width:760px){.support-grid{grid-template-columns:1fr}}
+
+.studio{
+  display:grid;grid-template-columns:minmax(0,1.2fr) minmax(340px,.8fr);
+  border-radius:28px;overflow:hidden;
+  background:linear-gradient(160deg,rgba(220,220,220,.05),rgba(255,255,255,.012));
+  border:1px solid rgba(235,235,235,.16);
+  backdrop-filter:blur(12px);
+  box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(190,190,190,.08);
+}
+.studio-view{
+  position:relative;min-width:0;min-height:680px;overflow:hidden;display:flex;flex-direction:column;
+  background:linear-gradient(155deg,rgba(70,70,70,.42),rgba(15,18,30,.65) 60%,rgba(6,8,14,.9));
+  border-right:1px solid rgba(235,235,235,.10);
+}
+.studio-view::before{
+  content:'';pointer-events:none;position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(220,220,220,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(220,220,220,.05) 1px,transparent 1px);
+  background-size:48px 48px;
+  mask-image:radial-gradient(ellipse 70% 70% at 50% 45%,#000 20%,transparent 90%);
+  -webkit-mask-image:radial-gradient(ellipse 70% 70% at 50% 45%,#000 20%,transparent 90%);
+}
+.view-top{
+  position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;
+  padding:22px 26px 0;font-size:10px;color:#c8c8d8;font-weight:800;letter-spacing:2px;text-transform:uppercase;
+}
+#studioCanvas{
+  display:block;width:100%;height:520px;position:relative;z-index:1;
+  touch-action:pan-y;cursor:grab;
+}
+#studioCanvas:active{cursor:grabbing}
+.view-bottom{
+  position:relative;z-index:2;margin:auto 26px 22px;
+  display:flex;justify-content:space-between;gap:14px;align-items:flex-end;flex-wrap:wrap;
+}
+.view-bottom span{font-size:10px;font-weight:800;letter-spacing:1.5px;color:#a6a6b8;text-transform:uppercase}
+.view-bottom strong{display:block;font-size:28px;letter-spacing:-1px;color:#fff;margin-top:6px;font-weight:800}
+.view-bottom small{display:block;font-size:10px;color:#c8c8d8;margin-top:6px;letter-spacing:1px;text-transform:uppercase;font-weight:700}
+.rotate-hint{
+  font-size:10px!important;white-space:nowrap;display:inline-flex;align-items:center;gap:7px;
+  padding:8px 14px;border-radius:20px;
+  background:rgba(8,10,20,.75);border:1px solid rgba(255,255,255,.10);
+  backdrop-filter:blur(10px);color:#c9c9d8;letter-spacing:1.5px;
+}
+.rotate-hint svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;animation:ringSpin 3.4s linear infinite}
+.view-meta{
+  position:relative;z-index:2;background:rgba(8,10,20,.75);
+  padding:14px 26px;display:flex;flex-wrap:wrap;gap:14px 24px;
+  color:#a9a9b6;font-size:10px;font-weight:700;letter-spacing:.05em;
+  border-top:1px solid rgba(235,235,235,.10);
+}
+.view-meta b{color:#fff;display:inline-flex;align-items:center;gap:6px}
+.view-meta b svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.5}
+.view-meta span{display:inline-flex;align-items:center;gap:7px}
+
+.controls{
+  background:linear-gradient(160deg,rgba(255,255,255,.02),rgba(255,255,255,0));
+  display:flex;flex-direction:column;
+}
+.controls-head{
+  display:flex;justify-content:space-between;align-items:center;
+  border-bottom:1px solid rgba(235,235,235,.10);padding:22px 24px;
+  font-size:10px;font-weight:900;letter-spacing:1.5px;color:#c8c8d8;text-transform:uppercase;
+}
+.controls-head span{display:inline-flex;align-items:center;gap:8px}
+.controls-head svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2}
+.text-btn{
+  background:transparent;border:0;color:#95a6a9;padding:6px;font-size:11px;letter-spacing:0;
+  display:inline-flex;align-items:center;gap:7px;transition:color .25s;text-transform:none;font-weight:700;
+}
+.text-btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;transition:transform .4s}
+.text-btn:hover{color:#fff}
+.text-btn:hover svg{transform:rotate(-180deg)}
+
+.option-group{padding:22px 24px;border-bottom:1px solid rgba(235,235,235,.08)}
+.option-head{
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+  font-size:11px;letter-spacing:1.5px;font-weight:900;margin-bottom:15px;color:#c8c8d8;text-transform:uppercase;
+}
+.option-head span:last-child{color:#95a6a9;font-size:9px}
+
+.size-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.choice-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+
+.size-btn,.choice-btn{
+  background:rgba(220,220,220,.04);color:#e5e5ef;border:1px solid rgba(235,235,235,.18);
+  text-align:left;transition:border-color .25s,background .25s,transform .2s,box-shadow .25s;
+  padding:14px 9px;font-size:12px;font-weight:800;min-width:0;border-radius:14px;
+}
+.size-btn:hover,.choice-btn:hover{border-color:rgba(235,235,235,.55);transform:translateY(-2px);background:rgba(220,220,220,.09)}
+.size-btn.active,.choice-btn.active{
+  border-color:#fff;background:rgba(235,235,235,.16);color:#fff;
+  box-shadow:0 0 0 1px rgba(235,235,235,.4),0 10px 26px -16px rgba(235,235,235,.7);
+}
+.size-btn small{display:block;color:#95a6a9;font-size:9px;margin-top:7px;font-weight:600}
+
+.swatch{
+  min-height:80px;border:1px solid rgba(235,235,235,.16);background:rgba(255,255,255,.03);
+  padding:9px;display:flex;flex-direction:column;gap:8px;align-items:flex-start;
+  color:#dae6d8;font-size:10px;font-weight:700;transition:border-color .25s,background .25s,transform .2s;
+  border-radius:14px;
+}
+.swatch:hover{transform:translateY(-2px);border-color:rgba(235,235,235,.45)}
+.swatch .color{height:32px;width:100%;border-radius:8px;transition:box-shadow .25s;position:relative;overflow:hidden}
+.swatch .color::after{
+  content:'';position:absolute;inset:0;border-radius:inherit;
+  background:linear-gradient(135deg,rgba(255,255,255,.18),transparent 45%);
+}
+.swatch.active{border-color:#fff;background:rgba(235,235,235,.10)}
+.swatch.active .color{box-shadow:0 0 20px -3px rgba(255,255,255,.55)}
+
+.price-panel{
+  background:linear-gradient(155deg,rgba(235,235,235,.12),rgba(220,220,220,.03));
+  border:1px solid rgba(235,235,235,.30);border-radius:20px;
+  margin:22px 24px 24px;padding:22px;transition:border-color .4s;
+}
+.price-panel-top{display:flex;justify-content:space-between;font-weight:800;letter-spacing:1.5px;color:#d0d0dd;font-size:10px;text-transform:uppercase}
+.price-panel-top span:last-child{color:#d1d1d1}
+.price-value{
+  display:block;font-size:clamp(34px,4vw,48px);letter-spacing:-2px;font-weight:900;
+  margin:14px 0 9px;font-variant-numeric:tabular-nums;
+  background:linear-gradient(180deg,#fff,#d1d1d1);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.price-panel p{font-size:11px;line-height:1.7;color:#b8c0d2;margin:0 0 18px}
+.price-panel .btn-primary{width:100%}
+.price-panel button.secondary{
+  margin-top:9px;width:100%;background:transparent;color:#d0d0dd;border:1px solid rgba(235,235,235,.30);
+  padding:13px;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  transition:color .25s,border-color .25s,background .25s;border-radius:14px;letter-spacing:1px;
+}
+.price-panel button.secondary svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2}
+.price-panel button.secondary:hover{color:#fff;border-color:#fff;background:rgba(220,220,220,.07)}
+
+.tech{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.tech-main{
+  background:linear-gradient(135deg,rgba(235,235,235,.16),rgba(15,18,30,.7));
+  padding:48px;min-height:420px;display:flex;flex-direction:column;justify-content:space-between;
+  position:relative;border:1px solid rgba(235,235,235,.30);border-radius:26px;overflow:hidden;
+}
+.tech-main::after{
+  content:"22";position:absolute;font-size:300px;right:-30px;bottom:-110px;line-height:1;
+  color:rgba(235,235,235,.06);font-weight:900;letter-spacing:-10px;pointer-events:none;
+}
+.tech-main .section-label{background:rgba(235,235,235,.10);border-color:rgba(235,235,235,.4);color:#fff}
+.tech-main h3{
+  font-size:clamp(42px,5vw,74px);letter-spacing:-3px;line-height:.96;margin:0;position:relative;z-index:1;font-weight:800;color:#fff;
+}
+.tech-main h3 span{
+  background:linear-gradient(120deg,#fff,#d1d1d1);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.tech-main p{max-width:340px;font-size:13px;color:#c0c8dc;line-height:1.85;position:relative;z-index:1}
+
+.tech-list{
+  border:1px solid rgba(235,235,235,.16);background:rgba(220,220,220,.02);
+  border-radius:26px;display:flex;flex-direction:column;overflow:hidden;
+  backdrop-filter:blur(10px);
+}
+.tech-item{
+  flex:1;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px;
+  border-bottom:1px solid rgba(235,235,235,.08);transition:background .3s,padding-left .3s;
+}
+.tech-item:last-child{border-bottom:0}
+.tech-item:hover{background:rgba(220,220,220,.07);padding-left:32px}
+.tech-item strong{font-size:15px;font-weight:800}
+.tech-item span{font-size:11px;color:#95a6a9;text-align:right;font-weight:600;letter-spacing:.5px}
+
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.feature{
+  padding:34px 30px;min-height:250px;border-radius:26px;
+  background:linear-gradient(160deg,rgba(220,220,220,.05),rgba(255,255,255,.012));
+  border:1px solid rgba(235,235,235,.10);position:relative;overflow:hidden;
+  transition:border-color .35s,transform .35s,box-shadow .5s;
+  backdrop-filter:blur(10px);will-change:transform;
+}
+.feature::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(320px 180px at 20% 0%,rgba(235,235,235,.16),transparent 70%);
+  opacity:0;transition:opacity .45s;pointer-events:none;
+}
+.feature:hover{border-color:rgba(235,235,235,.45);transform:translateY(-6px);box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 30px rgba(190,190,190,.10)}
+.feature:hover::after{opacity:1}
+.feature .feature-icon{
+  width:54px;height:54px;border-radius:16px;background:rgba(220,220,220,.10);
+  border:1px solid rgba(235,235,235,.24);color:#fff;display:grid;place-items:center;font-size:27px;
+  transition:transform .45s var(--ease-spring),background .35s,box-shadow .4s;
+}
+.feature:hover .feature-icon{transform:rotate(-8deg) scale(1.09);background:#fff;color:#050510;box-shadow:0 0 30px rgba(235,235,235,.5)}
+.feature .feature-icon svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.feature small{display:block;color:#95a6a9;letter-spacing:2px;margin:28px 0 10px;font-size:9px;font-weight:800;text-transform:uppercase}
+.feature h3{font-size:22px;letter-spacing:-.5px;margin:0 0 12px;font-weight:800}
+.feature p{font-size:13px;line-height:1.8;color:#a6b0bc;max-width:290px;margin:0}
+
+.order-wrap{
+  max-width:780px;margin:0 auto;padding:44px 40px;border-radius:30px;
+  background:rgba(16,16,22,.72);backdrop-filter:blur(28px) saturate(180%);
+  -webkit-backdrop-filter:blur(28px) saturate(180%);
+  border:1px solid rgba(235,235,235,.18);
+  box-shadow:0 30px 80px rgba(0,0,0,.6),inset 0 1px 0 rgba(235,235,235,.16);
+  position:relative;
+}
+.order-wrap::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(235,235,235,.55),transparent);
+  background-size:200% 100%;animation:orderLine 6s ease-in-out infinite;
+  border-radius:inherit;pointer-events:none;
+}
+@keyframes orderLine{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.input-group{position:relative;width:100%}
+.input-group.full{grid-column:1/-1}
+.input-icon{
+  position:absolute;left:18px;top:50%;transform:translateY(-50%);
+  opacity:.55;pointer-events:none;z-index:2;width:18px;height:18px;
+  stroke:#d1d1d1;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
+  transition:opacity .35s,transform .35s;
+}
+.input-group.area .input-icon{top:22px;transform:none}
+input,textarea,select{
+  width:100%;padding:16px 18px 16px 50px;border-radius:16px;
+  border:1px solid rgba(235,235,235,.16);background:rgba(0,0,0,.45);
+  color:#fff;font-size:14px;font-weight:500;outline:0;
+  transition:border-color .35s var(--ease),background .35s var(--ease),box-shadow .35s var(--ease);
+}
+textarea{padding:18px;resize:vertical;min-height:120px;line-height:1.6;padding-left:50px!important}
+input::placeholder,textarea::placeholder{color:#6a6a7a}
+input:focus,textarea:focus,select:focus{
+  border-color:rgba(235,235,235,.7);background:rgba(8,10,20,.85);
+  box-shadow:0 0 0 4px rgba(220,220,220,.10),0 0 30px rgba(210,210,210,.18);
+}
+.input-group:focus-within .input-icon{opacity:1;transform:translateY(-50%) scale(1.1)}
+.input-group.area:focus-within .input-icon{transform:scale(1.1)}
+.legal{font-size:10px;color:#8c8c9a;line-height:1.6;margin:0}
+.consent-row{display:flex;align-items:flex-start;gap:9px;cursor:pointer;font-size:11px;color:#c9c9d8;font-weight:600;line-height:1.6}
+.consent-row input{accent-color:#fff;margin-top:2px;width:16px;height:16px;flex:none;cursor:pointer}
+.form-snapshot{
+  border:1px solid rgba(235,235,235,.24);background:rgba(220,220,220,.07);
+  padding:15px;font-size:11px;color:#c2c8dc;line-height:1.8;border-radius:12px;
+}
+.form-snapshot b{color:#fff}
+
+.bottom-nav{
+  position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:200;
+  display:flex;gap:4px;padding:8px;
+  background:rgba(10,10,16,.92);
+  backdrop-filter:blur(30px) saturate(180%);
+  -webkit-backdrop-filter:blur(30px) saturate(180%);
+  border:1px solid rgba(235,235,235,.24);
+  border-radius:34px;
+  box-shadow:
+    0 24px 60px rgba(0,0,0,.75),
+    inset 0 1px 0 rgba(235,235,235,.18),
+    0 0 0 1px rgba(235,235,235,.10),
+    0 0 0 2px rgba(235,235,235,.04),
+    0 0 28px rgba(220,220,220,.22),
+    0 0 60px rgba(210,210,210,.12),
+    0 0 110px rgba(190,190,190,.06);
+  transition:transform .5s var(--ease),box-shadow .5s var(--ease),border-color .4s var(--ease);
+  max-width:calc(100vw - 20px);
+}
+.bottom-nav:hover{
+  border-color:rgba(235,235,235,.45);
+  box-shadow:
+    0 28px 70px rgba(0,0,0,.8),
+    inset 0 1px 0 rgba(235,235,235,.24),
+    0 0 0 1px rgba(235,235,235,.16),
+    0 0 0 2px rgba(235,235,235,.08),
+    0 0 36px rgba(220,220,220,.35),
+    0 0 80px rgba(210,210,210,.18),
+    0 0 140px rgba(190,190,190,.08);
+}
+.nav-item{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:3px;padding:10px 16px;border-radius:26px;background:transparent;border:none;
+  color:#8a8a95;cursor:pointer;min-width:66px;font-weight:700;
+  transition:color .4s var(--ease),background .4s var(--ease),transform .4s var(--ease),box-shadow .4s var(--ease);
+}
+.nav-item svg{
+  width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:2;
+  stroke-linecap:round;stroke-linejoin:round;transition:transform .5s var(--ease-spring);
+}
+.nav-item span{font-size:9.5px;letter-spacing:.5px;text-transform:uppercase;white-space:nowrap;opacity:.9}
+.nav-item:hover{color:#fff;background:rgba(220,220,220,.07);transform:translateY(-2px)}
+.nav-item:hover svg{transform:scale(1.1) rotate(-4deg)}
+.nav-item.active{
+  color:#050510;background:#fff;
+  box-shadow:0 0 30px rgba(235,235,235,.55),0 8px 24px rgba(0,0,0,.4);
+  animation:navPop .55s cubic-bezier(.34,1.4,.5,1);
+}
+@keyframes navPop{0%{transform:scale(.94)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
+.nav-item.active svg{transform:scale(1.08)}
+
+.modal{
+  position:fixed;inset:0;z-index:500;display:flex;justify-content:center;align-items:center;
+  background:radial-gradient(circle at center,rgba(8,8,16,.85) 0,rgba(0,0,0,.97) 100%);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  padding:20px;opacity:0;pointer-events:none;transition:opacity .4s var(--ease);
+}
+.modal.active{opacity:1;pointer-events:auto}
+.modal-box{
+  width:100%;max-width:580px;padding:34px 30px;border-radius:26px;position:relative;
+  background:rgba(16,16,22,.92);backdrop-filter:blur(30px) saturate(180%);
+  -webkit-backdrop-filter:blur(30px) saturate(180%);
+  border:1px solid rgba(235,235,235,.24);
+  box-shadow:0 40px 100px rgba(0,0,0,.8),inset 0 1px 0 rgba(235,235,235,.16);
+  transform:translateY(24px) scale(.94);filter:blur(10px);opacity:0;
+  transition:transform .55s var(--ease),filter .55s var(--ease),opacity .55s var(--ease);
+  max-height:calc(100vh - 40px);overflow-y:auto;
+}
+.modal.active .modal-box{transform:none;filter:none;opacity:1}
+.modal-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.modal-header h3{margin:0;font-size:20px;letter-spacing:-.5px;font-weight:800}
+.modal-close{
+  width:36px;height:36px;border-radius:50%;background:rgba(220,220,220,.07);
+  border:1px solid rgba(235,235,235,.18);color:#fff;font-size:18px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:all .4s var(--ease);line-height:1;
+}
+.modal-close:hover{background:rgba(235,235,235,.22);transform:rotate(90deg) scale(1.05)}
+.modal-box p{font-size:12px;line-height:1.7;color:#b8b8c9;margin-bottom:14px}
+.modal-box textarea{
+  width:100%;height:230px;background:rgba(0,0,0,.6);color:#d5d5e5;
+  border:1px solid rgba(235,235,235,.20);padding:15px;border-radius:14px;
+  resize:vertical;font-size:12px;line-height:1.5;font-family:ui-monospace,monospace;
+}
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.modal-actions button{
+  padding:13px 17px;border:1px solid rgba(235,235,235,.45);background:#fff;color:#050510;
+  font-size:12px;font-weight:800;display:inline-flex;align-items:center;gap:9px;
+  transition:transform .25s,background .25s;border-radius:14px;letter-spacing:1px;
+  text-transform:uppercase;cursor:pointer;
+}
+.modal-actions button svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.modal-actions button:hover{transform:translateY(-2px);background:#e8e6ff}
+.modal-actions button:last-child{background:transparent;color:#d1d1d1}
+.modal-actions button:last-child:hover{background:rgba(220,220,220,.10)}
+
+#toast-container{
+  position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:9999;
+  display:flex;flex-direction:column;gap:8px;pointer-events:none;
+  width:calc(100% - 40px);max-width:400px;
+}
+.toast{
+  padding:15px 22px;border-radius:16px;
+  background:rgba(10,10,18,.96);backdrop-filter:blur(20px);
+  color:#fff;font-weight:700;font-size:13px;text-align:center;
+  border:1px solid rgba(235,235,235,.24);
+  box-shadow:0 14px 40px rgba(0,0,0,.8),inset 0 1px 0 rgba(235,235,235,.14);
+  animation:slideDown .5s var(--ease) forwards;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+}
+.toast svg{width:18px;height:18px;stroke:#d1d1d1;fill:none;stroke-width:2.5;flex-shrink:0}
+@keyframes slideDown{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
+
+.footer{padding:30px 24px 100px;max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;color:#8a8a95;font-size:10px;letter-spacing:1.5px;font-weight:800;text-transform:uppercase}
+.footer strong{color:#fff;font-size:18px;letter-spacing:-.5px;font-weight:800}
+.footer strong span{color:#d1d1d1}
+.footer a{display:inline-flex;align-items:center;gap:7px;transition:color .25s;color:inherit;text-decoration:none;text-transform:uppercase;cursor:pointer}
+.footer a:hover{color:#fff}
+.footer a svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;transition:transform .3s}
+.footer a:hover svg{transform:translateY(-3px)}
+
+@keyframes ringSpin{to{transform:rotate(360deg)}}
+@keyframes fadeInFlicker{0%,19%,21%,23%,25%,54%,56%,100%{opacity:1}20%,24%,55%{opacity:.4}from{opacity:0;transform:translateY(10px)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+.hero-particles{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+.hero-particles span{
+  position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;
+  box-shadow:0 0 8px #fff;opacity:.5;
+  animation:particleFloat linear infinite;
+  will-change:transform,opacity;
+}
+@keyframes particleFloat{
+  0%{transform:translate3d(0,100%,0) scale(0);opacity:0}
+  10%{opacity:.7}
+  90%{opacity:.7}
+  100%{transform:translate3d(0,-110%,0) scale(1);opacity:0}
+}
+
+@media (max-width:1100px){
+  .studio{grid-template-columns:minmax(0,1fr)}
+  .studio>div,.controls{width:100%;min-width:0;max-width:100%}
+  .studio-view{border-right:none;border-bottom:1px solid rgba(235,235,235,.10);min-height:520px}
+  #studioCanvas{height:400px}
+  .view-meta{border-right:none}
+  .tech{grid-template-columns:1fr}
+}
+@media (max-width:900px){
+  .hero-visual{height:440px}
+  .steps{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  .tech-main{padding:36px;min-height:360px}
+  .tech-main::after{font-size:220px;right:-20px;bottom:-80px}
+}
+@media (max-width:640px){
+  .studio{width:100%;min-width:0;grid-template-columns:minmax(0,1fr)}
+  .studio>div,.studio-view,.controls{width:100%;min-width:0;max-width:100%}
+  .controls-head,.option-head{min-width:0;gap:8px}
+  .controls-head>span,.option-head>span{min-width:0}
+  .controls-head>span{font-size:9px;letter-spacing:1px}
+  .option-head span:last-child{text-align:right;overflow-wrap:anywhere;max-width:52%;font-size:8px}
+  .size-grid,.swatches,.choice-grid{width:100%;min-width:0}
+  .swatches{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .size-btn,.choice-btn,.swatch{min-width:0}
+  .price-panel{min-width:0}
+  .bottom-nav{bottom:14px;padding:6px;gap:2px;border-radius:28px}
+  .nav-item{padding:9px 10px;min-width:56px;gap:2px}
+  .nav-item svg{width:19px;height:19px}
+  .nav-item span{font-size:8.5px;letter-spacing:.3px}
+  .page{padding:100px 16px 130px}
+  #page-home{padding-top:110px}
+  header{padding:14px 16px}
+  .logo{font-size:12px;letter-spacing:3px}
+  .logo-mark{width:30px;height:30px;font-size:13px}
+  .hero-h1{letter-spacing:-2px}
+  .hero-visual{height:350px;border-radius:22px}
+  .hero-stats{gap:24px;margin-top:48px;padding:22px 14px}
+  .stat{min-width:60px}
+  .stat b{font-size:26px}
+  .stat span{font-size:10px;letter-spacing:1.5px}
+  .hero-cta{gap:10px}
+  .hero-cta .btn{min-width:0;flex:1 1 100%;padding:15px 20px;font-size:12px}
+  .form-grid{grid-template-columns:1fr}
+  .order-wrap{padding:28px 20px;border-radius:24px}
+  .section-head{margin-bottom:40px}
+  .steps{margin-top:56px}
+  .cat-card,.step,.feature{padding:22px}
+  .cat-desc{min-height:auto}
+  .studio-view{min-height:500px}
+  #studioCanvas{height:390px}
+  .view-top{padding:16px 18px 0;font-size:8px}
+  .view-bottom{margin:auto 18px 16px}
+  .view-bottom strong{font-size:22px}
+  .rotate-hint{display:none}
+  .view-meta{padding:12px 16px;font-size:9px}
+  .controls-head{padding:18px 16px}
+  .option-group{padding:18px 16px}
+  .price-panel{margin:18px 16px;padding:18px}
+  .size-btn,.choice-btn{padding:12px 7px;font-size:11px}
+  .swatch{min-height:70px;padding:7px;font-size:9px}
+  .tech-main{padding:28px;min-height:320px}
+  .tech-main h3{font-size:44px}
+  .tech-item{padding:18px}
+  .footer{padding-bottom:120px;flex-direction:column;text-align:center}
+}
+@media (max-width:380px){
+  .nav-item span{display:none}
+  .nav-item{padding:12px 14px;min-width:auto}
+  .bottom-nav{bottom:10px;padding:5px;border-radius:26px;gap:1px}
+  .nav-item svg{width:21px;height:21px}
+  .hero-h1{letter-spacing:-2px}
+  .hero-badge{font-size:9px;letter-spacing:1px;padding:7px 12px}
+  .logo span{display:none}
+  .order-wrap{padding:24px 16px}
+  .size-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .tracking-page .section-title{font-size:clamp(25px,7.2vw,34px);letter-spacing:-.025em;line-height:1.18}
+  .view-top{flex-wrap:wrap;justify-content:flex-start;gap:8px 18px;letter-spacing:1px}
+}
+@media (max-height:520px) and (max-width:900px){
+  .bottom-nav{bottom:6px;padding:5px}
+  .nav-item{padding:7px 12px}
+  .nav-item span{display:none}
+  .nav-item svg{width:20px;height:20px}
+}
+
+ 
+:root{--accent-2:#d4d4d4;--accent-3:#a4a4a4;--accent-glow:rgba(255,255,255,.25)}
+::selection{background:#d8d8d8;color:#050505}
+.bg-flow{background:radial-gradient(circle at 22% 28%,rgba(255,255,255,.12),transparent 45%),radial-gradient(circle at 78% 22%,rgba(210,210,210,.10),transparent 45%),radial-gradient(circle at 68% 78%,rgba(180,180,180,.09),transparent 45%),radial-gradient(circle at 28% 82%,rgba(230,230,230,.08),transparent 45%)}
+.bg-conic{background:conic-gradient(from 0deg,rgba(255,255,255,.06),rgba(150,150,150,.05),rgba(225,225,225,.07),rgba(120,120,120,.05),rgba(255,255,255,.06))}
+.bg-orb.o1,.bg-orb.o2,.bg-orb.o3{background:radial-gradient(circle,rgba(220,220,220,.13),transparent 70%)}
+.bg-topglow{background:radial-gradient(ellipse at top,rgba(255,255,255,.08),transparent 65%)}
+.cursor-glow{background:radial-gradient(circle,rgba(255,255,255,.10),transparent 65%)}
+.scroll-progress-bar{background:linear-gradient(90deg,transparent,#fff,#aaa,transparent);box-shadow:0 0 14px rgba(255,255,255,.55),0 0 30px rgba(255,255,255,.25)}
+.btn-primary::before{background:linear-gradient(120deg,transparent 25%,rgba(255,255,255,.42) 50%,transparent 75%)}
+.header-actions{display:flex;align-items:center;gap:12px}
+.header-support{display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:9px 13px;border:1px solid rgba(255,255,255,.25);border-radius:24px;background:rgba(15,15,15,.8);color:#fff;font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;backdrop-filter:blur(14px)}
+.header-support svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.header-support:hover{background:#fff;color:#111}
+.header-order{display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:9px 13px;border:1px solid rgba(255,255,255,.25);border-radius:24px;background:rgba(15,15,15,.8);color:#fff;font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;backdrop-filter:blur(14px)}
+.header-order svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.header-order:hover{background:#fff;color:#111}
+.header-cart{position:relative;display:flex;align-items:center;gap:8px;background:rgba(15,15,15,.8);border:1px solid rgba(255,255,255,.25);border-radius:24px;color:#fff;padding:10px 14px;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;backdrop-filter:blur(14px)}
+.header-cart svg{width:18px;height:18px}
+.header-cart b{display:grid;place-items:center;min-width:20px;height:20px;border-radius:50%;background:#fff;color:#111;font-size:10px}
+.catalog-toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:0 0 18px}
+.catalog-back{background:transparent;color:#eee;border:1px solid #444;border-radius:12px;padding:11px 15px}
+.catalog-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:24px}
+.catalog-filters select,.input-group select{width:100%;min-height:48px;color:#fff;background:#111;border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px 12px}
+.family-select{width:100%;min-height:48px;padding:10px 12px;border:1px solid rgba(255,255,255,.18);border-radius:12px;background:#111;color:#fff}
+.collection-mark{height:150px;display:grid;place-items:center;color:#bbb}
+.collection-mark svg{width:min(190px,65%);height:90px;filter:drop-shadow(0 20px 24px rgba(255,255,255,.12))}
+.product-card{cursor:pointer}
+.cat-visual{height:clamp(170px,22vw,230px);margin:14px 0 18px;background:radial-gradient(ellipse at 50% 65%,rgba(255,255,255,.11),transparent 68%),linear-gradient(155deg,rgba(72,72,72,.42),rgba(12,12,12,.82))}
+.cat-visual canvas{width:100%;height:100%;display:block;touch-action:pan-y}
+.collection-card .cat-visual{margin:12px 0 16px}
+.product-card .cat-visual{height:clamp(175px,24vw,245px)}
+.product-quantity{width:82px;padding:9px;border-radius:9px;background:#111;border:1px solid #444;color:#fff;margin:0 8px 10px 0}
+.cat-buy{border:1px solid #eee;background:#f4f4f4;color:#111;border-radius:10px;padding:10px 14px;font-size:11px;font-weight:800;text-transform:uppercase}
+.tracking-page{padding-top:32px}
+.tracking-page .section-head{margin-bottom:20px}
+.tracking-result{max-width:880px;margin:22px auto;line-height:1.6}
+.tracking-result a{color:#fff}
+.tracking-empty,.order-card{border:1px solid rgba(255,255,255,.14);border-radius:24px;background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025));box-shadow:0 24px 70px rgba(0,0,0,.28)}
+.tracking-empty{padding:42px 24px;text-align:center;color:#b9b9c1}
+.tracking-empty h3{margin:0 0 8px;color:#fff;font-size:20px}
+.order-card{position:relative;isolation:isolate;padding:clamp(20px,4vw,36px);overflow:hidden}
+.order-card>*{position:relative;z-index:1}
+.order-card-head{z-index:2;display:flex;justify-content:space-between;align-items:center;gap:18px;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.1)}
+.order-card-brand{display:flex;align-items:center;gap:15px}
+.order-card-brand>div:last-child{display:grid;gap:4px}
+.order-eyebrow,.order-updated{font-size:10px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:#a8a8b0}
+.order-card-title{color:#fff;font-size:clamp(19px,3vw,26px);font-weight:800;letter-spacing:-.03em}
+.order-status-block{padding:26px 0 22px}
+.order-status-block h3{margin:0 0 6px;color:#fff;font-size:clamp(21px,3.8vw,31px);letter-spacing:-.04em}
+.order-status-block p{margin:0;color:#aaaab4;font-size:13px}
+.order-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:8px 0 28px}
+.order-step{position:relative;display:grid;justify-items:center;gap:9px;color:#777780;text-align:center;font-size:10px;line-height:1.35}
+.order-step::before{content:'';width:12px;height:12px;border:2px solid #555;border-radius:50%;background:#171719;z-index:1}
+.order-step:not(:last-child)::after{content:'';position:absolute;top:5px;left:calc(50% + 10px);width:calc(100% - 12px);height:2px;background:#37373d}
+.order-step.done{color:#d8d8dd}
+.order-step.done::before{border-color:#eee;background:#eee;box-shadow:0 0 14px rgba(255,255,255,.24)}
+.order-step.done:not(:last-child)::after{background:#aaa}
+.order-step.current{color:#fff;font-weight:800}
+.order-step.current::before{background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.12),0 0 18px rgba(255,255,255,.45)}
+.order-cancelled{margin:10px 0 26px;padding:14px 16px;border:1px solid rgba(255,155,155,.22);border-radius:13px;color:#ffd2d2;background:rgba(140,32,32,.12)}
+.order-items{display:grid;gap:12px}
+.order-item{display:flex;align-items:center;gap:20px;padding:16px;border:1px solid rgba(255,255,255,.09);border-radius:16px;background:rgba(0,0,0,.2)}
+.order-item-details{display:grid;gap:5px;min-width:0}
+.order-item-details strong{color:#fff;font-size:15px}
+.order-item-details span{color:#aaaab4;font-size:12px}
+.order-mattress-visual{position:relative;display:grid;place-items:center;flex:none;width:clamp(110px,22vw,190px);height:clamp(82px,16vw,132px);overflow:hidden;border:1px solid rgba(255,255,255,.09);border-radius:14px;background:radial-gradient(ellipse,rgba(255,255,255,.1),transparent 72%)}
+.order-mattress-visual canvas{display:block;width:100%;height:100%}
+.order-card-brand .order-mattress-visual{width:clamp(76px,10vw,112px);height:76px}
+.mattress-visual{--mattress-top:#f6f6f6;--mattress-side:#d8d8d8;--mattress-side-dark:#aaa;--mattress-width:72%;position:relative;display:grid;place-items:center;flex:none;width:100px;height:70px;overflow:hidden;border-radius:18px;background:radial-gradient(ellipse,rgba(255,255,255,.13),transparent 70%)}
+.mattress-visual::before{content:'';position:absolute;z-index:1;left:50%;top:17%;width:var(--mattress-width);height:48%;border:1px solid rgba(255,255,255,.45);border-radius:8px;background:linear-gradient(135deg,rgba(255,255,255,.52),transparent 48%),linear-gradient(180deg,var(--mattress-top),var(--mattress-side));box-shadow:0 7px 14px rgba(0,0,0,.32),0 0 18px rgba(255,255,255,.08);transform:translateX(-50%) perspective(220px) rotateX(30deg) skewY(-8deg);transform-origin:center bottom}
+.mattress-visual::after{content:'';position:absolute;z-index:0;left:50%;top:49%;width:var(--mattress-width);height:25%;border:1px solid rgba(255,255,255,.18);border-top:0;border-radius:0 0 8px 8px;background:linear-gradient(180deg,var(--mattress-side),var(--mattress-side-dark));box-shadow:0 12px 20px rgba(0,0,0,.4);transform:translateX(-50%) skewY(-8deg);transform-origin:top center}
+.mattress-count{position:absolute;right:4px;bottom:2px;z-index:1;display:grid;place-items:center;min-width:23px;height:23px;padding:0 6px;border:1px solid rgba(255,255,255,.28);border-radius:12px;background:#171719;color:#fff;font-size:10px;font-weight:800}
+.order-summary{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:22px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1)}
+.order-total-label{display:grid;gap:5px;color:#aaaab4;font-size:11px}
+.order-total{color:#fff;font-size:clamp(23px,4vw,34px);font-weight:900;letter-spacing:-.04em;white-space:nowrap}
+.order-updated{margin-top:19px;font-size:9px;letter-spacing:.8px;text-transform:none}
+.tracking-refresh-error{display:block;margin-top:12px;color:#f2c7c7;font-size:12px}
+.cart-backdrop{position:fixed;inset:0;z-index:500;background:rgba(0,0,0,.68);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.cart-backdrop.open{opacity:1;visibility:visible}
+.cart-drawer{position:absolute;right:0;top:0;bottom:0;width:min(480px,100%);padding:24px;overflow:auto;background:#0b0b0b;border-left:1px solid #333;transform:translateX(105%);transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.cart-backdrop.open .cart-drawer{transform:none}
+.cart-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.cart-heading h2{margin:0}.cart-heading button,.cart-controls button{border:1px solid #444;background:#161616;color:#fff;border-radius:10px;padding:8px 12px}
+.cart-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 0;border-bottom:1px solid #292929}
+.cart-item>div:first-child{display:grid;gap:5px}.cart-item small{color:#aaa}.cart-item strong{font-size:13px}
+.cart-controls{display:flex;align-items:center;gap:7px}.cart-controls button{min-width:34px}.cart-controls button:last-child{font-size:18px}
+.cart-total{font-weight:800;padding:20px 0}
+.cart-drawer>.btn{width:100%}.cart-open{overflow:hidden}
+.bottom-nav{border-color:rgba(255,255,255,.22)}
+.float-icons{display:block}
+.f-icon-card{filter:drop-shadow(0 24px 45px rgba(0,0,0,.6)) drop-shadow(0 0 24px rgba(255,255,255,.12))}
+.f-icon-card::after{background:linear-gradient(135deg,rgba(255,255,255,.38),transparent 40%,transparent 60%,rgba(255,255,255,.2))}
+.f-icon-card:hover{filter:drop-shadow(0 32px 60px rgba(0,0,0,.78)) drop-shadow(0 0 45px rgba(255,255,255,.32))}
+.toast svg,.price-panel-top span:last-child,.modal-actions button:last-child,.footer strong span{color:#ddd;stroke:#ddd}
+.form-snapshot{color:#ddd}
+@media(max-width:900px){
+  .float-icons .f-icon-card{width:clamp(48px,12vw,80px)!important;height:clamp(48px,12vw,80px)!important;border-radius:18px!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .float-icons .f-icon-card svg{width:clamp(20px,5vw,32px)!important;height:clamp(20px,5vw,32px)!important}
+  .f-icon[data-side="left"]{left:16px}.f-icon[data-side="right"]{right:16px}
+  .f-icon-card{-webkit-mask-image:none!important;mask-image:none!important}
+}
+@media(max-width:900px){html{overflow-x:clip}}
+@media(max-width:640px){
+  header{padding:12px 13px}.header-actions{gap:8px}
+  .header-order,.header-cart,.header-support{position:relative;display:grid;place-items:center;flex:none;width:42px;height:42px;min-height:42px;padding:0;gap:0;border-radius:50%;font-size:0;letter-spacing:0}
+  .header-order span,.header-cart span,.header-support span{display:none}
+  .header-order svg,.header-support svg,.header-cart svg{width:19px;height:19px}
+  .header-cart b{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;font-size:9px}
+  .catalog-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
+  .cat-card{padding:18px;border-radius:20px}
+  .cat-visual,.product-card .cat-visual{height:clamp(185px,58vw,240px);margin:10px 0 15px}
+  .product-card .cat-name{font-size:17px}
+  .product-card .cat-desc{min-height:0}
+  .product-card .product-quantity{height:42px}
+  .catalog-filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .order-card-head{align-items:flex-start;flex-direction:column}
+  .order-steps{gap:4px}.order-step{font-size:8px}
+  .order-item{gap:10px;padding:12px;min-width:0}.order-mattress-visual{width:clamp(78px,30vw,118px);height:clamp(68px,25vw,100px)}.order-card-brand .order-mattress-visual{width:82px;height:68px}.order-item-details{overflow-wrap:anywhere}
+  .order-summary{align-items:flex-start;flex-direction:column}
+  .bottom-nav{gap:0;padding:5px;bottom:max(9px,env(safe-area-inset-bottom))}
+  .nav-item{min-width:0;flex:1;padding:8px 6px}
+  .nav-item span{display:block!important;font-size:clamp(6.5px,2vw,8px);letter-spacing:-.35px;white-space:nowrap}
+  .bottom-nav{width:calc(100vw - 16px);max-width:520px;justify-content:space-between}
+  .page{padding-bottom:150px}
+}
+@media(max-width:380px){
+  .catalog-grid{grid-template-columns:1fr}
+  .header-actions{gap:5px}
+  .header-order,.header-cart,.header-support{width:38px;height:38px;min-height:38px}
+  .bottom-nav{width:calc(100vw - 12px);padding:4px;gap:0}
+  .nav-item{padding:8px 1px;min-width:0;gap:3px}
+  .nav-item span{display:block!important;font-size:6.5px;letter-spacing:-.35px}
+  .nav-item svg{width:18px;height:18px}
+}
+@media(max-width:640px){
+  .bottom-nav{width:calc(100vw - 12px);max-width:520px;justify-content:space-between;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;touch-action:pan-x}
+  .bottom-nav::-webkit-scrollbar{display:none}
+  .nav-item{flex:1 0 0;min-width:0;padding:7px 1px}
+  .nav-item span{font-size:clamp(5.5px,1.8vw,7px);letter-spacing:0}
+  .nav-item svg{width:17px;height:17px}
+}
+@media(max-width:640px){
+  .order-card{padding:18px}
+  .order-card-head{gap:14px;padding-bottom:18px}
+  .order-card-brand{gap:10px;min-width:0}
+  .order-item-details strong{font-size:13px}
+  .order-item-details span{font-size:11px;line-height:1.45;overflow-wrap:anywhere}
+}
+@media(max-height:520px) and (max-width:900px){.bottom-nav .nav-item span{display:block!important}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+.catalog-empty-state{
+  max-width:760px;margin:36px auto;padding:42px 28px;text-align:center;
+  border:1px solid rgba(235,235,235,.12);border-radius:24px;
+  background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
+}
+.catalog-empty-state span{display:inline-block;margin-bottom:12px;color:#b5b5c5;font-size:10px;font-weight:800;letter-spacing:2px}
+.catalog-empty-state h3{margin:0 0 10px;font-size:clamp(22px,4vw,32px);letter-spacing:-.7px}
+.catalog-empty-state p,.catalog-live-status{color:var(--muted);line-height:1.6}
+.catalog-live-status{text-align:center;min-height:1.5em;margin:12px 0}
+.catalog-empty .hero-visual,.catalog-empty #hero-stats{display:none!important}
+.catalog-empty #hero-cta{display:none!important}
+.catalog-empty #page-configurator .studio,.catalog-empty #pricePanel{display:none!important}
+.admin-preview-mode{margin:0;min-height:100vh;overflow:hidden;background:#090a0d}
+.admin-preview-mode>*:not(#admin-preview-root){display:none!important}
+#admin-preview-root{display:none}
+.admin-preview-mode #admin-preview-root{
+  display:flex;position:fixed;inset:0;flex-direction:column;padding:16px;
+  background:radial-gradient(ellipse at 50% 35%,rgba(112,112,130,.18),transparent 58%),#090a0d;
+}
+.admin-preview-top{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#a6a6b0;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+#admin-preview-root canvas{width:100%;height:calc(100% - 24px);min-height:0;touch-action:none}
+#admin-preview-root:after{content:'';position:absolute;inset:42px 16px 16px;pointer-events:none;border:1px solid rgba(255,255,255,.06);border-radius:18px}
+</style>
+</head>
+<body>
+
+<div id="admin-preview-root" hidden>
+  <div class="admin-preview-top"><span>3D-модель коллекции</span><strong id="admin-preview-name">Предпросмотр</strong></div>
+  <canvas id="adminPreviewCanvas" aria-label="3D-предпросмотр матраса" role="img"></canvas>
+</div>
+<div class="scroll-progress"><div class="scroll-progress-bar" id="scroll-bar"></div></div>
+<div class="cursor-glow" id="cursor-glow"></div>
+
+<div id="bg-layer">
+  <div class="bg-flow"></div>
+  <div class="bg-conic"></div>
+  <div class="bg-orb o1"></div>
+  <div class="bg-orb o2"></div>
+  <div class="bg-orb o3"></div>
+  <div class="bg-topglow"></div>
+  <div class="bg-grid"></div>
+  <div class="bg-stars"></div>
+  <div class="bg-vignette"></div>
+  <div class="bg-noise"></div>
+</div>
+
+<div id="flash"></div>
+
+<div id="intro">
+  <div class="bg-flow"></div>
+  <div class="bg-conic"></div>
+  <div class="bg-topglow"></div>
+  <div class="bg-grid"></div>
+  <div class="bg-vignette"></div>
+  <div class="bg-noise"></div>
+  <div class="intro-content">
+    <div class="intro-logo">Т</div>
+    <div class="intro-title">ГАРМОНИЯ СНА</div>
+    <div class="intro-sub">АРХИТЕКТУРА СНА</div>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+
+<div class="float-icons" id="float-icons" aria-hidden="true">
+  <div class="f-icon" data-side="left" data-depth="0.85"
+       style="--x:-55px;--y:8%;--rot:-14deg;--size:220px;--z:1;--anim:iconFloatA;--dur:9s;--delay:-1s;--exit-delay:0s;">
+    <div class="f-icon-parallax"><div class="f-icon-float"><div class="f-icon-card">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 18V9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v9"/>
+        <path d="M3 18h18M6 7V5a1 1 0 0 1 1-1h4v3M13 7V4h4a1 1 0 0 1 1 1v2"/>
+      </svg>
+    </div></div></div>
+  </div>
+  <div class="f-icon" data-side="left" data-depth="1.2"
+       style="--x:-110px;--y:18%;--rot:-7deg;--size:380px;--z:2;--anim:iconFloatB;--dur:11s;--delay:-2.5s;--exit-delay:.07s;">
+    <div class="f-icon-parallax"><div class="f-icon-float"><div class="f-icon-card">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m12 2.8 9 4.6-9 4.6-9-4.6z"/>
+        <path d="m3 12 9 4.6 9-4.6M3 16.4l9 4.6 9-4.6"/>
+      </svg>
+    </div></div></div>
+  </div>
+  <div class="f-icon" data-side="left" data-depth="1.0"
+       style="--x:-42px;--y:50%;--rot:-20deg;--size:260px;--z:3;--anim:iconFloatC;--dur:10s;--delay:-3s;--exit-delay:.14s;">
+    <div class="f-icon-parallax"><div class="f-icon-float"><div class="f-icon-card">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/>
+      </svg>
+    </div></div></div>
+  </div>
+  <div class="f-icon" data-side="right" data-depth="0.85"
+       style="--x:-55px;--y:9%;--rot:13deg;--size:220px;--z:1;--anim:iconFloatE;--dur:9.5s;--delay:-1.5s;--exit-delay:.04s;">
+    <div class="f-icon-parallax"><div class="f-icon-float"><div class="f-icon-card">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m12 2 2.9 6.5L22 9.2l-5 5.2 1.3 7.1L12 18.3 5.7 21.5 7 14.4 2 9.2l7.1-.7z"/>
+      </svg>
+    </div></div></div>
+  </div>
+  <div class="f-icon" data-side="right" data-depth="1.2"
+       style="--x:-110px;--y:19%;--rot:7deg;--size:380px;--z:2;--anim:iconFloatF;--dur:10.5s;--delay:-2s;--exit-delay:.11s;">
+    <div class="f-icon-parallax"><div class="f-icon-float"><div class="f-icon-card">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/>
+      </svg>
+    </div></div></div>
+  </div>
+  <div class="f-icon" data-side="right" data-depth="1.0"
+       style="--x:-42px;--y:52%;--rot:17deg;--size:260px;--z:3;--anim:iconFloatD;--dur:11s;--delay:-3.5s;--exit-delay:.18s;">
+    <div class="f-icon-parallax"><div class="f-icon-float"><div class="f-icon-card">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 8.5 8.5 3 21 15.5 15.5 21z"/>
+        <path d="m7 7 2 2M10 10l2 2M13 13l2 2"/>
+      </svg>
+    </div></div></div>
+  </div>
+</div>
+
+<header>
+  <div class="logo" onclick="go('home')">
+    <div class="logo-mark">Г</div>
+    <div class="brand-name">ГАРМОНИЯ СНА
+    </div>
+  </div>
+  <div class="header-actions">
+    <button class="header-order" type="button" id="openMyOrder" aria-label="Открыть мой заказ">
+      <svg viewBox="0 0 24 24"><path d="M7 3h10v18l-5-3-5 3z"/><path d="M9 8h6M9 12h6"/></svg>
+      <span>Мой заказ</span>
+    </button>
+    <button class="header-support" type="button" onclick="go('support')" aria-label="Открыть поддержку" title="Поддержка">
+      <svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/><path d="M9.5 9a2.5 2.5 0 0 1 4.8 1c0 1.7-2.3 2-2.3 3.5M12 17h.01"/></svg>
+      <span>Поддержка</span>
+    </button>
+    <button class="header-cart" type="button" id="openCart" aria-label="Открыть корзину">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg>
+      <span>Корзина</span><b id="cart-count">0</b>
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <section class="page active" id="page-home" data-page="home">
+    <div class="reveal">
+      <div class="hero-badge">КОНФИГУРАТОР МАТРАСОВ</div>
+    </div>
+
+    <h1 class="hero-h1" id="heroTitle">
+      <span class="line">ПОДБЕРИТЕ МАТРАС</span>
+      <span class="line"><span class="accent">ПОД СВОЙ СОН.</span></span>
+    </h1>
+
+    <p class="hero-copy reveal">Выберите размер, высоту, цвет и жёсткость, а затем посмотрите конфигурацию в 3D. Стоимость рассчитывается по выбранным параметрам.</p>
+
+    <div class="hero-cta reveal" id="hero-cta">
+      <button class="btn btn-primary" onclick="go('configurator')">
+        Собрать матрас
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+      <button class="btn btn-ghost" onclick="go('catalog')">Смотреть каталог</button>
+    </div>
+    <p class="catalog-empty-state" id="hero-empty-state" hidden>Каталог скоро откроется. Новые модели появятся здесь после добавления администратором.</p>
+
+    <div class="hero-visual reveal">
+      <div class="hero-visual-tag">3D-модель матраса</div>
+      <canvas id="heroCanvas" aria-label="Трёхмерная визуализация матраса"></canvas>
+      <div class="hero-particles" id="hero-particles"></div>
+    </div>
+
+    <div class="hero-stats reveal" id="hero-stats">
+      <div class="stat"><b data-count="13" data-suffix="">13</b><span>Размеров</span></div>
+      <div class="stat"><b data-count="3" data-suffix="">3</b><span>Цвета</span></div>
+      <div class="stat"><b data-count="3" data-suffix="">3</b><span>Высоты</span></div>
+      <div class="stat"><b data-count="3" data-suffix="">3</b><span>Жёсткости</span></div>
+    </div>
+
+    <div class="ticker reveal">
+      <div class="ticker-track">
+        <span><b>01</b> НЕЗАВИСИМЫЙ ПРУЖИННЫЙ БЛОК</span>
+        <span><b>02</b> ПРЕМИАЛЬНАЯ ТКАНЬ</span>
+        <span><b>03</b> ИНДИВИДУАЛЬНАЯ КОНФИГУРАЦИЯ</span>
+        <span><b>04</b> ЖЁСТКОСТЬ НА ВЫБОР</span>
+        <span><b>05</b> 3D ВИЗУАЛИЗАЦИЯ</span>
+      </div>
+      <div class="ticker-track" aria-hidden="true">
+        <span><b>01</b> НЕЗАВИСИМЫЙ ПРУЖИННЫЙ БЛОК</span>
+        <span><b>02</b> ПРЕМИАЛЬНАЯ ТКАНЬ</span>
+        <span><b>03</b> ИНДИВИДУАЛЬНАЯ КОНФИГУРАЦИЯ</span>
+        <span><b>04</b> ЖЁСТКОСТЬ НА ВЫБОР</span>
+        <span><b>05</b> 3D ВИЗУАЛИЗАЦИЯ</span>
+      </div>
+    </div>
+
+    <div class="section-head" style="margin-top:110px;margin-bottom:40px">
+      <div class="section-label reveal">Как мы работаем</div>
+      <h2 class="section-title reveal">От идеи до сна</h2>
+      <p class="section-sub reveal">Выберите параметры, проверьте расчёт и отправьте заявку на подтверждение.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><h4>Выберите размер</h4><p>Подберите габариты под вашу спальню и привычки сна.</p></div>
+      <div class="step reveal"><h4>Настройте детали</h4><p>Цвет боковин, высоту и жёсткость - под ваши предпочтения.</p></div>
+      <div class="step reveal"><h4>Получите расчёт</h4><p>Оставьте контакт и выбранную конфигурацию для обсуждения.</p></div>
+    </div>
+
+    <div class="section-head" style="margin-top:110px;margin-bottom:40px">
+      <div class="section-label reveal">Детали важны</div>
+      <h2 class="section-title reveal">Больше, чем просто матрас</h2>
+    </div>
+    <div class="features">
+      <article class="feature reveal">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2.8 20 6v6.2c0 4.4-3.1 7.9-8 9.2-4.9-1.3-8-4.8-8-9.2V6z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></svg>
+        </div>
+        <small>01 / ЖЁСТКОСТЬ</small>
+        <h3>Выберите уровень поддержки</h3>
+        <p>В конфигураторе доступны мягкий, средний и жёсткий варианты. Подберите тот, который вам удобнее.</p>
+      </article>
+      <article class="feature reveal">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><path d="m12 2.8 9 4.6-9 4.6-9-4.6z"/><path d="m3 12 9 4.6 9-4.6M3 16.4l9 4.6 9-4.6"/></svg>
+        </div>
+        <small>02 / НАСТРОЙКА</small>
+        <h3>Параметры на выбор</h3>
+        <p>Сравните доступные размеры, цвета и высоту, а затем настройте матрас под свои предпочтения.</p>
+      </article>
+      <article class="feature reveal">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.6"/></svg>
+        </div>
+        <small>03 / ПРЕДПРОСМОТР</small>
+        <h3>Посмотрите модель в 3D</h3>
+        <p>Вращайте модель и оцените выбранный размер и цвет до отправки заявки. Изображение носит ознакомительный характер.</p>
+      </article>
+    </div>
+
+  </section>
+
+  <section class="page" id="page-reviews" data-page="reviews">
+    <div class="section-head">
+      <div class="section-label reveal">Отзывы покупателей</div>
+      <h2 class="section-title reveal">Ваш опыт важен</h2>
+      <p class="section-sub reveal">Оставить отзыв можно после доставки. Понадобится телефон, указанный при покупке.</p>
+    </div>
+    <div class="reviews-layout">
+      <div>
+        <div class="reviews-summary" id="reviews-summary" aria-live="polite"></div>
+        <div class="reviews-list" id="reviews-list" aria-live="polite"><p class="section-sub">Загружаем отзывы…</p></div>
+      </div>
+      <form class="review-form" id="review-form">
+        <h3>Оставить отзыв</h3>
+        <p>Имя будет взято из последнего доставленного заказа на этот телефон. Каждый заказ может получить один отзыв.</p>
+        <label class="review-field">Телефон из заказа<input name="phone" type="tel" maxlength="30" autocomplete="tel" required></label>
+        <label class="review-field">Оценка<select name="rating" required><option value="5">5 - отлично</option><option value="4">4 - хорошо</option><option value="3">3 - нормально</option><option value="2">2 - плохо</option><option value="1">1 - очень плохо</option></select></label>
+        <label class="review-field">Отзыв<textarea name="text" minlength="10" maxlength="1000" required></textarea></label>
+        <button class="btn btn-primary" type="submit">Отправить отзыв</button>
+        <p class="review-message" id="review-message" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="page" id="page-support" data-page="support">
+    <div class="section-head">
+      <div class="section-label reveal">Помощь</div>
+      <h2 class="section-title reveal">Поддержка и ответы</h2>
+      <p class="section-sub reveal">Посмотрите ответы на частые вопросы или напишите нам в чат. Переписка хранится 72 часа после последнего сообщения.</p>
+    </div>
+    <div class="support-grid">
+      <div class="faq-list">
+        <details class="faq-item"><summary>Как узнать статус заказа?</summary><p>Откройте вкладку «Заказ» и введите код отслеживания из подтверждения заказа.</p></details>
+        <details class="faq-item"><summary>Когда можно оставить отзыв?</summary><p>После доставки заказа. Для поиска заказа укажите телефон, который вы оставили при покупке.</p></details>
+        <details class="faq-item"><summary>Как уточнить характеристики матраса?</summary><p>Напишите в чат поддержки. Перед покупкой менеджер поможет уточнить состав и характеристики выбранной модели.</p></details>
+      </div>
+      <section class="support-chat" aria-label="Чат с поддержкой">
+        <div class="support-chat-head"><strong>Чат с поддержкой</strong><span id="support-expiry">Ответим здесь</span></div>
+        <div class="chat-messages" id="support-messages" aria-live="polite"><p class="chat-empty">Напишите нам, и администратор ответит в этом чате.</p></div>
+        <form id="support-chat-form">
+          <div class="chat-profile" id="support-profile">
+            <label>Ваше имя<input name="name" maxlength="60" autocomplete="name" required></label>
+            <label>Телефон или почта<input name="contact" maxlength="100" autocomplete="email"></label>
+          </div>
+          <div class="chat-compose"><textarea name="text" placeholder="Напишите сообщение…" maxlength="2000" required></textarea><button class="btn btn-primary" type="submit" aria-label="Отправить сообщение">Отправить</button></div>
+          <p class="chat-status" id="support-status" role="status"></p>
+        </form>
+      </section>
+    </div>
+  </section>
+
+  <section class="page" id="page-catalog" data-page="catalog">
+    <div class="section-head">
+      <div class="section-label reveal">Каталог</div>
+      <h2 class="section-title reveal">Коллекции для сна</h2>
+      <p class="section-sub reveal">Выберите коллекцию, настройте размер и цвет - в каталоге собраны варианты матрасов, а не только размеры.</p>
+    </div>
+    <div class="catalog-toolbar" id="catalog-toolbar"></div>
+    <div class="catalog-filters hidden" id="catalog-filters"></div>
+    <div class="catalog-grid" id="catalog-grid"></div>
+    <div class="catalog-empty-state" id="catalog-empty-state" hidden>
+      <span>КАТАЛОГ ОБНОВЛЯЕТСЯ В РЕАЛЬНОМ ВРЕМЕНИ</span>
+      <h3>Пока моделей нет</h3>
+      <p>Когда администратор добавит коллекцию, она автоматически появится здесь - обновлять страницу не нужно.</p>
+    </div>
+    <p class="catalog-live-status" id="catalog-sync-status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="page" id="page-configurator" data-page="configurator">
+    <div class="section-head">
+      <div class="section-label reveal">Интерактивная конфигурация</div>
+      <h2 class="section-title reveal">Собери свой матрас</h2>
+      <p class="section-sub reveal">Все настройки связаны с моделью и предварительной стоимостью. Поворачивайте матрас мышкой или пальцем.</p>
+    </div>
+
+    <div class="catalog-empty-state" id="configurator-empty-state" hidden>
+      <span>КОНФИГУРАТОР</span>
+      <h3>Пока нет доступных моделей</h3>
+      <p>Добавленные администратором коллекции появятся здесь автоматически.</p>
+    </div>
+    <div class="studio reveal">
+      <div>
+        <div class="studio-view">
+          <div class="view-top">
+            <span>3D-модель матраса</span>
+            <span>↔ ВРАЩАЙТЕ МЫШЬЮ ИЛИ ПАЛЬЦЕМ</span>
+          </div>
+          <canvas id="studioCanvas" aria-label="Вращаемая модель матраса" role="img"></canvas>
+          <div class="view-bottom">
+            <div>
+              <span>Выбранный размер</span>
+              <strong id="viewModel">160 × 200 СМ</strong>
+              <small id="viewStyle">БЕЛЫЙ / ВЫСОТА 22 СМ</small>
+            </div>
+            <span class="rotate-hint">
+              <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 8.4 5.8"/><path d="M20.5 3.5v5h-5"/></svg>
+              вращайте мышью
+            </span>
+          </div>
+          <div class="view-meta">
+            <span><b><svg viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 6.5"/></svg></b> НЕЗАВИСИМЫЙ БЛОК</span>
+            <span><b><svg viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 6.5"/></svg></b> ОБЪЁМНАЯ ПРОШИВКА</span>
+            <span><b><svg viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 6.5"/></svg></b> РЕАЛЬНЫЕ ПРОПОРЦИИ</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="controls-head">
+          <span>
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2 2 2 0 1 1-4 0 1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15a2 2 0 1 1 0-4 1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 4.1a2 2 0 1 1 4 0 1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 11a2 2 0 1 1 0 4Z"/></svg>
+            Параметры матраса
+          </span>
+          <button class="text-btn" type="button" id="reset">
+            Сбросить
+            <svg viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1M3.5 4.5V10h5.5"/></svg>
+          </button>
+        </div>
+
+        <div class="option-group">
+          <div class="option-head"><span>00 / Коллекция</span><span>Выберите модель</span></div>
+          <select id="familyOptions" class="family-select" aria-label="Коллекция матраса"></select>
+        </div>
+
+        <div class="option-group">
+          <div class="option-head"><span>01 / Размер</span><span>13 форматов</span></div>
+          <div class="size-grid" id="sizeOptions"></div>
+        </div>
+
+        <div class="option-group">
+          <div class="option-head"><span>02 / Цвет боковин</span><span>Верх - белый</span></div>
+          <div class="swatches" id="colorOptions"></div>
+        </div>
+
+        <div class="option-group">
+          <div class="option-head"><span>03 / Высота</span><span>Толщина матраса</span></div>
+          <div class="choice-grid three" id="heightOptions"></div>
+        </div>
+
+        <div class="option-group">
+          <div class="option-head"><span>04 / Жёсткость</span><span>Уровень поддержки</span></div>
+          <div class="choice-grid three" id="firmnessOptions"></div>
+        </div>
+
+        <div class="price-panel" id="pricePanel">
+          <div class="price-panel-top"><span>Предварительная стоимость</span><span>Расчёт</span></div>
+          <strong class="price-value" id="totalPrice">39 500 ₽</strong>
+          <p id="priceNote">Ориентир без доставки. Подъём - 100 ₽ за этаж.</p>
+          <button class="btn btn-primary" type="button" onclick="go('contact')">
+            Получить точный расчёт
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+          <button class="secondary" id="copyConfig" type="button">
+            <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H6a3 3 0 0 0-3 3v6.5A2.5 2.5 0 0 0 5.5 15"/></svg>
+            Скопировать комплектацию
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="page-materials" data-page="materials">
+    <div class="section-head">
+      <div class="section-label reveal">Инженерия сна</div>
+      <h2 class="section-title reveal">Простая форма. Продуманно внутри.</h2>
+      <p class="section-sub reveal">Пример конструкции для знакомства с конфигуратором. Состав и характеристики конкретной модели нужно подтвердить перед заказом.</p>
+    </div>
+
+    <div class="tech">
+      <div class="tech-main reveal">
+        <div class="section-label">Пример конструкции</div>
+        <h3>22 СМ.<br><span>СРЕДНЯЯ ВЫСОТА.</span></h3>
+        <p>В демонстрационной модели показаны пружинный блок, слои наполнителя и чехол. Точный состав, материалы и гарантию уточняйте у менеджера до оформления заказа.</p>
+      </div>
+      <div class="tech-list reveal">
+        <div class="tech-item"><strong>01 / Чехол</strong><span>Вариант отделки</span></div>
+        <div class="tech-item"><strong>02 / Стежка</strong><span>Объёмная прошивка</span></div>
+        <div class="tech-item"><strong>03 / Наполнитель</strong><span>Слои наполнителя</span></div>
+        <div class="tech-item"><strong>04 / Пружины</strong><span>Независимый блок</span></div>
+        <div class="tech-item"><strong>05 / Бортик</strong><span>Оформление края</span></div>
+        <div class="tech-item"><strong>06 / Основание</strong><span>Нижний слой</span></div>
+        <div class="tech-item"><strong>07 / Жёсткость</strong><span>3 уровня поддержки</span></div>
+        <div class="tech-item"><strong>08 / Высота</strong><span>18 / 22 / 26 см</span></div>
+      </div>
+    </div>
+
+    <div class="section-head" style="margin-top:100px;margin-bottom:40px">
+      <div class="section-label reveal">Дополнительно</div>
+      <h2 class="section-title reveal">Продуманные детали</h2>
+    </div>
+    <div class="features">
+      <article class="feature reveal">
+        <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H12L11 22l8.5-11.5H12z"/></svg></div>
+        <small>01 / Fabric</small>
+        <h3>Премиальная ткань</h3>
+        <p>Гипоаллергенный чехол с дышащей структурой, приятный на ощупь и устойчивый к износу.</p>
+      </article>
+      <article class="feature reveal">
+        <div class="feature-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18"/></svg></div>
+        <small>02 / Springs</small>
+        <h3>Независимый блок</h3>
+        <p>Каждая пружина работает автономно - точечная поддержка без эффекта «волны».</p>
+      </article>
+      <article class="feature reveal">
+        <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M5 21h14M6 21V9.5A2.5 2.5 0 0 1 8.5 7h7A2.5 2.5 0 0 1 18 9.5V21"/><path d="M9 7V5h6v2"/></svg></div>
+        <small>03 / Height</small>
+        <h3>Три высоты</h3>
+        <p>18 см для лёгкой поддержки, 22 см - оптимальный баланс, 26 см - максимальный комфорт.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="page" id="page-contact" data-page="contact">
+    <div class="section-head">
+      <div class="section-label reveal">Связаться</div>
+      <h2 class="section-title reveal">Оформление заказа</h2>
+      <p class="section-sub reveal">Оставьте данные для доставки - менеджер подтвердит заказ. Подъём на один этаж - 100 ₽.</p>
+    </div>
+
+    <div class="order-wrap reveal">
+      <form id="leadForm" novalidate>
+        <div class="form-grid">
+          <div class="input-group">
+            <svg class="input-icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <input type="text" name="name" id="leadName" placeholder="Как вас зовут?" maxlength="80" required>
+          </div>
+          <div class="input-group">
+            <svg class="input-icon" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <input type="tel" name="contact" id="leadContact" placeholder="Номер телефона" maxlength="30" autocomplete="tel" required>
+          </div>
+          <div class="input-group">
+            <input type="text" name="city" id="leadCity" placeholder="Город" maxlength="100" autocomplete="address-level2" required>
+          </div>
+          <div class="input-group">
+            <input type="text" name="address" id="leadAddress" placeholder="Адрес доставки" maxlength="200" autocomplete="street-address" required>
+          </div>
+          <div class="input-group">
+            <input type="number" name="floors" id="leadFloors" placeholder="Этаж" min="1" max="100" value="1" required>
+          </div>
+          <div class="input-group">
+            <select name="payment" id="leadPayment" required>
+              <option value="cash">Наличными при получении</option>
+              <option value="terminal">Картой через терминал на месте</option>
+            </select>
+          </div>
+          <div class="input-group full">
+            <label class="consent-row"><input type="checkbox" id="leadMovers"><span>Нужны грузчики для подъёма</span></label>
+          </div>
+          <div class="input-group full area">
+            <svg class="input-icon" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            <textarea name="message" id="leadMessage" placeholder="Комментарий к доставке (необязательно)"></textarea>
+          </div>
+          <div class="input-group full">
+            <div class="form-snapshot" id="leadSnapshot">ВЫБРАНО: <b>Слип Макс / 160 × 200 см / Белый / 39 500 ₽</b></div>
+          </div>
+          <div class="input-group full">
+            <label class="consent-row">
+              <input type="checkbox" id="demoConsent" required>
+              <span>Согласен на обработку данных для оформления и доставки заказа.</span>
+            </label>
+          </div>
+        </div>
+        <button class="btn btn-primary" type="submit" style="width:100%;margin-top:22px">
+          Оформить заказ
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+        <p class="legal" style="margin-top:14px">Подъём: 100 ₽ за каждый этаж для одной позиции. Оплата наличными или картой через терминал при доставке.</p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <strong>ГАРМОНИЯ СНА<span>.</span></strong>
+  <span>ПРОСТРАНСТВО ДЛЯ СПОКОЙНОГО СНА</span>
+  <a onclick="go('home');window.scrollTo({top:0,behavior:'smooth'})">
+    НАВЕРХ
+    <svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+  </a>
+</footer>
+
+<nav class="bottom-nav" id="bottom-nav">
+  <button class="nav-item active" data-page="home">
+    <svg viewBox="0 0 24 24"><path d="M3 12l9-9 9 9"/><path d="M5 10v10h14V10"/></svg>
+    <span>Главная</span>
+  </button>
+  <button class="nav-item" data-page="catalog">
+    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    <span>Каталог</span>
+  </button>
+  <button class="nav-item" data-page="configurator">
+    <svg viewBox="0 0 24 24"><path d="M12 2.8 21 7.4v9.2L12 21.2 3 16.6V7.4z"/><path d="M3 7.4 12 12l9-4.6M12 12v9.2"/></svg>
+    <span>Конфиг</span>
+  </button>
+  <button class="nav-item" data-page="materials">
+    <svg viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M5 20V8l7-5 7 5v12"/><rect x="9" y="13" width="6" height="7"/></svg>
+    <span>Материалы</span>
+  </button>
+  <button class="nav-item" data-page="contact">
+    <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    <span>Контакты</span>
+  </button>
+  <button class="nav-item" data-page="reviews" aria-label="Отзывы" title="Отзывы">
+    <svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"/></svg>
+    <span>Отзывы</span>
+  </button>
+</nav>
+
+<section class="page tracking-page" id="page-track" data-page="track">
+  <div class="section-head">
+    <div class="section-label">Мой заказ</div>
+    <h2 class="section-title">Путь к вашему сну</h2>
+    <p class="section-sub">Матрас, стоимость и текущий этап доставки - на одной карточке.</p>
+  </div>
+  <div id="tracking-result" class="tracking-result" aria-live="polite"></div>
+</section>
+
+<div class="cart-backdrop" id="cart-backdrop">
+  <aside class="cart-drawer" aria-label="Корзина">
+    <div class="cart-heading"><h2>Ваша корзина</h2><button type="button" id="closeCart" aria-label="Закрыть">×</button></div>
+    <div id="cart-items"></div>
+    <div class="cart-total" id="cart-total"></div>
+    <button type="button" class="btn btn-primary" id="checkoutCart">Перейти к оформлению</button>
+  </aside>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="modalTitle">Обращение подготовлено</h3>
+      <button class="modal-close" type="button" id="closeModal" aria-label="Закрыть">✕</button>
+    </div>
+    <p>Это демонстрационная версия: данные не отправлены. Текст ниже можно скопировать и передать менеджеру.</p>
+    <textarea id="preparedText" readonly aria-label="Текст обращения"></textarea>
+    <div class="modal-actions">
+      <button type="button" id="modalCopy">
+        <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H6a3 3 0 0 0-3 3v6.5A2.5 2.5 0 0 0 5.5 15"/></svg>
+        Скопировать
+      </button>
+      <button type="button" id="modalDownload">
+        <svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>
+        Скачать .txt
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+
+
+
+const sizes = {
+  '80x190':  { w: 0.80, l: 1.90, price: 15500, label: '80 × 190',  type: 'КОМПАКТНЫЙ' },
+  '80x200':  { w: 0.80, l: 2.00, price: 16500, label: '80 × 200',  type: 'КОМПАКТНЫЙ' },
+  '90x190':  { w: 0.90, l: 1.90, price: 17500, label: '90 × 190',  type: 'ОДНОМЕСТНЫЙ' },
+  '90x200':  { w: 0.90, l: 2.00, price: 18500, label: '90 × 200',  type: 'ОДНОМЕСТНЫЙ' },
+  '120x190': { w: 1.20, l: 1.90, price: 23500, label: '120 × 190', type: 'ПОЛУТОРНЫЙ' },
+  '120x200': { w: 1.20, l: 2.00, price: 25000, label: '120 × 200', type: 'ПОЛУТОРНЫЙ' },
+  '140x190': { w: 1.40, l: 1.90, price: 29500, label: '140 × 190', type: 'СТАНДАРТ' },
+  '140x200': { w: 1.40, l: 2.00, price: 31500, label: '140 × 200', type: 'СТАНДАРТ' },
+  '160x190': { w: 1.60, l: 1.90, price: 36500, label: '160 × 190', type: 'КОМФОРТ' },
+  '160x200': { w: 1.60, l: 2.00, price: 38500, label: '160 × 200', type: 'ХИТ КАТАЛОГА' },
+  '180x190': { w: 1.80, l: 1.90, price: 44500, label: '180 × 190', type: 'FAMILY' },
+  '180x200': { w: 1.80, l: 2.00, price: 47000, label: '180 × 200', type: 'FAMILY' },
+  '200x200': { w: 2.00, l: 2.00, price: 55500, label: '200 × 200', type: 'KING SIZE' }
+};
+
+const colors = {
+  white: { label: 'Белый',  side: '#f6f6f6', sideDark: '#d8d8d8', swatch: '#f2f2f2', extra: 0 },
+  gray:  { label: 'Серый', side: '#858585', sideDark: '#5d5d5d', swatch: '#858585', extra: 2500 },
+  black: { label: 'Чёрный', side: '#26262c', sideDark: '#161619', swatch: '#26262c', extra: 2500 },
+  blue: { label: 'Синий', side: '#3a5685', sideDark: '#2a3d5e', swatch: '#3a5685', extra: 2500 }
+};
+
+const heights = {
+  '18': { label: '18 см', h: 0.18, extra: -2000, note: 'Лёгкая' },
+  '22': { label: '22 см', h: 0.22, extra: 0,      note: 'База' },
+  '26': { label: '26 см', h: 0.26, extra: 4000,   note: 'Люкс' }
+};
+
+const firmness = {
+  soft:   { label: 'Мягкая',  cell: 0.17, extra: 0,    note: 'Комфорт' },
+  medium: { label: 'Средняя', cell: 0.145, extra: 1000, note: 'Баланс' },
+  hard:   { label: 'Жёсткая', cell: 0.115, extra: 1000, note: 'Поддержка' }
+};
+
+const TOP_COLOR = '#ffffff';
+const PIPING_COLOR = '#ffffff';
+const BOTTOM_COLOR = '#e8e8e8';
+
+const initial = {
+  size: '160x200',
+  color: 'white',
+  height: '22',
+  firmness: 'medium',
+  familyId: 'sleep-max'
+};
+let config = Object.assign({}, initial);
+const state = { currentPage: 'home' };
+const shop = { families: [], activeFamilyId: null, filters: { size: 'all', color: 'all', height: 'all', firmness: 'all' }, cart: [] };
+
+const fmt = v => new Intl.NumberFormat('ru-RU').format(Math.round(v)) + ' ₽';
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const $ = id => document.getElementById(id);
+const api = async (url, options) => {
+  const response = await fetch(url, { ...(options || {}), cache: 'no-store' });
+  const payload = response.status === 204 ? {} : await response.json();
+  if (!response.ok) throw new Error(payload.error || 'Не удалось выполнить запрос.');
+  return payload;
+};
+const isAdminPreviewMode = new URLSearchParams(window.location.search).get('adminPreview') === '1';
+const escapeHtml = value => String(value == null ? '' : value).replace(/[&<>"']/g, char =>
+  ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const currentFamily = () => shop.families.find(item => item.id === config.familyId) || shop.families[0] || null;
+
+
+
+
+const V3 = {
+  sub: (a,b)=>[a[0]-b[0], a[1]-b[1], a[2]-b[2]],
+  cross: (a,b)=>[a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]],
+  dot: (a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],
+  norm: a=>{const l=Math.hypot(a[0],a[1],a[2])||1; return [a[0]/l, a[1]/l, a[2]/l];},
+  lerp: (a,b,t)=>[a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t, a[2]+(b[2]-a[2])*t]
+};
+const LIGHT_DIR = V3.norm([0.42, 0.88, 0.34]);
+const RIM_DIR = V3.norm([-0.55, 0.6, -0.55]);
+
+function hexToRgb(hex){
+  let h = hex.replace('#','');
+  if(h.length === 3) h = h.split('').map(c=>c+c).join('');
+  const n = parseInt(h, 16);
+  return [(n>>16)&255, (n>>8)&255, n&255];
+}
+function shadeHex(hex, k){
+  const c = hexToRgb(hex);
+  const f = v => Math.max(0, Math.min(255, Math.round(v*k)));
+  return 'rgb(' + f(c[0]) + ',' + f(c[1]) + ',' + f(c[2]) + ')';
+}
+function lit(hex, n, amb){
+  amb = (amb === undefined) ? 0.65 : amb;
+  const d = Math.max(0, V3.dot(n, LIGHT_DIR));
+  const rim = Math.max(0, V3.dot(n, RIM_DIR)) * 0.15;
+  return shadeHex(hex, amb + (1-amb)*d + rim);
+}
+
+function mkFace(pts, o){
+  o = o || {};
+  let arr = pts;
+  let n = o.n;
+  if(!n){
+    n = V3.norm(V3.cross(V3.sub(arr[1], arr[0]), V3.sub(arr[2], arr[0])));
+  } else {
+    const nn = V3.cross(V3.sub(arr[1], arr[0]), V3.sub(arr[2], arr[0]));
+    if(V3.dot(nn, n) < 0) arr = arr.slice().reverse();
+  }
+  return {
+    pts: arr, n: n,
+    fill: o.fill || '#8a8a8a',
+    stroke: o.stroke || null,
+    lw: o.lw || 1,
+    detail: o.detail || null,
+    cull: o.cull !== false
+  };
+}
+
+function makeCamera(yaw, pitch, dist, target){
+  const cp = Math.cos(pitch), sp = Math.sin(pitch);
+  const pos = [
+    target[0] + dist*cp*Math.sin(yaw),
+    target[1] + dist*sp,
+    target[2] + dist*cp*Math.cos(yaw)
+  ];
+  const fwd = V3.norm(V3.sub(target, pos));
+  const right = V3.norm(V3.cross(fwd, [0,1,0]));
+  const up = V3.cross(right, fwd);
+  return {pos, fwd, right, up, dist};
+}
+function fitCamera(points, w, h, yaw, pitch, target, fillRatio, fov){
+  fov = fov || 0.62;
+  const focal = (h*0.5) / Math.tan(fov*0.5);
+  let dist = 12;
+  for(let it = 0; it < 4; it++){
+    const cam = makeCamera(yaw, pitch, dist, target);
+    let minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+    for(let i = 0; i < points.length; i++){
+      const d = V3.sub(points[i], cam.pos);
+      const z = V3.dot(d, cam.fwd);
+      if(z < 0.2) continue;
+      const sx = V3.dot(d, cam.right)/z*focal;
+      const sy = V3.dot(d, cam.up)/z*focal;
+      if(sx < minX) minX = sx;
+      if(sx > maxX) maxX = sx;
+      if(sy < minY) minY = sy;
+      if(sy > maxY) maxY = sy;
+    }
+    const bw = Math.max(maxX - minX, 1e-3);
+    const bh = Math.max(maxY - minY, 1e-3);
+    const need = Math.max(bw/(w*fillRatio), bh/(h*fillRatio));
+    if(Math.abs(need - 1) < 0.015) break;
+    dist *= need;
+  }
+  return makeCamera(yaw, pitch, dist, target);
+}
+
+
+
+
+function roundedRectOutline(hw, hl, R, segs){
+  R = Math.max(0.005, Math.min(R, Math.min(hw, hl) * 0.98));
+  const cx = hw - R, cz = hl - R;
+  const pts = [];
+
+  pts.push([hw, -hl+R]);
+  pts.push([hw,  hl-R]);
+
+  for(let i = 1; i <= segs; i++){
+    const a = (i/segs) * Math.PI/2;
+    pts.push([cx + R*Math.cos(a), cz + R*Math.sin(a)]);
+  }
+
+  pts.push([-hw+R, hl]);
+
+  for(let i = 1; i <= segs; i++){
+    const a = Math.PI/2 + (i/segs) * Math.PI/2;
+    pts.push([-cx + R*Math.cos(a), cz + R*Math.sin(a)]);
+  }
+
+  pts.push([-hw, -hl+R]);
+
+  for(let i = 1; i <= segs; i++){
+    const a = Math.PI + (i/segs) * Math.PI/2;
+    pts.push([-cx + R*Math.cos(a), -cz + R*Math.sin(a)]);
+  }
+
+  pts.push([hw-R, -hl]);
+
+  for(let i = 1; i < segs; i++){
+    const a = 3*Math.PI/2 + (i/segs) * Math.PI/2;
+    pts.push([cx + R*Math.cos(a), -cz + R*Math.sin(a)]);
+  }
+
+  return pts;
+}
+
+ 
+let fabricTextureCanvas = null;
+const patternCache = new WeakMap();
+
+function getFabricPattern(ctx){
+  if(patternCache.has(ctx)) return patternCache.get(ctx);
+  if(!fabricTextureCanvas){
+    const S = 96;
+    fabricTextureCanvas = document.createElement('canvas');
+    fabricTextureCanvas.width = S;
+    fabricTextureCanvas.height = S;
+    const fctx = fabricTextureCanvas.getContext('2d');
+
+    fctx.fillStyle = 'rgb(128,128,128)';
+    fctx.fillRect(0, 0, S, S);
+
+    for(let y = 0; y < S; y += 2){
+      const v = 128 + Math.floor(Math.random() * 20) - 10;
+      fctx.fillStyle = 'rgb(' + v + ',' + v + ',' + v + ')';
+      fctx.fillRect(0, y, S, 1);
+    }
+    for(let x = 0; x < S; x += 2){
+      const v = 128 + Math.floor(Math.random() * 20) - 10;
+      fctx.fillStyle = 'rgba(' + v + ',' + v + ',' + v + ',0.55)';
+      fctx.fillRect(x, 0, 1, S);
+    }
+    const img = fctx.getImageData(0, 0, S, S);
+    for(let i = 0; i < img.data.length; i += 4){
+      const n = (Math.random() - 0.5) * 14;
+      img.data[i]   = Math.max(0, Math.min(255, img.data[i] + n));
+      img.data[i+1] = Math.max(0, Math.min(255, img.data[i+1] + n));
+      img.data[i+2] = Math.max(0, Math.min(255, img.data[i+2] + n));
+    }
+    fctx.putImageData(img, 0, 0);
+  }
+  const pat = ctx.createPattern(fabricTextureCanvas, 'repeat');
+  patternCache.set(ctx, pat);
+  return pat;
+}
+
+function applyFabricNoise(ctx, alpha){
+  ctx.save();
+  ctx.globalAlpha = alpha || 0.08;
+  ctx.globalCompositeOperation = 'overlay';
+  ctx.fillStyle = getFabricPattern(ctx);
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawEdgeAO(ctx, proj, p00, p01, p10, p11){
+  const q00 = proj(p00), q01 = proj(p01);
+  const q10 = proj(p10), q11 = proj(p11);
+  if(q00[2] <= 0.1 || q01[2] <= 0.1 || q10[2] <= 0.1 || q11[2] <= 0.1) return;
+
+  ctx.save();
+  ctx.globalCompositeOperation = 'multiply';
+
+  const gTop = ctx.createLinearGradient(0, (q10[1] + q11[1])/2, 0, (q10[1] + q11[1])/2 + 8);
+  gTop.addColorStop(0, 'rgba(90,90,110,0.55)');
+  gTop.addColorStop(1, 'rgba(255,255,255,1)');
+  ctx.strokeStyle = gTop;
+  ctx.lineWidth = 7;
+  ctx.beginPath();
+  ctx.moveTo(q10[0], q10[1]);
+  ctx.lineTo(q11[0], q11[1]);
+  ctx.stroke();
+
+  const gBot = ctx.createLinearGradient(0, (q00[1] + q01[1])/2, 0, (q00[1] + q01[1])/2 - 9);
+  gBot.addColorStop(0, 'rgba(90,90,110,0.6)');
+  gBot.addColorStop(1, 'rgba(255,255,255,1)');
+  ctx.strokeStyle = gBot;
+  ctx.lineWidth = 8;
+  ctx.beginPath();
+  ctx.moveTo(q00[0], q00[1]);
+  ctx.lineTo(q01[0], q01[1]);
+  ctx.stroke();
+
+  ctx.restore();
+}
+
+function drawWavyStitch(ctx, proj, p00, p01, p10, p11, d0, d1){
+  const steps = Math.max(8, Math.ceil(Math.hypot(p01[0]-p00[0], p01[2]-p00[2]) * 40));
+  const lines = 5;
+  const amp = 0.010;
+  const freq = 22;
+
+  for(let l = 1; l <= lines; l++){
+    const yNorm = l / (lines + 1);
+
+    const points = [];
+    for(let s = 0; s <= steps; s++){
+      const t = s / steps;
+      const b = V3.lerp(p00, p01, t);
+      const top = V3.lerp(p10, p11, t);
+      const dist = d0 + (d1 - d0) * t;
+      const yOff = Math.sin(dist * freq) * amp;
+      const pt = V3.lerp(b, top, yNorm);
+      points.push(proj([pt[0], pt[1] + yOff, pt[2]]));
+    }
+
+    ctx.strokeStyle = 'rgba(0,0,0,0.28)';
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    let started = false;
+    for(const p of points){
+      if(p[2] > 0.1){
+        if(!started){ ctx.moveTo(p[0], p[1]); started = true; }
+        else ctx.lineTo(p[0], p[1]);
+      } else started = false;
+    }
+    ctx.stroke();
+
+    ctx.strokeStyle = 'rgba(60,60,75,0.5)';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    started = false;
+    for(const p of points){
+      if(p[2] > 0.1){
+        if(!started){ ctx.moveTo(p[0], p[1]); started = true; }
+        else ctx.lineTo(p[0], p[1]);
+      } else started = false;
+    }
+    ctx.stroke();
+
+    ctx.strokeStyle = 'rgba(255,255,255,0.7)';
+    ctx.lineWidth = 0.8;
+    ctx.beginPath();
+    started = false;
+    for(const p of points){
+      const px = p[0], py = p[1] - 0.9;
+      if(p[2] > 0.1){
+        if(!started){ ctx.moveTo(px, py); started = true; }
+        else ctx.lineTo(px, py);
+      } else started = false;
+    }
+    ctx.stroke();
+  }
+}
+
+function drawQuiltPattern(ctx, proj, W, L, y, opts){
+  opts = opts || {};
+  const brightness = opts.brightness || 1;
+  const cell = opts.cell || 0.145;
+  const hw = W/2, hl = L/2;
+  const nx = Math.max(2, Math.round(W / cell));
+  const nz = Math.max(2, Math.round(L / cell));
+  const dx = W / nx;
+  const dz = L / nz;
+
+  applyFabricNoise(ctx, 0.06);
+
+  const c0 = brightness >= 0.9 ? [255,255,255] : [235,235,238];
+  const c1 = brightness >= 0.9 ? [251,251,251] : [225,225,230];
+  const c2 = brightness >= 0.9 ? [239,239,239] : [210,210,218];
+  const c3 = brightness >= 0.9 ? [214,214,214] : [180,180,190];
+
+  for(let i = 0; i < nx; i++){
+    for(let j = 0; j < nz; j++){
+      const cx = -hw + dx*0.5 + i*dx;
+      const cz = -hl + dz*0.5 + j*dz;
+
+      const pw = dx * 0.48;
+      const pl = dz * 0.48;
+
+      const c00 = proj([cx - pw, y, cz - pl]);
+      const c10 = proj([cx + pw, y, cz - pl]);
+      const c11 = proj([cx + pw, y, cz + pl]);
+      const c01 = proj([cx - pw, y, cz + pl]);
+      const pc  = proj([cx, y, cz]);
+
+      if(c00[2] <= 0.1 || c10[2] <= 0.1 || c11[2] <= 0.1 || c01[2] <= 0.1) continue;
+
+      const rx = Math.hypot(c10[0]-c00[0], c10[1]-c00[1]) * 0.5;
+      const ry = Math.hypot(c01[0]-c00[0], c01[1]-c00[1]) * 0.5;
+      if(rx < 1 || ry < 1) continue;
+
+      const g = ctx.createRadialGradient(pc[0], pc[1], 0, pc[0], pc[1], Math.max(rx, ry) * 1.15);
+      g.addColorStop(0, 'rgb(' + c0[0] + ',' + c0[1] + ',' + c0[2] + ')');
+      g.addColorStop(0.45, 'rgb(' + c1[0] + ',' + c1[1] + ',' + c1[2] + ')');
+      g.addColorStop(0.8, 'rgb(' + c2[0] + ',' + c2[1] + ',' + c2[2] + ')');
+      g.addColorStop(1, 'rgb(' + c3[0] + ',' + c3[1] + ',' + c3[2] + ')');
+
+      ctx.beginPath();
+      ctx.moveTo(c00[0], c00[1]);
+      ctx.lineTo(c10[0], c10[1]);
+      ctx.lineTo(c11[0], c11[1]);
+      ctx.lineTo(c01[0], c01[1]);
+      ctx.closePath();
+      ctx.fillStyle = g;
+      ctx.fill();
+
+      const dimpleR = Math.max(rx, ry) * 0.18;
+      const dg = ctx.createRadialGradient(pc[0], pc[1], 0, pc[0], pc[1], dimpleR);
+      dg.addColorStop(0, 'rgba(210,210,215,0.85)');
+      dg.addColorStop(0.5, 'rgba(240,240,242,0.45)');
+      dg.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = dg;
+      ctx.beginPath();
+      ctx.ellipse(pc[0], pc[1], dimpleR, dimpleR * 0.7, 0, 0, Math.PI*2);
+      ctx.fill();
+
+      ctx.strokeStyle = 'rgba(120,115,110,0.55)';
+      ctx.lineWidth = 1.3;
+      ctx.beginPath();
+      ctx.moveTo(c00[0], c00[1]);
+      ctx.lineTo(c10[0], c10[1]);
+      ctx.lineTo(c11[0], c11[1]);
+      ctx.lineTo(c01[0], c01[1]);
+      ctx.closePath();
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(255,255,255,0.75)';
+      ctx.lineWidth = 0.8;
+      ctx.beginPath();
+      ctx.moveTo(c00[0] + 0.5, c00[1] + 0.5);
+      ctx.lineTo(c10[0] + 0.5, c10[1] + 0.5);
+      ctx.lineTo(c11[0] + 0.5, c11[1] + 0.5);
+      ctx.lineTo(c01[0] + 0.5, c01[1] + 0.5);
+      ctx.closePath();
+      ctx.stroke();
+    }
+  }
+
+  ctx.setLineDash([4, 3]);
+  ctx.strokeStyle = 'rgba(140,135,130,0.7)';
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  for(let i = 0; i <= nx; i++){
+    const x = -hw + i*dx;
+    const p0 = proj([x, y, -hl]);
+    const p1 = proj([x, y, hl]);
+    if(p0[2] > 0.1 && p1[2] > 0.1){ ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); }
+  }
+  for(let j = 0; j <= nz; j++){
+    const z = -hl + j*dz;
+    const p0 = proj([-hw, y, z]);
+    const p1 = proj([hw, y, z]);
+    if(p0[2] > 0.1 && p1[2] > 0.1){ ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); }
+  }
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  drawBorderStitching(ctx, proj, W, L, y);
+}
+
+function drawBorderStitching(ctx, proj, W, L, y){
+  const hw = W/2, hl = L/2;
+  const R = Math.min(W, L) * 0.03;
+  const insets = [0.012, 0.022, 0.032];
+  const styles = [
+    { color: 'rgba(140,135,130,0.6)', width: 1.5, dash: [3, 3] },
+    { color: 'rgba(255,255,255,0.85)', width: 0.9, dash: [] },
+    { color: 'rgba(175,170,165,0.5)', width: 1.0, dash: [2, 4] }
+  ];
+
+  for(let k = 0; k < insets.length; k++){
+    const inset = insets[k];
+    const pts = roundedRectOutline(hw - inset, hl - inset, Math.max(0.01, R - inset), 24);
+    const projPts = pts.map(p => proj([p[0], y, p[1]]));
+    if(!projPts.every(p => p[2] > 0.1)) continue;
+
+    const st = styles[k];
+    ctx.strokeStyle = st.color;
+    ctx.lineWidth = st.width;
+    ctx.setLineDash(st.dash);
+    ctx.beginPath();
+    ctx.moveTo(projPts[0][0], projPts[0][1]);
+    for(let i = 1; i < projPts.length; i++) ctx.lineTo(projPts[i][0], projPts[i][1]);
+    ctx.closePath();
+    ctx.stroke();
+  }
+  ctx.setLineDash([]);
+}
+
+
+
+
+function buildMattress(c){
+  const spec = sizes[c.size];
+  const W = spec.w, L = spec.l;
+  const H = heights[c.height].h;
+  const fab = colors[c.color];
+  const cell = firmness[c.firmness].cell;
+  const F = [];
+
+  const R = Math.min(W, L) * 0.03;
+  const hw = W/2, hl = L/2;
+
+  const yBot = 0.004;
+  const yPipeBotMid = 0.012;
+  const ySideBot = 0.028;
+  const ySideTop = H - 0.028;
+  const yPipeTopMid = H - 0.012;
+  const yTop = H;
+
+  const inset = 0.002;
+  const bulge = 0.003;
+  const segs = 16;
+
+  const outTop = roundedRectOutline(hw - inset, hl - inset, Math.max(0.01, R - inset), segs);
+  const outMain = roundedRectOutline(hw, hl, R, segs);
+  const outPipe = roundedRectOutline(hw + bulge, hl + bulge, R + bulge, segs);
+  const outBottom = roundedRectOutline(hw - inset, hl - inset, Math.max(0.01, R - inset), segs);
+  const N = outMain.length;
+
+  const dists = new Float32Array(N + 1);
+  let totalDist = 0;
+  for(let i = 0; i < N; i++){
+    const j = (i+1) % N;
+    const dx = outMain[j][0] - outMain[i][0];
+    const dz = outMain[j][1] - outMain[i][1];
+    dists[i] = totalDist;
+    totalDist += Math.hypot(dx, dz);
+  }
+  dists[N] = totalDist;
+
+   
+  for(let i = 0; i < N; i++){
+    const j = (i+1) % N;
+    const p00 = [outMain[i][0], ySideBot, outMain[i][1]];
+    const p01 = [outMain[j][0], ySideBot, outMain[j][1]];
+    const p11 = [outMain[j][0], ySideTop, outMain[j][1]];
+    const p10 = [outMain[i][0], ySideTop, outMain[i][1]];
+
+    let n = V3.norm(V3.cross(V3.sub(p01, p00), V3.sub(p11, p01)));
+    const mx = (p00[0]+p01[0]+p11[0]+p10[0])/4;
+    const mz = (p00[2]+p01[2]+p11[2]+p10[2])/4;
+    if(n[0]*mx + n[2]*mz < 0) n = [-n[0], -n[1], -n[2]];
+
+    const fill = lit(fab.side, n, 0.65);
+    const isLong = Math.abs(n[2]) > 0.65;
+    const isShort = Math.abs(n[0]) > 0.65;
+    const d0 = dists[i];
+    const d1 = dists[i+1];
+
+    const detail = (ctx, proj) => {
+      applyFabricNoise(ctx, 0.09);
+      drawEdgeAO(ctx, proj, p00, p01, p10, p11);
+      if(isLong || isShort){
+        drawWavyStitch(ctx, proj, p00, p01, p10, p11, d0, d1);
+      }
+    };
+
+    F.push(mkFace([p00, p01, p11, p10], {n, fill, detail}));
+  }
+
+   
+  for(let i = 0; i < N; i++){
+    const j = (i+1) % N;
+    const p00 = [outMain[i][0], ySideTop, outMain[i][1]];
+    const p01 = [outMain[j][0], ySideTop, outMain[j][1]];
+    const p11 = [outPipe[j][0], yPipeTopMid, outPipe[j][1]];
+    const p10 = [outPipe[i][0], yPipeTopMid, outPipe[i][1]];
+    let n = V3.norm(V3.cross(V3.sub(p01, p00), V3.sub(p11, p01)));
+    const mx = (p00[0]+p01[0]+p11[0]+p10[0])/4;
+    const mz = (p00[2]+p01[2]+p11[2]+p10[2])/4;
+    if(n[0]*mx + n[2]*mz < 0) n = [-n[0], -n[1], -n[2]];
+    F.push(mkFace([p00, p01, p11, p10], {n, fill: lit(PIPING_COLOR, n, 0.75)}));
+  }
+  for(let i = 0; i < N; i++){
+    const j = (i+1) % N;
+    const p00 = [outPipe[i][0], yPipeTopMid, outPipe[i][1]];
+    const p01 = [outPipe[j][0], yPipeTopMid, outPipe[j][1]];
+    const p11 = [outTop[j][0], yTop, outTop[j][1]];
+    const p10 = [outTop[i][0], yTop, outTop[i][1]];
+    let n = V3.norm(V3.cross(V3.sub(p01, p00), V3.sub(p11, p01)));
+    const mx = (p00[0]+p01[0]+p11[0]+p10[0])/4;
+    const mz = (p00[2]+p01[2]+p11[2]+p10[2])/4;
+    if(n[0]*mx + n[2]*mz < 0) n = [-n[0], -n[1], -n[2]];
+    F.push(mkFace([p00, p01, p11, p10], {n, fill: lit(PIPING_COLOR, n, 0.85)}));
+  }
+
+   
+  for(let i = 0; i < N; i++){
+    const j = (i+1) % N;
+    const p00 = [outMain[i][0], ySideBot, outMain[i][1]];
+    const p01 = [outMain[j][0], ySideBot, outMain[j][1]];
+    const p11 = [outPipe[j][0], yPipeBotMid, outPipe[j][1]];
+    const p10 = [outPipe[i][0], yPipeBotMid, outPipe[i][1]];
+    let n = V3.norm(V3.cross(V3.sub(p01, p00), V3.sub(p11, p01)));
+    const mx = (p00[0]+p01[0]+p11[0]+p10[0])/4;
+    const mz = (p00[2]+p01[2]+p11[2]+p10[2])/4;
+    if(n[0]*mx + n[2]*mz < 0) n = [-n[0], -n[1], -n[2]];
+    F.push(mkFace([p00, p01, p11, p10], {n, fill: lit(PIPING_COLOR, n, 0.65)}));
+  }
+  for(let i = 0; i < N; i++){
+    const j = (i+1) % N;
+    const p00 = [outPipe[i][0], yPipeBotMid, outPipe[i][1]];
+    const p01 = [outPipe[j][0], yPipeBotMid, outPipe[j][1]];
+    const p11 = [outBottom[j][0], yBot, outBottom[j][1]];
+    const p10 = [outBottom[i][0], yBot, outBottom[i][1]];
+    let n = V3.norm(V3.cross(V3.sub(p01, p00), V3.sub(p11, p01)));
+    const mx = (p00[0]+p01[0]+p11[0]+p10[0])/4;
+    const mz = (p00[2]+p01[2]+p11[2]+p10[2])/4;
+    if(n[0]*mx + n[2]*mz < 0) n = [-n[0], -n[1], -n[2]];
+    F.push(mkFace([p00, p01, p11, p10], {n, fill: lit(PIPING_COLOR, n, 0.58)}));
+  }
+
+   
+  const topPts = outTop.map(p => [p[0], yTop, p[1]]);
+  F.push(mkFace(topPts, {
+    n: [0, 1, 0],
+    fill: lit(TOP_COLOR, [0, 1, 0], 0.85),
+    detail: (ctx, proj) => {
+      drawQuiltPattern(ctx, proj, W, L, yTop, { brightness: 1, cell });
+    }
+  }));
+
+   
+  const botPts = outBottom.map(p => [p[0], yBot, p[1]]).reverse();
+  F.push(mkFace(botPts, {
+    n: [0, -1, 0],
+    fill: lit(BOTTOM_COLOR, [0, -1, 0], 0.5),
+    detail: (ctx, proj) => {
+      drawQuiltPattern(ctx, proj, W, L, yBot, { brightness: 0.85, cell });
+    }
+  }));
+
+  return F;
+}
+
+const geoCache = new Map();
+function getFaces(c){
+  const key = [c.size, c.color, c.height, c.firmness].join('|');
+  let f = geoCache.get(key);
+  if(!f){ f = buildMattress(c); geoCache.set(key, f); }
+  return f;
+}
+function mattressBounds(c){
+  const spec = sizes[c.size];
+  const W = spec.w, L = spec.l, H = heights[c.height].h;
+  const pad = 0.10;
+  const pts = [];
+  for(const x of [-W/2 - pad, W/2 + pad])
+    for(const y of [-0.12, H + pad])
+      for(const z of [-L/2 - pad, L/2 + pad])
+        pts.push([x, y, z]);
+  return pts;
+}
+
+
+
+
+function renderScene(canvas, faces, cam, opts){
+  opts = opts || {};
+  const fov = opts.fov || 0.62;
+  const rect = canvas.getBoundingClientRect();
+  const w = Math.round(rect.width);
+  const h = Math.round(rect.height);
+  if(w < 4 || h < 4) return;
+
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const bw = Math.round(w*dpr), bh = Math.round(h*dpr);
+  if(canvas.width !== bw || canvas.height !== bh){
+    canvas.width = bw;
+    canvas.height = bh;
+  }
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+  ctx.lineJoin = 'round';
+  ctx.lineCap = 'round';
+
+  const focal = (h*0.5)/Math.tan(fov*0.5);
+  const ccx = w*0.5, ccy = h*0.5;
+  const camPos = cam.pos, camR = cam.right, camU = cam.up, camF = cam.fwd;
+
+  function proj(p){
+    const d = V3.sub(p, camPos);
+    const z = V3.dot(d, camF);
+    const zz = (z < 0.05) ? 0.05 : z;
+    return [
+      ccx + V3.dot(d, camR)/zz*focal,
+      ccy - V3.dot(d, camU)/zz*focal,
+      z
+    ];
+  }
+
+  if(opts.ground){
+    const gq = [
+      [-opts.ground[0], -0.08, -opts.ground[1]],
+      [ opts.ground[0], -0.08, -opts.ground[1]],
+      [ opts.ground[0], -0.08,  opts.ground[1]],
+      [-opts.ground[0], -0.08,  opts.ground[1]]
+    ];
+    const gp = gq.map(proj);
+    if(gp.every(p => p[2] > 0.1)){
+      let sx = 0, sy = 0;
+      for(const p of gp){ sx += p[0]; sy += p[1]; }
+      sx /= 4; sy /= 4;
+      let rad = 0;
+      for(const p of gp) rad = Math.max(rad, Math.hypot(p[0]-sx, p[1]-sy));
+
+      const g1 = ctx.createRadialGradient(sx, sy, rad*0.10, sx, sy, rad);
+      g1.addColorStop(0, 'rgba(2,4,10,0.55)');
+      g1.addColorStop(0.55, 'rgba(2,4,10,0.20)');
+      g1.addColorStop(1, 'rgba(2,4,10,0)');
+      ctx.beginPath();
+      ctx.moveTo(gp[0][0], gp[0][1]);
+      for(let i = 1; i < 4; i++) ctx.lineTo(gp[i][0], gp[i][1]);
+      ctx.closePath();
+      ctx.fillStyle = g1;
+      ctx.fill();
+    }
+  }
+
+  const list = [];
+  for(let i = 0; i < faces.length; i++){
+    const f = faces[i];
+    const pts = f.pts;
+    if(f.cull){
+      const toCam = V3.sub(camPos, pts[0]);
+      if(V3.dot(f.n, toCam) <= 0.0001) continue;
+    }
+    let zsum = 0, ok = true;
+    const pts2 = [];
+    for(let j = 0; j < pts.length; j++){
+      const d = V3.sub(pts[j], camPos);
+      const z = V3.dot(d, camF);
+      if(z < 0.12){ ok = false; break; }
+      zsum += z;
+      pts2.push([
+        ccx + V3.dot(d, camR)/z*focal,
+        ccy - V3.dot(d, camU)/z*focal
+      ]);
+    }
+    if(!ok) continue;
+    list.push({f, pts2, depth: zsum/pts.length});
+  }
+  list.sort((a, b) => b.depth - a.depth);
+
+  for(let i = 0; i < list.length; i++){
+    const item = list[i];
+    const f = item.f;
+    const pts2 = item.pts2;
+
+    ctx.beginPath();
+    ctx.moveTo(pts2[0][0], pts2[0][1]);
+    for(let j = 1; j < pts2.length; j++) ctx.lineTo(pts2[j][0], pts2[j][1]);
+    ctx.closePath();
+
+    ctx.fillStyle = f.fill;
+    ctx.fill();
+
+    if(f.stroke){
+      ctx.strokeStyle = f.stroke;
+      ctx.lineWidth = f.lw;
+      ctx.stroke();
+    }
+
+    if(f.detail){
+      ctx.save();
+      ctx.clip();
+      try { f.detail(ctx, proj, f); } catch(e){}
+      ctx.restore();
+    }
+  }
+}
+
+
+
+
+const studioState = {
+  yaw: 0.7, pitch: 0.62, zoom: 1,
+  yawVel: 0, dragging: false, autoRotate: true, needsDraw: true
+};
+const heroState = { yaw: -0.4, pitch: 0.55, visible: true };
+const catalogCam = { yaw: 0.55, pitch: 0.55 };
+const orderCam = { yaw: 0.55, pitch: 0.55 };
+
+function drawStudio(){
+  const canvas = isAdminPreviewMode ? $('adminPreviewCanvas') : $('studioCanvas');
+  if(!canvas || (!shop.families.length && !isAdminPreviewMode)) return;
+  const rect = canvas.getBoundingClientRect();
+  if(rect.width < 4) return;
+
+  const faces = getFaces(config);
+  const bounds = mattressBounds(config);
+  const H = heights[config.height].h;
+  const target = [0, H * 0.45, 0];
+
+  const fillRatio = matchMedia('(max-width:640px)').matches ? 0.93 : 0.80;
+  const cam = fitCamera(bounds, rect.width, rect.height,
+    studioState.yaw, studioState.pitch, target, fillRatio, 0.62);
+  cam.dist *= studioState.zoom;
+
+  const camFinal = makeCamera(studioState.yaw, studioState.pitch, cam.dist, target);
+
+  const spec = sizes[config.size];
+  renderScene(canvas, faces, camFinal, {
+    fov: 0.62,
+    ground: [spec.w/2 + 0.18, spec.l/2 + 0.18]
+  });
+}
+function drawHero(){
+  const canvas = $('heroCanvas');
+  if(!canvas || !shop.families.length) return;
+  const rect = canvas.getBoundingClientRect();
+  if(rect.width < 4) return;
+
+  const hConfig = Object.assign({}, config, {size:'160x200', color:'white', height:'22', firmness:'medium'});
+  const faces = getFaces(hConfig);
+  const bounds = mattressBounds(hConfig);
+  const H = heights[hConfig.height].h;
+  const target = [0, H * 0.45, 0];
+
+  const cam = fitCamera(bounds, rect.width, rect.height,
+    heroState.yaw, heroState.pitch, target, 0.82, 0.60);
+  renderScene(canvas, faces, cam, {
+    fov: 0.60,
+    ground: [1.2, 1.35]
+  });
+}
+function drawCatalog(){
+  const nodes = document.querySelectorAll('#catalog-grid .cat-visual canvas');
+  if(!nodes.length) return;
+  const draw = canvas => {
+    const rect = canvas.getBoundingClientRect();
+    if(rect.width < 4) return;
+    const c = {
+      size: canvas.dataset.size,
+      color: canvas.dataset.color,
+      height: canvas.dataset.height,
+      firmness: canvas.dataset.firmness
+    };
+    if (!sizes[c.size] || !colors[c.color] || !heights[c.height] || !firmness[c.firmness]) return;
+    const faces = getFaces(c);
+    const bounds = mattressBounds(c);
+    const H = heights[c.height].h;
+    const target = [0, H * 0.45, 0];
+    const cam = fitCamera(bounds, rect.width, rect.height,
+      catalogCam.yaw, catalogCam.pitch, target, 0.88, 0.62);
+    renderScene(canvas, faces, cam, {fov: 0.62});
+  };
+  if (!drawCatalog.observer && 'IntersectionObserver' in window) {
+    drawCatalog.observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        draw(entry.target);
+        drawCatalog.observer.unobserve(entry.target);
+      });
+    }, {rootMargin:'180px 0px'});
+  }
+  nodes.forEach(canvas => {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width < 4) return;
+    if (rect.bottom >= -180 && rect.top <= window.innerHeight + 180) draw(canvas);
+    else if (drawCatalog.observer) drawCatalog.observer.observe(canvas);
+  });
+}
+function drawOrderModels(){
+  const nodes = document.querySelectorAll('#tracking-result .order-mattress-visual canvas');
+  nodes.forEach(canvas => {
+    const rect = canvas.getBoundingClientRect();
+    if(rect.width < 4 || rect.height < 4) return;
+    const c = {
+      size: canvas.dataset.size,
+      color: canvas.dataset.color,
+      height: canvas.dataset.height,
+      firmness: canvas.dataset.firmness
+    };
+    if (!sizes[c.size] || !colors[c.color] || !heights[c.height] || !firmness[c.firmness]) return;
+    const faces = getFaces(c);
+    const mattressHeight = heights[c.height].h;
+    const target = [0, mattressHeight * 0.45, 0];
+    const cam = fitCamera(mattressBounds(c), rect.width, rect.height, orderCam.yaw, orderCam.pitch, target, 0.82, 0.62);
+    renderScene(canvas, faces, cam, {fov:0.62});
+  });
+}
+function redrawAll(){ drawStudio(); drawHero(); drawCatalog(); drawOrderModels(); }
+
+
+
+
+function calculate(c){
+  c = c || config;
+  const base = sizes[c.size].price;
+  const colorExtra = colors[c.color].extra;
+  const heightExtra = heights[c.height].extra;
+  const firmExtra = firmness[c.firmness].extra;
+  const family = shop.families.find(item => item.id === c.familyId);
+  const total = base + colorExtra + heightExtra + firmExtra + (family ? family.priceExtra : 0);
+  return { total };
+}
+function specs(c){
+  c = c || config;
+  const e = calculate(c);
+  const family = shop.families.find(item => item.id === c.familyId);
+  return [
+    'ГАРМОНИЯ СНА / ВЫБРАННАЯ КОМПЛЕКТАЦИЯ',
+    'Коллекция: ' + (family ? family.name : '-'),
+    'Размер: ' + sizes[c.size].label + ' см',
+    'Цвет боковин: ' + colors[c.color].label,
+    'Высота: ' + heights[c.height].label,
+    'Жёсткость: ' + firmness[c.firmness].label,
+    'Чехол: премиальная ткань',
+    'Наполнитель: пена высокой плотности',
+    'Пружинный блок: независимый',
+    'Предварительная стоимость: ' + fmt(e.total),
+    'Ориентировочная цена без доставки и подъёма.'
+  ].join('\n');
+}
+
+
+
+
+function makeBtn(label, active, handler, extra){
+  const el = document.createElement('button');
+  el.type = 'button';
+  el.className = 'size-btn' + (active ? ' active' : '');
+  el.setAttribute('aria-pressed', String(active));
+  const span = document.createElement('span');
+  span.textContent = label;
+  el.appendChild(span);
+  if(extra){
+    const small = document.createElement('small');
+    small.textContent = extra;
+    el.appendChild(small);
+  }
+  el.addEventListener('click', handler);
+  return el;
+}
+function setOption(key, value){
+  if(config[key] === value) return;
+  config[key] = value;
+  renderOptions();
+  renderSummary(true);
+  studioState.needsDraw = true;
+  studioState.autoRotate = false;
+}
+function renderOptions(){
+  const family = currentFamily();
+  const familyRoot = $('familyOptions');
+  if (familyRoot) {
+    familyRoot.replaceChildren();
+    if (!family) {
+      const option = document.createElement('option');
+      option.value = '';
+      option.textContent = 'Нет доступных коллекций';
+      familyRoot.appendChild(option);
+    }
+    shop.families.forEach(item => {
+      const option = document.createElement('option');
+      option.value = item.id;
+      option.textContent = item.name;
+      option.selected = item.id === (family ? family.id : config.familyId);
+      familyRoot.appendChild(option);
+    });
+  }
+  $('pricePanel').hidden = !family;
+  if (!family) {
+    config.familyId = '';
+    $('sizeOptions').replaceChildren();
+    $('colorOptions').replaceChildren();
+    $('heightOptions').replaceChildren();
+    $('firmnessOptions').replaceChildren();
+    return;
+  }
+  const availableSizes = family.sizes;
+  const availableColors = family.colors;
+  const availableHeights = family.heights;
+  const availableFirmness = family.firmness;
+  if (!availableSizes.includes(config.size)) config.size = availableSizes[0] || initial.size;
+  if (!availableColors.includes(config.color)) config.color = availableColors[0] || initial.color;
+  if (!availableHeights.includes(config.height)) config.height = availableHeights[0] || initial.height;
+  if (!availableFirmness.includes(config.firmness)) config.firmness = availableFirmness[0] || initial.firmness;
+   
+  const sizeRoot = $('sizeOptions');
+  sizeRoot.replaceChildren();
+  availableSizes.forEach(key => {
+    const obj = sizes[key];
+    sizeRoot.appendChild(makeBtn(obj.label, config.size === key,
+      () => setOption('size', key), 'от ' + fmt(obj.price)));
+  });
+
+   
+  const colorRoot = $('colorOptions');
+  colorRoot.replaceChildren();
+  availableColors.forEach(key => {
+    const obj = colors[key];
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'swatch' + (config.color === key ? ' active' : '');
+    b.setAttribute('aria-pressed', String(config.color === key));
+    const col = document.createElement('span');
+    col.className = 'color';
+    col.style.background = obj.swatch;
+    const lab = document.createElement('span');
+    lab.textContent = obj.label;
+    b.appendChild(col);
+    b.appendChild(lab);
+    b.addEventListener('click', () => setOption('color', key));
+    colorRoot.appendChild(b);
+  });
+
+   
+  const hRoot = $('heightOptions');
+  hRoot.replaceChildren();
+  availableHeights.forEach(key => {
+    const obj = heights[key];
+    hRoot.appendChild(makeBtn(obj.label, config.height === key,
+      () => setOption('height', key), obj.note));
+  });
+
+   
+  const fRoot = $('firmnessOptions');
+  fRoot.replaceChildren();
+  availableFirmness.forEach(key => {
+    const obj = firmness[key];
+    fRoot.appendChild(makeBtn(obj.label, config.firmness === key,
+      () => setOption('firmness', key), obj.note));
+  });
+}
+
+let lastPriceValue = 0;
+function animateNumber(el, from, to, duration){
+  const start = performance.now();
+  const delta = to - from;
+  function tick(now){
+    const t = Math.min(1, (now - start)/duration);
+    const eased = 1 - Math.pow(1 - t, 3);
+    el.textContent = fmt(from + delta*eased);
+    if(t < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+function renderSummary(animate){
+  if (!currentFamily()) {
+    $('viewModel').textContent = '-';
+    $('viewStyle').textContent = 'КОЛЛЕКЦИЯ ПОЯВИТСЯ ПОЗЖЕ';
+    $('totalPrice').textContent = '-';
+    $('priceNote').textContent = 'Каталог пока пуст.';
+    $('leadSnapshot').textContent = 'Пока нет доступных моделей.';
+    lastPriceValue = 0;
+    return;
+  }
+  const estimate = calculate();
+  const s = sizes[config.size];
+
+  $('viewModel').textContent = s.label + ' СМ';
+  $('viewStyle').textContent = (colors[config.color].label + ' / ВЫСОТА ' + heights[config.height].label.replace(' см',' СМ')).toUpperCase();
+
+  const priceEl = $('totalPrice');
+  if(animate){
+    animateNumber(priceEl, lastPriceValue, estimate.total, 620);
+  } else {
+    priceEl.textContent = fmt(estimate.total);
+  }
+  lastPriceValue = estimate.total;
+
+  $('priceNote').textContent = 'Ориентировочная цена без доставки. Подъём - 100 ₽ за каждый этаж.';
+
+  const snap = $('leadSnapshot');
+  snap.innerHTML = 'ВЫБРАНО: <b></b>';
+  snap.querySelector('b').textContent =
+    s.label + ' см / ' + colors[config.color].label + ' / ' +
+    heights[config.height].label + ' / ' + fmt(estimate.total);
+}
+
+function renderCatalog(){
+  const grid = $('catalog-grid');
+  const toolbar = $('catalog-toolbar');
+  const filters = $('catalog-filters');
+  grid.replaceChildren();
+  toolbar.replaceChildren();
+  filters.replaceChildren();
+  const hasFamilies = shop.families.length > 0;
+  document.body.classList.toggle('catalog-empty', !hasFamilies);
+  $('catalog-empty-state').hidden = hasFamilies;
+  $('configurator-empty-state').hidden = hasFamilies;
+  $('hero-empty-state').hidden = hasFamilies;
+  if (!hasFamilies) {
+    shop.activeFamilyId = null;
+    filters.classList.add('hidden');
+    return;
+  }
+  const family = shop.families.find(item => item.id === shop.activeFamilyId);
+  if (!family) {
+    shop.activeFamilyId = null;
+    filters.classList.add('hidden');
+    shop.families.forEach((item, index) => {
+      const card = document.createElement('article');
+      card.className = 'cat-card reveal collection-card';
+      card.innerHTML = '<div class="cat-head"><span class="cat-tag">КОЛЛЕКЦИЯ / ' +
+        String(index + 1).padStart(2, '0') + '</span><span class="cat-arrow">↗</span></div>';
+      appendCatalogVisual(card, {
+        size: item.sizes[0], color: item.colors[0],
+        height: item.heights[Math.floor(item.heights.length / 2)],
+        firmness: item.firmness[0]
+      }, item.name);
+      const name = document.createElement('div'); name.className = 'cat-name'; name.textContent = item.name;
+      const desc = document.createElement('div'); desc.className = 'cat-desc'; desc.textContent = item.description || 'Матрас вашей конфигурации.';
+      const details = document.createElement('div'); details.className = 'cat-price';
+      details.textContent = item.sizes.length + ' размеров · ' + item.colors.length + ' цвета';
+      card.append(name, desc, details);
+      card.addEventListener('click', () => { shop.activeFamilyId = item.id; shop.filters = {size:'all', color:'all', height:'all', firmness:'all'}; renderCatalog(); });
+      grid.appendChild(card);
+    });
+    observeReveals();
+    return;
+  }
+  const back = document.createElement('button');
+  back.type = 'button'; back.className = 'catalog-back'; back.textContent = '← Все коллекции';
+  back.addEventListener('click', () => { shop.activeFamilyId = null; renderCatalog(); });
+  toolbar.append(back);
+  filters.classList.remove('hidden');
+  const filterOptions = [
+    ['size', 'Размер', family.sizes.map(key => [key, sizes[key].label + ' см'])],
+    ['color', 'Цвет', family.colors.map(key => [key, colors[key].label])],
+    ['height', 'Высота', family.heights.map(key => [key, heights[key].label])],
+    ['firmness', 'Жёсткость', family.firmness.map(key => [key, firmness[key].label])]
+  ];
+  filterOptions.forEach(([key, label, options]) => {
+    const select = document.createElement('select');
+    select.setAttribute('aria-label', 'Фильтр: ' + label);
+    select.innerHTML = '<option value="all">Любой ' + label.toLowerCase() + '</option>' +
+      options.map(([value, name]) => '<option value="' + value + '">' + name + '</option>').join('');
+    select.value = shop.filters[key];
+    select.addEventListener('change', () => { shop.filters[key] = select.value; renderCatalog(); });
+    filters.appendChild(select);
+  });
+  const productSizes = family.sizes.filter(key => shop.filters.size === 'all' || shop.filters.size === key);
+  const productColors = family.colors.filter(key => shop.filters.color === 'all' || shop.filters.color === key);
+  const productHeights = family.heights.filter(key => shop.filters.height === 'all' || shop.filters.height === key);
+  const productFirmness = family.firmness.filter(key => shop.filters.firmness === 'all' || shop.filters.firmness === key);
+  productSizes.forEach(sizeKey => productColors.forEach(colorKey => {
+    const productConfig = {
+      familyId: family.id, size: sizeKey, color: colorKey,
+      height: productHeights[0], firmness: productFirmness[0]
+    };
+    const card = document.createElement('article');
+    card.className = 'cat-card product-card reveal';
+    const price = calculate(productConfig).total;
+    card.innerHTML = '<div class="cat-head"><span class="cat-tag">' + escapeHtml(colors[colorKey].label.toUpperCase()) +
+      '</span><span class="cat-arrow">↗</span></div>';
+    appendCatalogVisual(card, productConfig, family.name + ' ' + sizes[sizeKey].label);
+    const name = document.createElement('div'); name.className = 'cat-name'; name.textContent = family.name + ' · ' + sizes[sizeKey].label + ' см';
+    const desc = document.createElement('div'); desc.className = 'cat-desc'; desc.textContent = colors[colorKey].label + ' · ' + heights[productConfig.height].label + ' · ' + firmness[productConfig.firmness].label;
+    const priceEl = document.createElement('div'); priceEl.className = 'cat-price'; priceEl.innerHTML = 'Стоимость <b>от ' + fmt(price) + '</b>';
+    const quantity = document.createElement('input'); quantity.className = 'product-quantity'; quantity.type = 'number'; quantity.min = '1'; quantity.max = '99'; quantity.value = '1'; quantity.setAttribute('aria-label', 'Количество матрасов');
+    const buy = document.createElement('button'); buy.className = 'cat-buy'; buy.type = 'button'; buy.textContent = 'В корзину';
+    buy.addEventListener('click', event => { event.stopPropagation(); addToCart(productConfig, Number(quantity.value)); });
+    card.append(name, desc, priceEl, quantity, buy);
+    card.addEventListener('click', event => {
+      if (event.target === quantity || event.target === buy) return;
+      config = Object.assign({}, productConfig);
+      renderOptions(); renderSummary(true); go('configurator');
+    });
+    grid.appendChild(card);
+  }));
+  if (!productSizes.length || !productColors.length) {
+    grid.innerHTML = '<p class="section-sub">По выбранным фильтрам ничего не найдено.</p>';
+  }
+  requestAnimationFrame(drawCatalog);
+  observeReveals();
+}
+function appendCatalogVisual(card, mattress, label){
+  const visual = document.createElement('div');
+  visual.className = 'cat-visual';
+  visual.setAttribute('aria-hidden', 'true');
+  const canvas = document.createElement('canvas');
+  canvas.setAttribute('aria-label', '3D-визуализация матраса ' + label);
+  canvas.dataset.size = mattress.size;
+  canvas.dataset.color = mattress.color;
+  canvas.dataset.height = mattress.height;
+  canvas.dataset.firmness = mattress.firmness;
+  visual.appendChild(canvas);
+  card.appendChild(visual);
+}
+
+
+
+
+function initStudioControls(){
+  const studio = isAdminPreviewMode ? $('adminPreviewCanvas') : $('studioCanvas');
+  if(!studio) return;
+  let dragging = false;
+  let lastX = 0, lastY = 0;
+  let lastT = 0;
+  let velocity = 0;
+  let activePointerId = null;
+
+  studio.setAttribute('tabindex', '0');
+  studio.addEventListener('pointerdown', e => {
+    if(e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+    dragging = true;
+    studioState.dragging = true;
+    studioState.autoRotate = false;
+    lastX = e.clientX; lastY = e.clientY;
+    lastT = performance.now();
+    velocity = 0; studioState.yawVel = 0;
+    activePointerId = e.pointerId;
+    try { studio.setPointerCapture(e.pointerId); } catch(err){}
+    e.preventDefault();
+  });
+  studio.addEventListener('pointermove', e => {
+    if(!dragging) return;
+    if(activePointerId !== null && e.pointerId !== activePointerId) return;
+    const dx = e.clientX - lastX;
+    const dy = e.clientY - lastY;
+    const now = performance.now();
+    const dt = Math.max(1, now - lastT);
+    lastX = e.clientX; lastY = e.clientY; lastT = now;
+    studioState.yaw += dx * 0.011;
+    studioState.pitch = clamp(studioState.pitch + dy * 0.0042, -0.04, 1.20);
+    velocity = (dx * 0.011) / (dt/16.67);
+    studioState.needsDraw = true;
+    drawStudio();
+    studioState.needsDraw = false;
+  });
+  function endDrag(e){
+    if(!dragging) return;
+    dragging = false;
+    studioState.dragging = false;
+    studioState.yawVel = clamp(velocity, -0.16, 0.16);
+    activePointerId = null;
+    try { studio.releasePointerCapture(e.pointerId); } catch(err){}
+    studioState.needsDraw = true;
+  }
+  studio.addEventListener('pointerup', endDrag);
+  studio.addEventListener('pointercancel', endDrag);
+  studio.addEventListener('lostpointercapture', () => {
+    if(!dragging) return;
+    dragging = false;
+    studioState.dragging = false;
+    studioState.yawVel = clamp(velocity, -0.16, 0.16);
+    activePointerId = null;
+    studioState.needsDraw = true;
+  });
+  studio.addEventListener('wheel', e => {
+    e.preventDefault();
+    studioState.autoRotate = false;
+    studioState.zoom = clamp(studioState.zoom + e.deltaY * 0.0009, 0.72, 1.7);
+    studioState.needsDraw = true;
+    drawStudio();
+    studioState.needsDraw = false;
+  }, {passive:false});
+  studio.addEventListener('keydown', e => {
+    const step = 0.14;
+    if(e.key === 'ArrowLeft'){ studioState.yaw -= step; studioState.needsDraw = true; e.preventDefault(); }
+    if(e.key === 'ArrowRight'){ studioState.yaw += step; studioState.needsDraw = true; e.preventDefault(); }
+    if(e.key === 'ArrowUp'){ studioState.pitch = clamp(studioState.pitch - 0.07, -0.04, 1.20); studioState.needsDraw = true; e.preventDefault(); }
+    if(e.key === 'ArrowDown'){ studioState.pitch = clamp(studioState.pitch + 0.07, -0.04, 1.20); studioState.needsDraw = true; e.preventDefault(); }
+  });
+  studio.addEventListener('dblclick', () => {
+    studioState.yaw = 0.7; studioState.pitch = 0.62; studioState.zoom = 1;
+    studioState.needsDraw = true;
+  });
+}
+
+let lastFrame = 0;
+let heroTick = 0;
+let orderModelsLastFrame = 0;
+function loop(t){
+  const dt = Math.min(0.05, lastFrame ? (t - lastFrame)/1000 : 0.016);
+  lastFrame = t;
+
+  if(state.currentPage === 'configurator'){
+    if(!studioState.dragging){
+      if(Math.abs(studioState.yawVel) > 0.0006){
+        studioState.yaw += studioState.yawVel;
+        studioState.yawVel *= Math.pow(0.02, dt);
+        studioState.needsDraw = true;
+      } else {
+        studioState.yawVel = 0;
+        if(studioState.autoRotate){
+          studioState.yaw += dt * 0.15;
+          studioState.needsDraw = true;
+        }
+      }
+    }
+    if(studioState.needsDraw){
+      drawStudio();
+      studioState.needsDraw = false;
+    }
+  }
+  if(state.currentPage === 'home' && heroState.visible){
+    heroTick += dt;
+    if(heroTick > 1/30){
+      heroTick = 0;
+      heroState.yaw += dt * 0.28;
+      drawHero();
+    }
+  }
+  if(state.currentPage === 'track' && t - orderModelsLastFrame > 1000/24){
+    orderModelsLastFrame = t;
+    orderCam.yaw += dt * 0.22;
+    drawOrderModels();
+  }
+  requestAnimationFrame(loop);
+}
+
+
+
+
+function go(page){
+  if(page === state.currentPage){
+    window.scrollTo({top:0,behavior:'smooth'});
+    return;
+  }
+  state.currentPage = page;
+  document.body.classList.toggle('home-page', page === 'home');
+  document.querySelectorAll('.nav-item').forEach(b => {
+    b.classList.toggle('active', b.dataset.page === page);
+  });
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById('page-' + page);
+  if(target){
+    target.classList.add('active');
+    if(page === 'track') drawOrderModels();
+    window.scrollTo({top:0,behavior:'auto'});
+    activateReveal(target);
+    requestAnimationFrame(() => {
+      redrawAll();
+      if(page === 'configurator'){
+        studioState.needsDraw = true;
+        drawStudio();
+        studioState.needsDraw = false;
+      }
+    });
+  }
+}
+function activateReveal(pageEl){
+  if(!pageEl) return;
+  const items = pageEl.querySelectorAll('.reveal');
+  items.forEach(el => el.classList.remove('in'));
+  requestAnimationFrame(() => {
+    items.forEach((el, i) => {
+      setTimeout(() => el.classList.add('in'), i * 60);
+    });
+  });
+}
+function initNav(){
+  document.querySelectorAll('.nav-item').forEach(btn => {
+    btn.addEventListener('click', () => go(btn.dataset.page));
+  });
+}
+
+
+
+
+function splitHeroLetters(){
+  const line1 = document.querySelector('#heroTitle .line:not(:has(.accent))');
+  if(line1 && line1.dataset.split !== 'done'){
+    const text = line1.textContent.trim();
+    line1.textContent = '';
+    [...text].forEach((ch, i) => {
+      const s = document.createElement('span');
+      s.textContent = ch === ' ' ? '\u00A0' : ch;
+      s.style.setProperty('--i', i);
+      line1.appendChild(s);
+    });
+    line1.dataset.split = 'done';
+  }
+  const accent = document.querySelector('#heroTitle .accent');
+  if(accent){
+    accent.style.opacity = '1';
+  }
+}
+
+function initParticles(){
+  const wrap = $('hero-particles');
+  if(!wrap) return;
+  const count = window.innerWidth < 700 ? 8 : 14;
+  for(let i = 0; i < count; i++){
+    const s = document.createElement('span');
+    s.style.left = Math.random() * 100 + '%';
+    s.style.bottom = '-10%';
+    s.style.animationDuration = (7 + Math.random() * 7) + 's';
+    s.style.animationDelay = (-Math.random() * 8) + 's';
+    s.style.opacity = 0.25 + Math.random() * 0.4;
+    wrap.appendChild(s);
+  }
+}
+
+function initCounters(){
+  const stats = document.querySelectorAll('.hero-stats .stat b');
+  stats.forEach(el => {
+    const target = parseInt(el.dataset.count, 10);
+    const suffix = el.dataset.suffix || '';
+    const original = el.textContent;
+    let started = false;
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting && !started){
+          started = true;
+          const start = performance.now();
+          const dur = 1500;
+          const tick = now => {
+            const p = Math.min((now - start)/dur, 1);
+            const eased = 1 - Math.pow(1 - p, 4);
+            const val = Math.round(target * eased);
+            el.textContent = val + suffix;
+            if(p < 1) requestAnimationFrame(tick);
+            else el.textContent = original;
+          };
+          requestAnimationFrame(tick);
+          io.disconnect();
+        }
+      });
+    }, {threshold: 0.4});
+    io.observe(el);
+  });
+}
+
+function initHeroVisibility(){
+  const target = document.getElementById('page-home');
+  if(!target || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      heroState.visible = e.isIntersecting;
+    });
+  }, {threshold: 0.05});
+  io.observe(target);
+}
+
+
+
+
+function showPrepared(text){
+  $('preparedText').value = text;
+  $('modal').classList.add('active');
+  document.body.style.overflow = 'hidden';
+  setTimeout(() => $('closeModal').focus(), 60);
+}
+function closePrepared(){
+  $('modal').classList.remove('active');
+  document.body.style.overflow = '';
+}
+function copyToClipboard(text, btn, restore){
+  const done = () => {
+    const old = btn.innerHTML;
+    btn.innerHTML = '<svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round"><polyline points="20 6 9 17 4 12"/></svg> Скопировано';
+    setTimeout(() => { btn.innerHTML = restore || old; }, 2200);
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+  } else {
+    fallbackCopy(text, done);
+  }
+}
+function fallbackCopy(text, done){
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); done(); } catch(e){ showPrepared(text); }
+  document.body.removeChild(ta);
+}
+function toast(msg, ok){
+  const c = $('toast-container');
+  const t = document.createElement('div');
+  t.className = 'toast';
+  const icon = ok !== false
+    ? '<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>'
+    : '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>';
+  t.innerHTML = icon + '<span>' + msg + '</span>';
+  c.appendChild(t);
+  setTimeout(() => {
+    t.style.opacity = '0';
+    t.style.transform = 'translateY(-12px)';
+    t.style.transition = 'opacity .35s, transform .35s';
+    setTimeout(() => t.remove(), 400);
+  }, 3200);
+}
+
+
+
+
+function observeReveals(){
+  const items = document.querySelectorAll('.reveal:not(.in)');
+  if(!('IntersectionObserver' in window)){
+    items.forEach(el => el.classList.add('in'));
+    return;
+  }
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, {threshold: 0.12, rootMargin: '0px 0px -8% 0px'});
+  items.forEach(el => io.observe(el));
+}
+let scrollRaf = null;
+function initScrollProgress(){
+  const bar = $('scroll-bar');
+  if(!bar) return;
+  window.addEventListener('scroll', () => {
+    if(scrollRaf) return;
+    scrollRaf = requestAnimationFrame(() => {
+      const h = document.documentElement;
+      const max = h.scrollHeight - h.clientHeight;
+      const pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
+      bar.style.width = pct + '%';
+      scrollRaf = null;
+    });
+  }, {passive: true});
+}
+function initCursorGlow(){
+  const glow = $('cursor-glow');
+  if(!glow || matchMedia('(max-width:900px)').matches) return;
+  let tx = -1000, ty = -1000, cx = -1000, cy = -1000;
+  let active = false;
+  document.addEventListener('mousemove', e => { tx = e.clientX; ty = e.clientY; active = true; }, {passive: true});
+  (function loop(){
+    if(active){
+      cx += (tx - cx) * 0.10;
+      cy += (ty - cy) * 0.10;
+      glow.style.transform = `translate(${cx}px, ${cy}px) translate(-50%, -50%)`;
+    }
+    requestAnimationFrame(loop);
+  })();
+}
+function initFloatIcons(){
+  const icons = document.querySelectorAll('.f-icon');
+  if(!icons.length) return;
+  if(matchMedia('(max-width:1023px)').matches) return;
+  let tx = 0, ty = 0, cx = 0, cy = 0;
+  document.addEventListener('mousemove', e => {
+    const w = window.innerWidth, h = window.innerHeight;
+    tx = (e.clientX - w / 2) / (w / 2);
+    ty = (e.clientY - h / 2) / (h / 2);
+  }, {passive: true});
+  (function loop(){
+    cx += (tx - cx) * 0.06;
+    cy += (ty - cy) * 0.06;
+    for(const icon of icons){
+      const parallax = icon.querySelector('.f-icon-parallax');
+      if(!parallax) continue;
+      const d = parseFloat(icon.dataset.depth) || 1;
+      parallax.style.transform = `translate3d(${cx * d * 22}px, ${cy * d * 22}px, 0)`;
+    }
+    requestAnimationFrame(loop);
+  })();
+}
+function initCardCursor(){
+  document.addEventListener('mousemove', e => {
+    const card = e.target.closest('.cat-card, .btn-ghost, .feature, .step');
+    if(!card) return;
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  });
+}
+function initMagneticButtons(){
+  if(matchMedia('(pointer: coarse)').matches) return;
+  document.querySelectorAll('.btn').forEach(btn => {
+    btn.addEventListener('mousemove', e => {
+      const r = btn.getBoundingClientRect();
+      const x = e.clientX - r.left - r.width / 2;
+      const y = e.clientY - r.top - r.height / 2;
+      btn.style.transform = `translate(${x * 0.14}px, ${y * 0.14}px) translateY(-2px)`;
+    });
+    btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
+  });
+}
+function initTilt(){
+  if(matchMedia('(pointer: coarse)').matches) return;
+  const cards = document.querySelectorAll('.cat-card, .feature, .step');
+  cards.forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = `translateY(-8px) perspective(1000px) rotateX(${-y * 5}deg) rotateY(${x * 5}deg)`;
+    });
+    card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+  });
+}
+
+const orderStatusLabels = {
+  new: 'Заявка получена', confirmed: 'Заказ подтверждён', preparing: 'Заказ готовится',
+  on_way: 'Заказ в пути', delivered: 'Заказ доставлен', cancelled: 'Заказ отменён'
+};
+function addToCart(product, quantity){
+  const family = shop.families.find(item => item.id === product.familyId);
+  const count = Number(quantity);
+  if (!shop.families.length) {
+    toast('Пока в каталоге нет доступных моделей.', false);
+    return;
+  }
+  if (!family || !Number.isInteger(count) || count < 1 || count > 99) {
+    toast('Проверьте коллекцию и количество матрасов.', false);
+    return;
+  }
+  const key = [product.familyId, product.size, product.color, product.height, product.firmness].join('|');
+  const existing = shop.cart.find(item => item.key === key);
+  if (existing) existing.quantity = Math.min(99, existing.quantity + count);
+  else shop.cart.push(Object.assign({key, quantity:count}, product));
+  renderCart();
+}
+function renderCart(){
+  const root = $('cart-items');
+  if (!root) return;
+  root.replaceChildren();
+  let total = 0;
+  shop.cart.forEach((item, index) => {
+    const family = shop.families.find(entry => entry.id === item.familyId);
+    const itemTotal = calculate(item).total * item.quantity;
+    total += itemTotal;
+    const row = document.createElement('article');
+    row.className = 'cart-item';
+    row.innerHTML = '<div><b>' + escapeHtml(family ? family.name : 'Матрас') + ' · ' + escapeHtml(sizes[item.size].label) +
+      ' см</b><small>' + escapeHtml(colors[item.color].label) + ' · ' + escapeHtml(heights[item.height].label) +
+      ' · ' + escapeHtml(firmness[item.firmness].label) + '</small><strong>' + fmt(itemTotal) +
+      '</strong></div><div class="cart-controls"><button type="button" data-action="minus" aria-label="Уменьшить количество">−</button><span>' +
+      item.quantity + '</span><button type="button" data-action="plus" aria-label="Увеличить количество">+</button><button type="button" data-action="remove" aria-label="Удалить из корзины">×</button></div>';
+    row.querySelectorAll('button').forEach(button => button.addEventListener('click', () => {
+      if (button.dataset.action === 'remove') shop.cart.splice(index, 1);
+      else if (button.dataset.action === 'minus') {
+        item.quantity -= 1;
+        if (item.quantity <= 0) shop.cart.splice(index, 1);
+      } else item.quantity = Math.min(99, item.quantity + 1);
+      renderCart();
+    }));
+    root.appendChild(row);
+  });
+  $('cart-count').textContent = String(shop.cart.reduce((sum, item) => sum + item.quantity, 0));
+  $('cart-total').textContent = shop.cart.length ? 'Итого без доставки: ' + fmt(total) : 'Корзина пока пуста';
+  const snapshot = $('leadSnapshot');
+  if (snapshot && shop.cart.length) {
+    snapshot.innerHTML = 'КОРЗИНА: <b></b>';
+    snapshot.querySelector('b').textContent =
+      shop.cart.reduce((sum, item) => sum + item.quantity, 0) + ' матрас(а/ов) / ' + fmt(total) + ' без подъёма';
+  }
+}
+function setCartOpen(open){
+  $('cart-backdrop').classList.toggle('open', open);
+  document.body.classList.toggle('cart-open', open);
+}
+async function loadReviews(){
+  const summary = $('reviews-summary');
+  const list = $('reviews-list');
+  try {
+    const data = await api('/api/reviews');
+    summary.replaceChildren();
+    if (data.count) {
+      const score = document.createElement('strong');
+      score.className = 'reviews-score';
+      score.textContent = data.rating.toFixed(1);
+      const stars = document.createElement('span');
+      stars.className = 'reviews-stars';
+      stars.textContent = '★'.repeat(Math.round(data.rating)) + '☆'.repeat(5 - Math.round(data.rating));
+      const count = document.createElement('span');
+      count.textContent = data.count + (data.count === 1 ? ' отзыв' : data.count < 5 ? ' отзыва' : ' отзывов');
+      summary.append(score, stars, count);
+    } else {
+      summary.textContent = 'Пока нет опубликованных отзывов.';
+    }
+    list.replaceChildren();
+    if (!data.reviews.length) {
+      const empty = document.createElement('p');
+      empty.className = 'section-sub';
+      empty.textContent = 'Здесь появятся отзывы после проверки администрацией.';
+      list.appendChild(empty);
+      return;
+    }
+    data.reviews.forEach(review => {
+      const card = document.createElement('article');
+      card.className = 'review-card';
+      const header = document.createElement('header');
+      const name = document.createElement('h3');
+      name.textContent = review.name;
+      const rating = document.createElement('span');
+      rating.className = 'reviews-stars';
+      rating.setAttribute('aria-label', 'Оценка: ' + review.rating + ' из 5');
+      rating.textContent = '★'.repeat(review.rating) + '☆'.repeat(5 - review.rating);
+      const date = document.createElement('time');
+      date.dateTime = review.createdAt;
+      date.textContent = new Date(review.createdAt).toLocaleDateString('ru-RU');
+      header.append(name, rating, date);
+      const text = document.createElement('p');
+      text.textContent = review.text;
+      card.append(header, text);
+      list.appendChild(card);
+    });
+  } catch (_error) {
+    summary.textContent = 'Отзывы временно недоступны.';
+    list.replaceChildren();
+  }
+}
+function bindReviewControls(){
+  $('review-form').addEventListener('submit', async event => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const submit = form.querySelector('[type="submit"]');
+    const message = $('review-message');
+    submit.disabled = true;
+    message.textContent = 'Отправляем отзыв…';
+    try {
+      const fields = new FormData(form);
+      const result = await api('/api/reviews', {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({phone:fields.get('phone'),rating:Number(fields.get('rating')),text:fields.get('text')})
+      });
+      form.reset();
+      message.textContent = result.message;
+    } catch (error) {
+      message.textContent = error.message;
+    } finally {
+      submit.disabled = false;
+    }
+  });
+}
+function bindSupportControls(){
+  const form = $('support-chat-form');
+  const profile = $('support-profile');
+  const nameInput = form.elements.name;
+  const contactInput = form.elements.contact;
+  const textInput = form.elements.text;
+  const status = $('support-status');
+  const messages = $('support-messages');
+  const expiry = $('support-expiry');
+  let token = localStorage.getItem('tishe-support-token');
+  if (!token) {
+    token = crypto.randomUUID() + crypto.randomUUID();
+    localStorage.setItem('tishe-support-token', token);
+  }
+  nameInput.value = localStorage.getItem('tishe-support-name') || '';
+  contactInput.value = localStorage.getItem('tishe-support-contact') || '';
+  let chat = null;
+  let chatRevision = 0;
+
+  function renderChat(){
+    messages.replaceChildren();
+    if (!chat || !chat.messages.length) {
+      const empty = document.createElement('p');
+      empty.className = 'chat-empty';
+      empty.textContent = 'Напишите нам, и администратор ответит в этом чате.';
+      messages.appendChild(empty);
+      return;
+    }
+    chat.messages.forEach(message => {
+      const bubble = document.createElement('article');
+      bubble.className = 'chat-message ' + (message.sender === 'admin' ? 'admin' : 'customer');
+      const text = document.createElement('p');
+      text.textContent = message.text;
+      const time = document.createElement('time');
+      time.dateTime = message.createdAt;
+      time.textContent = new Date(message.createdAt).toLocaleString('ru-RU', {day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
+      bubble.append(text, time);
+      messages.appendChild(bubble);
+    });
+    messages.scrollTop = messages.scrollHeight;
+    expiry.textContent = 'Удалится ' + new Date(chat.expiresAt).toLocaleString('ru-RU', {day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
+  }
+
+  async function refreshChat(){
+    const revision = chatRevision;
+    try {
+      const loadedChat = await api('/api/support/chats/' + encodeURIComponent(token));
+      if (revision !== chatRevision) return;
+      chat = loadedChat;
+      profile.hidden = true;
+      nameInput.required = false;
+      renderChat();
+    } catch (error) {
+      if (revision !== chatRevision) return;
+      if (error.message.includes('Чат не найден')) {
+        chat = null;
+        profile.hidden = false;
+        nameInput.required = true;
+        renderChat();
+      } else {
+        status.textContent = error.message;
+      }
+    }
+  }
+
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const submit = form.querySelector('[type="submit"]');
+    const text = textInput.value.trim();
+    if (!text) return;
+    chatRevision += 1;
+    submit.disabled = true;
+    status.textContent = 'Отправляем…';
+    try {
+      const name = chat ? (localStorage.getItem('tishe-support-name') || chat.name) : nameInput.value.trim();
+      const contact = chat ? (localStorage.getItem('tishe-support-contact') || '') : contactInput.value.trim();
+      const path = chat
+        ? '/api/support/chats/' + encodeURIComponent(token) + '/messages'
+        : '/api/support/chats';
+      const updatedChat = await api(path, {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify(chat ? {text} : {visitorToken:token,name,contact,text})
+      });
+      chatRevision += 1;
+      chat = updatedChat;
+      localStorage.setItem('tishe-support-name', name);
+      localStorage.setItem('tishe-support-contact', contact);
+      profile.hidden = true;
+      nameInput.required = false;
+      textInput.value = '';
+      status.textContent = '';
+      renderChat();
+    } catch (error) {
+      status.textContent = error.message;
+    } finally {
+      submit.disabled = false;
+    }
+  });
+
+  refreshChat();
+  window.setInterval(() => {
+    if (state.currentPage === 'support') refreshChat();
+  }, 8000);
+}
+async function refreshCatalog(){
+  const data = await api('/api/catalog');
+  if (JSON.stringify(data.families) === JSON.stringify(shop.families)) return false;
+  const previousCartLength = shop.cart.length;
+  shop.families = data.families;
+  if (!shop.families.some(item => item.id === config.familyId)) {
+    config.familyId = shop.families[0] ? shop.families[0].id : '';
+  }
+  if (!shop.families.some(item => item.id === shop.activeFamilyId)) shop.activeFamilyId = null;
+  shop.cart = shop.cart.filter(item => shop.families.some(family => family.id === item.familyId));
+  renderOptions();
+  renderSummary(false);
+  renderCatalog();
+  renderCart();
+  studioState.needsDraw = true;
+  requestAnimationFrame(redrawAll);
+  if (shop.cart.length < previousCartLength) toast('Корзина обновлена: удалённая из каталога модель убрана.', false);
+  $('catalog-sync-status').textContent = '';
+  return true;
+}
+async function loadShop(){
+  try {
+    await refreshCatalog();
+    await api('/api/visits', {method:'POST'});
+  } catch (error) {
+    toast('Не удалось загрузить каталог: ' + error.message, false);
+    $('catalog-sync-status').textContent = 'Не удалось проверить каталог. Повторим автоматически.';
+  }
+}
+let catalogPollRunning = false;
+function startCatalogPolling(){
+  window.setInterval(async () => {
+    if (catalogPollRunning) return;
+    catalogPollRunning = true;
+    try {
+      await refreshCatalog();
+    } catch (error) {
+      $('catalog-sync-status').textContent = 'Не удалось проверить обновления каталога. Повторим автоматически.';
+      console.error('Не удалось обновить каталог:', error);
+    } finally {
+      catalogPollRunning = false;
+    }
+  }, 5000);
+}
+function bindShopControls(){
+  let savedOrderCode='';
+  try{
+    savedOrderCode=localStorage.getItem('tishe-last-order-code')||'';
+  }catch(error){
+    console.warn('Не удалось прочитать сохранённый код заказа:',error);
+  }
+  let activeTrackingCode=savedOrderCode||'';
+  let trackingRequestVersion=0;
+  let inFlightTrackingRequest=null;
+  if(savedOrderCode){
+    const cachedOrder=readCachedTrackingOrder(savedOrderCode);
+    if(cachedOrder)renderTrackedOrder(cachedOrder);
+    else renderTrackingEmpty('Загружаем ваш последний заказ…');
+    refreshOrderStatus(savedOrderCode);
+  }else{
+    renderTrackingEmpty();
+  }
+  function saveLastOrderCode(code){
+    savedOrderCode=code;
+    try{
+      localStorage.setItem('tishe-last-order-code',code);
+    }catch(error){
+      console.warn('Не удалось сохранить код заказа в этом браузере:',error);
+    }
+  }
+  function cacheTrackingOrder(order){
+    try{
+      localStorage.setItem('tishe-last-order-status',JSON.stringify(order));
+    }catch(error){
+      console.warn('Не удалось сохранить статус заказа в этом браузере:',error);
+    }
+  }
+  function renderTrackingEmpty(message){
+    const root=$('tracking-result');
+    root.innerHTML='<div class="tracking-empty">'+
+      '<h3>Заказов пока нет</h3><p>'+escapeHtml(message||'После оформления заказа здесь появятся его состав и статус доставки.')+'</p></div>';
+    delete root.dataset.orderCode;
+    delete root.dataset.orderSnapshot;
+  }
+  $('familyOptions').addEventListener('change', event => {
+    config.familyId = event.target.value;
+    renderOptions();
+    renderSummary(true);
+    studioState.needsDraw = true;
+  });
+  $('openCart').addEventListener('click', () => setCartOpen(true));
+  $('openMyOrder').addEventListener('click', () => {
+    const code=savedOrderCode||activeTrackingCode;
+    go('track');
+    if(code){
+      activeTrackingCode=code;
+      const cachedOrder=readCachedTrackingOrder(code);
+      if(cachedOrder)renderTrackedOrder(cachedOrder);
+      refreshOrderStatus(code);
+    }else{
+      renderTrackingEmpty();
+    }
+  });
+  $('closeCart').addEventListener('click', () => setCartOpen(false));
+  $('cart-backdrop').addEventListener('click', event => {
+    if (event.target === $('cart-backdrop')) setCartOpen(false);
+  });
+  $('checkoutCart').addEventListener('click', () => {
+    if (!shop.families.length) {
+      toast('Оформление станет доступно после добавления модели в каталог.', false);
+      return;
+    }
+    setCartOpen(false);
+    if (!shop.cart.length) {
+      addToCart(config, 1);
+      if (!shop.cart.length) return;
+    }
+    go('contact');
+  });
+  function readCachedTrackingOrder(code){
+    let saved;
+    try{
+      saved=localStorage.getItem('tishe-last-order-status');
+    }catch(error){
+      console.warn('Не удалось прочитать сохранённый статус заказа:',error);
+      return null;
+    }
+    if(!saved)return null;
+    try{
+      const order=JSON.parse(saved);
+      if(order&&order.trackingCode===code&&typeof order.status==='string'&&Array.isArray(order.items))return order;
+    }catch(error){
+      console.warn('Не удалось прочитать сохранённый статус заказа:',error);
+      try{
+        localStorage.removeItem('tishe-last-order-status');
+      }catch(storageError){
+        console.warn('Не удалось очистить повреждённый статус заказа:',storageError);
+      }
+    }
+    return null;
+  }
+  function renderTrackedOrder(order){
+    const root=$('tracking-result');
+    const snapshot=JSON.stringify(order);
+    if(root.dataset.orderSnapshot===snapshot){
+      root.querySelector('.tracking-refresh-error')?.remove();
+      return;
+    }
+    const stages=['new','confirmed','preparing','on_way','delivered'];
+    const stageLabels=['Заявка','Подтверждён','Готовится','В пути','Доставлен'];
+    const stageIndex=stages.indexOf(order.status);
+    const progress=order.status==='cancelled'
+      ?'<div class="order-cancelled">Этот заказ отменён.</div>'
+      :'<div class="order-steps" aria-label="Этапы доставки">'+stageLabels.map((label,index)=>
+        '<div class="order-step'+(index<stageIndex?' done':'')+(index===stageIndex?' current':'')+'">'+
+        '<span>'+label+'</span></div>').join('')+'</div>';
+    const mattressCanvas=item=>{
+      if(!item)return '';
+      return '<div class="order-mattress-visual"><canvas aria-label="3D-модель матраса, '+
+        escapeHtml(item.size)+' см, '+escapeHtml(colors[item.color]?.label||item.color)+' цвет, '+
+        escapeHtml(firmness[item.firmness]?.label||item.firmness)+' жёсткость, высота '+
+        escapeHtml(heights[item.height]?.label||item.height)+'" role="img" data-size="'+escapeHtml(item.size)+
+        '" data-color="'+escapeHtml(item.color)+'" data-height="'+escapeHtml(item.height)+
+        '" data-firmness="'+escapeHtml(item.firmness)+'"></canvas></div>';
+    };
+    const items=order.items.map(item=>{
+      const size=String(item.size||'').replace('x',' × ');
+      const details=[size?size+' см':'',colors[item.color]?.label||item.color,heights[item.height]?.label||item.height,
+        firmness[item.firmness]?.label||item.firmness].filter(Boolean).map(escapeHtml).join(' · ');
+      return '<article class="order-item">'+mattressCanvas(item)+'<div class="order-item-details"><strong>'+
+        escapeHtml(item.familyName||'Матрас')+'</strong><span>'+details+'</span></div></article>';
+    }).join('');
+    const total=typeof order.total==='number'&&Number.isFinite(order.total)?fmt(order.total):'Не сохранена';
+    const updated=order.updatedAt?new Date(order.updatedAt):null;
+    const updatedAt=updated&&!Number.isNaN(updated.getTime())?updated.toLocaleString('ru-RU'):'';
+    const statusDescriptions={
+      new:'Заявка получена - мы сообщим, когда заказ будет подтверждён.',
+      confirmed:'Заказ подтверждён и передан в подготовку.',
+      preparing:'Ваш матрас готовится к отправке.',
+      on_way:'Заказ передан курьеру и уже в пути.',
+      delivered:'Заказ доставлен. Хорошего отдыха!',
+      cancelled:'Информация об отмене заказа.'
+    };
+    root.innerHTML='<article class="order-card"><div class="order-card-head"><div class="order-card-brand">'+
+      mattressCanvas(order.items[0])+'<div><span class="order-eyebrow">ВАШ МАТРАС</span>'+
+      '<strong class="order-card-title">Заказ и доставка</strong></div></div></div>'+
+      '<section class="order-status-block"><h3>'+escapeHtml(orderStatusLabels[order.status]||order.status)+
+      '</h3><p>'+escapeHtml(statusDescriptions[order.status]||'Текущий статус вашего заказа.')+'</p></section>'+
+      progress+'<div class="order-items">'+items+'</div><div class="order-summary"><span class="order-total-label">'+
+      'Итого с подъёмом<small>Стоимость заказа</small></span><strong class="order-total">'+escapeHtml(total)+
+      '</strong></div>'+(updatedAt?'<p class="order-updated">Обновлено: '+escapeHtml(updatedAt)+'</p>':'')+'</article>';
+    root.dataset.orderCode=order.trackingCode;
+    root.dataset.orderSnapshot=snapshot;
+    requestAnimationFrame(drawOrderModels);
+  }
+  async function refreshOrderStatus(code){
+    if(inFlightTrackingRequest?.code===code)return;
+    const root=$('tracking-result');
+    const requestVersion=++trackingRequestVersion;
+    const request={code,version:requestVersion};
+    inFlightTrackingRequest=request;
+    const hasCurrentOrder=root.dataset.orderCode===code;
+    try {
+      const order = await api('/api/orders/' + encodeURIComponent(code));
+      if(requestVersion!==trackingRequestVersion)return;
+      if(!order||order.trackingCode!==code||typeof order.status!=='string'||!Array.isArray(order.items)){
+        throw new Error('Не удалось получить данные этого заказа.');
+      }
+      const cachedOrder=readCachedTrackingOrder(code);
+      if(cachedOrder&&typeof cachedOrder.total==='number'&&Number.isFinite(cachedOrder.total)){
+        order.total=cachedOrder.total;
+      }
+      renderTrackedOrder(order);
+      cacheTrackingOrder(order);
+    } catch (error) {
+      if(requestVersion!==trackingRequestVersion)return;
+      if(hasCurrentOrder){
+        let notice=root.querySelector('.tracking-refresh-error');
+        if(!notice){notice=document.createElement('small');notice.className='tracking-refresh-error';root.appendChild(notice)}
+        notice.textContent='Не удалось обновить статус: '+error.message;
+      }else{
+        renderTrackingEmpty('Не удалось загрузить заказ: '+error.message+'. Повторяем попытку автоматически.');
+      }
+    }finally{
+      if(inFlightTrackingRequest===request)inFlightTrackingRequest=null;
+    }
+  }
+  window.setInterval(() => {
+    if ($('page-track').classList.contains('active') && activeTrackingCode) {
+      refreshOrderStatus(activeTrackingCode);
+    }
+  }, 5000);
+  $('leadForm').addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!shop.families.length) {
+      toast('Пока в каталоге нет доступных моделей.', false);
+      return;
+    }
+    if (!shop.cart.length) addToCart(config, 1);
+    if (!shop.cart.length) return;
+    if (!$('demoConsent').checked) {
+      toast('Подтвердите согласие на обработку данных.', false);
+      return;
+    }
+    const submit = $('leadForm').querySelector('[type="submit"]');
+    submit.disabled = true;
+    try {
+      const result = await api('/api/orders', {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({
+          name:$('leadName').value.trim(), phone:$('leadContact').value.trim(),
+          city:$('leadCity').value.trim(), address:$('leadAddress').value.trim(),
+          floors:Number($('leadFloors').value), movers:$('leadMovers').checked,
+          payment:$('leadPayment').value, note:$('leadMessage').value.trim(),
+          items:shop.cart.map(item=>({
+            familyId:item.familyId,size:item.size,color:item.color,height:item.height,
+            firmness:item.firmness,quantity:item.quantity
+          }))
+        })
+      });
+      const orderedItems=shop.cart.map(item=>{
+        const family=shop.families.find(entry=>entry.id===item.familyId);
+        return {
+          familyName:family?family.name:'Матрас',
+          size:item.size,color:item.color,height:item.height,firmness:item.firmness,quantity:item.quantity
+        };
+      });
+      shop.cart = [];
+      renderCart();
+      activeTrackingCode = result.trackingCode;
+      saveLastOrderCode(result.trackingCode);
+      const initialOrder={
+        trackingCode:result.trackingCode,status:'new',total:result.total,
+        items:orderedItems,updatedAt:new Date().toISOString()
+      };
+      cacheTrackingOrder(initialOrder);
+      renderTrackedOrder(initialOrder);
+      $('leadForm').reset();
+      $('leadFloors').value = '1';
+      toast('Заказ оформлен. Статус можно отслеживать на этой странице.');
+      go('track');
+      refreshOrderStatus(result.trackingCode);
+    } catch (error) {
+      toast('Не удалось оформить заказ: ' + error.message, false);
+    } finally {
+      submit.disabled = false;
+    }
+  });
+}
+
+
+
+
+function init(){
+  if (isAdminPreviewMode) {
+    initAdminPreviewMode();
+    return;
+  }
+  document.body.classList.add('home-page');
+  splitHeroLetters();
+  initParticles();
+  initCounters();
+  initHeroVisibility();
+
+  setTimeout(() => {
+    const intro = $('intro');
+    const flash = $('flash');
+    if(intro){
+      intro.classList.add('fade-out');
+      setTimeout(() => { intro.style.display = 'none'; }, 900);
+    }
+    if(flash){
+      flash.style.opacity = '1';
+      setTimeout(() => { flash.style.opacity = '0'; }, 300);
+    }
+    activateReveal($('page-home'));
+  }, 2200);
+  setTimeout(() => {
+    const intro = $('intro');
+    if(intro && intro.style.display !== 'none'){
+      intro.classList.add('fade-out');
+      intro.style.display = 'none';
+    }
+  }, 4000);
+
+  renderOptions();
+  renderSummary(false);
+  renderCatalog();
+  renderCart();
+  initStudioControls();
+  initNav();
+  bindShopControls();
+  bindReviewControls();
+  bindSupportControls();
+  loadShop();
+  startCatalogPolling();
+  loadReviews();
+  initScrollProgress();
+  initCursorGlow();
+  initFloatIcons();
+  initCardCursor();
+  initMagneticButtons();
+  initTilt();
+  observeReveals();
+
+  $('reset').addEventListener('click', () => {
+    config = Object.assign({}, initial);
+    studioState.yaw = 0.7; studioState.pitch = 0.62; studioState.zoom = 1;
+    studioState.yawVel = 0; studioState.autoRotate = true;
+    renderOptions();
+    renderSummary(true);
+    studioState.needsDraw = true;
+  });
+
+  $('copyConfig').addEventListener('click', () => {
+    copyToClipboard(specs(), $('copyConfig'),
+      '<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H6a3 3 0 0 0-3 3v6.5A2.5 2.5 0 0 0 5.5 15"/></svg> Скопировать комплектацию');
+    toast('Комплектация скопирована');
+  });
+
+  $('closeModal').addEventListener('click', closePrepared);
+  $('modal').addEventListener('click', e => {
+    if(e.target === $('modal')) closePrepared();
+  });
+  window.addEventListener('keydown', e => {
+    if(e.key === 'Escape' && $('modal').classList.contains('active')) closePrepared();
+  });
+  $('modalCopy').addEventListener('click', () => {
+    copyToClipboard($('preparedText').value, $('modalCopy'),
+      '<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H6a3 3 0 0 0-3 3v6.5A2.5 2.5 0 0 0 5.5 15"/></svg> Скопировать');
+  });
+  $('modalDownload').addEventListener('click', () => {
+    const blob = new Blob([$('preparedText').value], {type:'text/plain;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'mattress-request.txt';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1200);
+  });
+
+  let resizeTimer = null;
+  window.addEventListener('resize', () => {
+    if(resizeTimer) clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      studioState.needsDraw = true;
+      redrawAll();
+    }, 140);
+  }, {passive:true});
+
+  requestAnimationFrame(() => {
+    redrawAll();
+    observeReveals();
+  });
+
+  requestAnimationFrame(loop);
+}
+
+function initAdminPreviewMode(){
+  document.body.classList.add('admin-preview-mode');
+  $('admin-preview-root').hidden = false;
+  initStudioControls();
+  window.addEventListener('message', event => {
+    if (event.origin !== location.origin || event.source !== window.parent ||
+        !event.data || event.data.type !== 'admin-mattress-preview') return;
+    const preview = event.data.config;
+    if (!preview || !Object.hasOwn(sizes, preview.size) || !Object.hasOwn(colors, preview.color) ||
+        !Object.hasOwn(heights, preview.height) || !Object.hasOwn(firmness, preview.firmness)) return;
+    config = Object.assign({}, config, preview);
+    $('admin-preview-name').textContent = String(event.data.name || 'Предпросмотр').slice(0, 80);
+    studioState.needsDraw = true;
+    drawStudio();
+  });
+  let lastFrame = 0;
+  function previewLoop(time){
+    if (time - lastFrame >= 1000 / 30) {
+      lastFrame = time;
+      if (!studioState.dragging) studioState.yaw += 0.003;
+      drawStudio();
+    }
+    requestAnimationFrame(previewLoop);
+  }
+  requestAnimationFrame(previewLoop);
+  window.addEventListener('resize', drawStudio, {passive:true});
+}
+
+if(document.readyState === 'loading'){
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}
+</script>
+</body>
+</html>

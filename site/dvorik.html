@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Уютный Дворик - Заказы & Резерв</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js">
+    </script>
+
+    <style>
+        :root {
+            --primary: #8d6e53;
+            --primary-dark: #1c140e;
+            --primary-light: #e8e0cc;
+            --accent: #d4af37; 
+            --accent-glow: rgba(212, 175, 55, 0.25);
+            --bg-body: #fbf9f5; 
+            --glass-bg: rgba(255, 255, 255, 0.82);
+            --glass-border: rgba(141, 110, 83, 0.18);
+            --text-dark: #1c1816;
+            --text-light: #8a7e74;
+            
+            --shadow-sm: 0 4px 25px rgba(58, 42, 31, 0.03);
+            --shadow-md: 0 16px 45px rgba(58, 42, 31, 0.07);
+            --shadow-lg: 0 35px 80px rgba(58, 42, 31, 0.15);
+            
+            --radius-lg: 36px;
+            --radius-md: 24px;
+            --radius-sm: 14px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(212, 175, 55, 0.06) 0px, transparent 60%),
+                radial-gradient(at 100% 100%, rgba(141, 110, 83, 0.06) 0px, transparent 60%);
+            color: var(--text-dark);
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding-bottom: 150px;
+        }
+
+        #intro-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #120a05;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .intro-logo-wrapper {
+            position: relative;
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: scale(0.8);
+        }
+        .intro-img {
+            width: 190px;
+            height: 190px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid var(--accent);
+            box-shadow: 0 0 50px rgba(212, 175, 55, 0.3);
+        }
+        .intro-title {
+            font-family: 'Playfair Display', serif;
+            color: #fff;
+            font-size: 2.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            opacity: 0;
+            transform: translateY(25px);
+        }
+        .intro-subtitle {
+            color: var(--accent);
+            font-size: 0.9rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            font-weight: 700;
+            opacity: 0;
+            transform: translateY(25px);
+        }
+
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { 
+            background: linear-gradient(to bottom, var(--primary-light), var(--primary)); 
+            border-radius: 10px; 
+        }
+
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px) saturate(190%);
+            -webkit-backdrop-filter: blur(25px) saturate(190%);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow-md);
+            border-radius: var(--radius-md);
+        }
+
+        .premium-shine {
+            position: relative;
+            overflow: hidden;
+        }
+        .premium-shine::after {
+            content: '';
+            position: absolute;
+            top: -50%; left: -60%; width: 30%; height: 200%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.4), transparent);
+            transform: rotate(35deg);
+            transition: 0s;
+            pointer-events: none;
+        }
+        .premium-shine:hover::after {
+            left: 130%;
+            transition: 0.95s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        header {
+            position: sticky;
+            top: 0; z-index: 1000;
+            padding: 22px 45px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+            margin-bottom: 35px;
+        }
+        .logo-block { display: flex; align-items: center; gap: 20px; }
+        
+        .logo-image-concrete {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.2);
+            transition: transform 0.5s ease;
+        }
+        .logo-block:hover .logo-image-concrete {
+            transform: rotate(360deg) scale(1.05);
+        }
+
+        .logo-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem; font-weight: 700; line-height: 1.1;
+            color: var(--primary-dark);
+        }
+        .logo-text p { font-size: 0.75rem; color: var(--text-light); letter-spacing: 4px; margin-top: 4px; font-weight: 700; }
+
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .header-address {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            background: rgba(255, 255, 255, 0.6);
+            padding: 8px 16px;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            white-space: nowrap;
+            letter-spacing: 0.3px;
+        }
+
+        .social-btn {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #fff;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--glass-border);
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            cursor: pointer;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+        .social-btn:hover {
+            transform: scale(1.08);
+            border-color: var(--accent);
+            box-shadow: 0 10px 25px rgba(141, 110, 83, 0.15);
+            color: var(--accent);
+        }
+
+        #user-trigger {
+            width: 54px; height: 54px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; background: #fff;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            border: 1px solid var(--glass-border);
+            cursor: pointer;
+        }
+        #user-trigger:hover { 
+            transform: scale(1.08) rotate(15deg);
+            border-color: var(--accent);
+            box-shadow: 0 10px 25px rgba(141, 110, 83, 0.15);
+        }
+
+        #status-ticker {
+            margin: 20px 45px; padding: 22px; display: none;
+            border-left: 5px solid var(--accent); background: #fff;
+            border-radius: var(--radius-sm) var(--radius-md) var(--radius-md) var(--radius-sm);
+        }
+        .status-badge {
+            display: inline-block; padding: 7px 16px; border-radius: 25px;
+            font-size: 0.75rem; font-weight: 800; margin-bottom: 10px;
+            text-transform: uppercase; letter-spacing: 1.5px;
+        }
+        .status-APPROVED { background: #e6f4ea; color: #137333; }
+        .status-DECLINED { background: #fce8e6; color: #c5221f; }
+        .status-PENDING { background: #ffeac5; color: #b06000; }
+
+        .page {
+            display: none; padding: 20px 45px; max-width: 1250px; margin: 0 auto;
+            opacity: 0; transform: translateY(35px);
+        }
+        .page.active { display: block; }
+
+        h2 {
+            font-family: 'Playfair Display', serif; font-size: 2.4rem;
+            font-weight: 700; margin-bottom: 35px; color: var(--primary-dark);
+        }
+        h2::after {
+            content: ''; display: block; width: 65px; height: 3px;
+            background: var(--accent); margin-top: 12px;
+            border-radius: 2px;
+        }
+
+        .hero-card {
+            padding: 90px 45px; text-align: center; margin-bottom: 50px;
+            background: linear-gradient(180deg, rgba(28,24,22,0.4) 0%, rgba(28,24,22,0.7) 100%), url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRBNpW85XVhHkI_5GTDK_a1oIAUkjoMjRMMdfLZN7AsFN1q__AFPllHG7I5&s=10');
+            background-size: cover; background-position: center; color: white;
+            border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);
+        }
+        .hero-card h3 { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 600; margin-bottom: 15px; }
+        .hero-card p { font-size: 1.05rem; opacity: 0.95; letter-spacing: 2px; text-transform: uppercase; color: var(--primary-light); }
+
+        .vk-menu-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-bottom: 55px;
+        }
+        .vk-btn {
+            background: #fff; border-radius: var(--radius-md); padding: 30px 20px;
+            text-align: center; cursor: pointer; transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            border: 1px solid rgba(141, 110, 83, 0.08); box-shadow: var(--shadow-sm);
+        }
+        .vk-btn:hover { 
+            transform: translateY(-8px); box-shadow: var(--shadow-md); border-color: var(--accent);
+        }
+        .vk-btn i { font-size: 2.2rem; color: var(--primary); margin-bottom: 14px; display: block; transition: transform 0.3s ease; }
+        .vk-btn:hover i { transform: scale(1.15); color: var(--accent); }
+        .vk-btn-text { font-size: 0.9rem; font-weight: 700; color: var(--text-dark); letter-spacing: 0.8px; text-transform: uppercase; }
+
+        .category-scroll-container {
+            overflow-x: auto; white-space: nowrap; padding: 5px 5px 25px 5px;
+            margin-bottom: 35px; scroll-behavior: smooth;
+        }
+        .category-tab {
+            display: inline-block; padding: 14px 28px; background: #fff;
+            border: 1px solid var(--glass-border); border-radius: 35px;
+            margin-right: 14px; font-size: 0.9rem; font-weight: 600;
+            color: var(--text-light); cursor: pointer; transition: all 0.3s ease;
+            box-shadow: var(--shadow-sm);
+        }
+        .category-tab.active, .category-tab:hover {
+            background: var(--primary-dark); color: #fff; border-color: var(--primary-dark);
+            box-shadow: 0 8px 20px rgba(28, 20, 14, 0.2);
+        }
+
+        .catalog-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 35px;
+        }
+        .dish-card {
+            background: #fff; border-radius: var(--radius-md); overflow: hidden;
+            border: 1px solid rgba(141, 110, 83, 0.07); box-shadow: var(--shadow-sm);
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1); display: flex; flex-direction: column;
+        }
+        .dish-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-lg); border-color: rgba(212,175,55,0.4); }
+        .dish-img-wrapper { height: 210px; width: 100%; overflow: hidden; position: relative; background: #faf8f5;}
+        .dish-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s ease; }
+        .dish-card:hover .dish-img { transform: scale(1.1); }
+        
+        .dish-info { padding: 26px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .dish-title { font-size: 1.35rem; font-weight: 600; margin-bottom: 10px; font-family: 'Playfair Display', serif; color: var(--primary-dark); }
+        .dish-desc { font-size: 0.9rem; color: var(--text-light); line-height: 1.6; margin-bottom: 22px; min-height: 44px;}
+        .dish-footer { display: flex; justify-content: space-between; align-items: center; }
+        .dish-price { font-size: 1.4rem; font-weight: 700; color: var(--primary-dark); font-family: 'Playfair Display', serif; }
+
+        .btn-prime {
+            padding: 15px 30px; background: linear-gradient(135deg, var(--primary-dark), #261b13);
+            border: 1px solid var(--accent); border-radius: var(--radius-sm); color: white;
+            font-weight: 600; font-size: 0.9rem; letter-spacing: 0.5px; cursor: pointer;
+            transition: all 0.3s; text-transform: uppercase;
+        }
+        .btn-prime:hover { transform: translateY(-3px); box-shadow: 0 12px 25px var(--accent-glow); border-color: #fff; }
+        .dish-footer .btn-prime { width: 48px; height: 48px; padding: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center;}
+
+        .form-group label { font-size: 0.85rem; font-weight: 700; color: var(--primary-dark); text-transform: uppercase; letter-spacing: 0.5px; }
+        .form-control {
+            width: 100%; padding: 18px; border: 1px solid rgba(141, 110, 83, 0.25);
+            background: #faf8f5; border-radius: var(--radius-sm); font-size: 1rem;
+            color: var(--text-dark); margin-top: 10px; outline: none; transition: all 0.3s;
+        }
+        .form-control:focus { border-color: var(--accent); background: #fff; box-shadow: 0 0 0 5px var(--accent-glow); }
+
+        .cart-summary {
+            position: fixed; bottom: 130px; right: 45px; width: 400px; padding: 35px;
+            display: none; z-index: 999; border-radius: var(--radius-md);
+            border: 1px solid rgba(212, 175, 55, 0.3); box-shadow: var(--shadow-lg);
+            background: rgba(255, 255, 255, 0.99);
+        }
+
+        .cart-close-btn {
+            cursor: pointer;
+            font-size: 1.3rem;
+            color: var(--text-light);
+            margin-left: auto;
+            transition: color 0.3s ease, transform 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+        }
+        .cart-close-btn:hover {
+            color: var(--primary-dark);
+            transform: scale(1.15);
+            background: rgba(141, 110, 83, 0.06);
+        }
+
+        .bottom-nav {
+            position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+            width: calc(100% - 40px); max-width: 600px; height: 82px;
+            display: flex; justify-content: space-around; align-items: center;
+            z-index: 1000; border-radius: 26px; padding: 0 16px;
+        }
+        .nav-item {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            color: var(--text-light); cursor: pointer; transition: all 0.3s; width: 75px; height: 68px; border-radius: 18px;
+        }
+        .nav-item.active { color: var(--primary-dark); background: rgba(141, 110, 83, 0.14); font-weight: bold; }
+        .nav-item i { font-size: 1.4rem; margin-bottom: 5px; transition: transform 0.3s ease; }
+        .nav-item:hover i { transform: scale(1.12); }
+        .nav-item span { font-size: 0.65rem; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase; }
+
+        .review-item, .order-panel-item {
+            padding: 26px; margin-bottom: 24px; background: white; border-radius: var(--radius-md);
+            border-left: 5px solid var(--primary); box-shadow: var(--shadow-sm);
+            transition: transform 0.3s ease;
+        }
+        .order-panel-item:hover { transform: scale(1.01); }
+        .review-item h3 { font-family: 'Playfair Display', serif; color: var(--primary-dark); }
+
+        .cart-item-control { display: flex; align-items: center; gap: 10px; }
+        .cart-btn-mini {
+            width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--primary-light);
+            background: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+        .cart-btn-mini:hover { background: var(--primary-dark); color: white; border-color: var(--primary-dark); }
+
+        .premium-alert-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(18, 10, 5, 0.6); backdrop-filter: blur(8px);
+            z-index: 10000; display: flex; align-items: center; justify-content: center;
+            opacity: 0; pointer-events: none; transition: opacity 0.4s ease;
+        }
+        .premium-alert-overlay.active { opacity: 1; pointer-events: auto; }
+        .premium-alert-card {
+            background: #fff; border-radius: var(--radius-md); width: 90%; max-width: 450px;
+            padding: 35px; border: 1px solid var(--accent); box-shadow: var(--shadow-lg);
+            text-align: center; transform: scale(0.85); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .premium-alert-overlay.active .premium-alert-card { transform: scale(1); }
+        .premium-alert-icon {
+            width: 65px; height: 65px; border-radius: 50%; display: inline-flex;
+            align-items: center; justify-content: center; margin-bottom: 20px; font-size: 1.6rem;
+        }
+        .icon-success { background: #e6f4ea; color: #137333; }
+        .icon-info { background: #e8e0cc; color: #8d6e53; }
+        .icon-alert { background: #fce8e6; color: #c5221f; }
+        
+        #status-fullscreen-popup {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 10001; display: flex; align-items: center; justify-content: center;
+            background: rgba(28, 20, 14, 0.85); backdrop-filter: blur(12px);
+            display: none; opacity: 0;
+        }
+        .status-popup-card {
+            background: #fff; border-radius: var(--radius-lg); width: 90%; max-width: 500px;
+            padding: 45px 35px; text-align: center; border: 2px solid var(--accent);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+        }
+
+        .qr-block {
+            text-align: center;
+            padding: 30px;
+            background: #fff;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(141, 110, 83, 0.08);
+            margin-bottom: 30px;
+        }
+        .qr-block img {
+            width: 160px;
+            height: 160px;
+            object-fit: contain;
+            border: 2px solid var(--accent);
+            border-radius: var(--radius-sm);
+            padding: 10px;
+            background: white;
+            transition: transform 0.3s ease;
+        }
+        .qr-block img:hover {
+            transform: scale(1.05);
+        }
+        .qr-block p {
+            margin-top: 15px;
+            font-weight: 600;
+            color: var(--primary-dark);
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        @media (max-width: 768px) {
+            .vk-menu-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+            h2 { font-size: 2rem; }
+            .hero-card h3 { font-size: 2rem; }
+            .cart-summary { width: calc(100% - 32px); left: 16px; bottom: 130px; }
+            header { padding: 18px 20px; }
+            .page { padding: 15px 20px; }
+            body { padding-bottom: 160px; }
+            .header-address {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="premium-alert-overlay" id="premium-alert-container">
+        <div class="premium-alert-card">
+            <div class="premium-alert-icon icon-info" id="p-alert-icon">
+                <i class="fa-solid fa-bell"></i>
+            </div>
+            <h3 id="p-alert-title" style="font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--primary-dark); margin-bottom: 12px;">Уведомление</h3>
+            <p id="p-alert-text" style="color: var(--text-light); font-size: 0.95rem; line-height: 1.6; margin-bottom: 25px;">Сообщение</p>
+            <button class="btn-prime premium-shine" style="width: 100%; padding: 14px;" onclick="closePremiumAlert()">Осознано</button>
+        </div>
+    </div>
+
+    <div id="status-fullscreen-popup">
+        <div class="status-popup-card">
+            <div id="sp-icon-wrapper" style="width: 90px; height: 90px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 3rem; margin-bottom: 25px;">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h2 id="sp-title" style="font-size: 2.2rem; margin-bottom: 15px;">Статус изменен!</h2>
+            <p id="sp-text" style="font-size: 1.1rem; color: var(--text-dark); font-weight: 600; margin-bottom: 15px;"></p>
+            <p id="sp-comment" style="font-size: 0.95rem; color: var(--text-light); font-style: italic; background: #faf8f5; padding: 15px; border-radius: var(--radius-sm); border: 1px dashed var(--glass-border); margin-bottom: 30px;"></p>
+            <button class="btn-prime premium-shine" style="padding: 16px 40px;" onclick="closeStatusPopup()">Принять</button>
+        </div>
+    </div>
+
+    <div id="intro-screen">
+        <div class="intro-logo-wrapper">
+            <img src="dvorik.png" class="intro-img" alt="Уютный Дворик" onerror="this.src='https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=200'">
+        </div>
+        <div class="intro-title">Уютный Дворик</div>
+        <div class="intro-subtitle">Русско-Кавказская кухня</div>
+    </div>
+
+    <header class="glass">
+        <div class="logo-block">
+            <img src="dvorik.png" class="logo-image-concrete" alt="Логотип Уютный Дворик" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=100'">
+            <div class="logo-text">
+                <h1>Уютный Дворик</h1>
+                <p>КАФЕ</p>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="header-address">Екатеринбург, Переулок Садоводов 9</div>
+            <a href="https://vk.ru/kafedvorik12" target="_blank" class="social-btn" title="Мы ВКонтакте">
+                <i class="fa-brands fa-vk"></i>
+            </a>
+            <a href="https://yandex.ru/maps/-/CPgSzZ77" target="_blank" class="social-btn" title="Яндекс Карты">
+                <i class="fa-solid fa-map-location-dot"></i>
+            </a>
+            <div id="user-trigger" onclick="switchPage('profile')" title="Личный кабинет">
+                <i class="fa-regular fa-circle-user" style="font-size: 1.4rem; color: var(--primary);"></i>
+            </div>
+        </div>
+    </header>
+
+    <div id="status-ticker" class="glass">
+        <div id="ticker-badge" class="status-badge"></div>
+        <div id="ticker-text" style="font-size: 1.05rem; font-weight: 700; color: var(--primary-dark);"></div>
+        <div id="ticker-comment" style="font-size: 0.9rem; color: var(--text-light); margin-top: 10px; border-top: 1px solid rgba(141,110,83,0.1); padding-top: 10px; font-style: italic;"></div>
+    </div>
+
+    <section id="main" class="page active">
+        <div class="hero-card premium-shine">
+            <h3>Русско-Кавказская кухня</h3>
+            <p>Традиционные рецепты и modern-кулинарная эстетика</p>
+        </div>
+
+        <div class="vk-menu-grid">
+            <div class="vk-btn premium-shine" onclick="switchPage('promotions')">
+                <i class="fa-solid fa-fire"></i>
+                <div class="vk-btn-text">Акции</div>
+            </div>
+            <div class="vk-btn premium-shine" onclick="switchPage('menu')">
+                <i class="fa-solid fa-utensils"></i>
+                <div class="vk-btn-text">Меню</div>
+            </div>
+            <div class="vk-btn premium-shine" onclick="switchPage('booking')">
+                <i class="fa-solid fa-calendar-check"></i>
+                <div class="vk-btn-text">Бронь</div>
+            </div>
+            <div class="vk-btn premium-shine" onclick="switchPage('reviews')">
+                <i class="fa-solid fa-star"></i>
+                <div class="vk-btn-text">Отзывы</div>
+            </div>
+        </div>
+
+        <h2>Популярные блюда</h2>
+        <div class="catalog-grid" id="featured-menu"></div>
+    </section>
+
+    <section id="menu" class="page">
+        <h2>Наше Меню</h2>
+        
+        <div class="category-scroll-container" id="category-tabs">
+            <div class="category-tab active" onclick="filterMenu('all')">Все блюда</div>
+            <div class="category-tab" onclick="filterMenu('breakfast')">Завтраки</div>
+            <div class="category-tab" onclick="filterMenu('salads')">Салаты и Закуски</div>
+            <div class="category-tab" onclick="filterMenu('soups')">Супы</div>
+            <div class="category-tab" onclick="filterMenu('grill')">Гриль и Шашлыки</div>
+            <div class="category-tab" onclick="filterMenu('mains')">Горячие блюда</div>
+            <div class="category-tab" onclick="filterMenu('kids')">Детское меню</div>
+            <div class="category-tab" onclick="filterMenu('sides')">Гарниры и Соусы</div>
+            <div class="category-tab" onclick="filterMenu('drinks')">Напитки</div>
+            <div class="category-tab" onclick="filterMenu('desserts')">Десерты</div>
+        </div>
+
+        <div class="catalog-grid" id="full-menu"></div>
+    </section>
+
+    <section id="promotions" class="page">
+        <h2>Спецпредложения</h2>
+        <div id="promo-list">
+            <div class="review-item" style="border-left-color: var(--accent);">
+                <h3 style="font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--primary-dark);">Комбо дня</h3>
+                <p style="color: var(--text-light); margin-top: 10px; font-size: 1rem; line-height: 1.6;">Комбо дня всего за 690₽. Грибной суп, узбекский плов, ароматный чай, два свежих хлеба. Приходите насладиться домашней атмосферой и любимыми блюдами!</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="booking" class="page">
+        <div class="glass" style="padding: 40px; background: #fff;">
+            <h2>Бронирование стола</h2>
+            <form id="booking-form" onsubmit="handleBooking(event)">
+                <div class="form-group">
+                    <label>Когда вас ждать?</label>
+                    <input type="datetime-local" id="book-date" class="form-control" required>
+                </div>
+                <div class="form-group" style="margin-top: 25px;">
+                    <label>Сколько гостей?</label>
+                    <input type="number" id="book-guests" class="form-control" min="1" max="20" value="2" required>
+                </div>
+                <div class="form-group" style="margin-top: 25px;">
+                    <label>Особые пожелания</label>
+                    <textarea id="book-comment" class="form-control" rows="3" placeholder="Например: тихий столик у окна..."></textarea>
+                </div>
+                <button type="submit" class="btn-prime premium-shine" style="width: 100%; margin-top: 35px; padding: 18px;">Забронировать столик</button>
+            </form>
+        </div>
+    </section>
+
+    <section id="reviews" class="page">
+        <div class="glass" style="padding: 35px; margin-bottom: 40px; background: #fff;">
+            <h3 style="font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--primary-dark);"> Оставьте отзыв!</h3>
+            <form id="review-form" onsubmit="handleReview(event)" style="margin-top: 22px;">
+                <input type="text" id="rev-name" class="form-control" placeholder="Ваше имя" required>
+                <textarea id="rev-text" class="form-control" rows="3" placeholder="Текст вашего отзыва..." style="margin-top: 14px;" required></textarea>
+                <button type="submit" class="btn-prime premium-shine" style="width: 100%; margin-top: 25px; padding: 16px;">Опубликовать отзыв</button>
+            </form>
+        </div>
+        <div class="qr-block">
+            <img src="qr.png" alt="QR-код для отзывов на 2ГИС" onerror="this.src='https://via.placeholder.com/160x160.png?text=QR'">
+            <p>Наведите камеру, чтобы оставить отзыв на 2ГИС</p>
+            <p style="margin-top:10px; font-size:1.1rem; font-weight:700; color:var(--primary-dark);">+7(922) 186-06-54</p>
+        </div>
+        <div id="reviews-container"></div>
+    </section>
+
+    <section id="profile" class="page">
+        <div id="auth-box" class="glass" style="padding: 45px 35px; text-align: center; background: #fff;">
+            <div style="width: 76px; height: 76px; background: rgba(141,110,83,0.06); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 26px; border: 1px solid var(--glass-border);">
+                <i class="fa-solid fa-lock" style="font-size: 2rem; color: var(--primary);"></i>
+            </div>
+            <h2>Авторизация</h2>
+            <p style="color: var(--text-light); margin-bottom: 28px; font-size: 1rem;">Введите ваш номер телефона для входа в личный кабинет</p>
+            <form onsubmit="handleAuth(event)">
+                <input type="tel" id="auth-phone" class="form-control" placeholder="+7 (___) ___-__-__" style="text-align: center; font-size: 1.15rem; letter-spacing: 0.5px;" required>
+                <button type="submit" class="btn-prime premium-shine" style="width: 100%; margin-top: 30px; padding: 18px;">Войти в личный кабинет</button>
+            </form>
+        </div>
+
+        <div id="profile-box" style="display: none;">
+            <div class="glass" style="padding: 30px; margin-bottom: 40px; display: flex; justify-content: space-between; align-items: center; background: #fff;">
+                <h2 id="profile-phone-lbl" style="margin-bottom: 0; font-size: 1.6rem;">Профиль</h2>
+                <button onclick="logout()" class="btn-prime" style="background: #fce8e6; color: #a51d1d; border-color: #f5c2c2; padding: 12px 24px; font-size: 0.85rem; box-shadow: none;">Выйти</button>
+            </div>
+            <h3 style="font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 25px; color: var(--primary-dark);">История ваших заказов</h3>
+            <div id="user-history" style="margin-top: 15px;"></div>
+        </div>
+    </section>
+
+    <div class="cart-summary glass" id="cart-box">
+        <h3 style="margin-bottom: 22px; font-family: 'Playfair Display', serif; color: var(--primary-dark); font-size: 1.5rem; display: flex; align-items: center; gap: 12px;">
+            <i class="fa-solid fa-basket-shopping" style="color: var(--primary); font-size: 1.3rem;"></i> Корзина
+            <span class="cart-close-btn" onclick="closeCart()" title="Закрыть корзину">
+                <i class="fa-solid fa-times"></i>
+            </span>
+        </h3>
+        <div id="cart-items" style="max-height: 240px; overflow-y: auto; margin-bottom: 22px; padding-right: 5px;"></div>
+        <div style="font-size: 1.4rem; font-weight: 700; border-top: 1px solid rgba(141,110,83,0.12); padding-top: 18px; margin-bottom: 22px; display: flex; justify-content: space-between; color: var(--primary-dark); font-family: 'Playfair Display', serif;">
+            <span>Итого:</span> <span><span id="cart-total-price">0</span> ₽</span>
+        </div>
+        <input type="text" id="order-comment" class="form-control" placeholder="Комментарий к заказу..." style="margin-bottom: 22px;">
+        <button class="btn-prime premium-shine" style="width: 100%; padding: 18px;" onclick="checkoutOrder()">Оформить покупку</button>
+    </div>
+
+    <nav class="bottom-nav glass">
+        <div class="nav-item active" onclick="switchPage('main')" id="nav-main">
+            <i class="fa-solid fa-house"></i>
+            <span>ГЛАВНАЯ</span>
+        </div>
+        <div class="nav-item" onclick="switchPage('menu')" id="nav-menu">
+            <i class="fa-solid fa-utensils"></i>
+            <span>МЕНЮ</span>
+        </div>
+        <div class="nav-item" onclick="handleOrdersNavClick()" id="nav-profile">
+            <i class="fa-solid fa-clock-history"></i>
+            <span>ЗАКАЗЫ</span>
+        </div>
+        <div class="nav-item" onclick="switchPage('reviews')" id="nav-reviews">
+            <i class="fa-solid fa-comment-dots"></i>
+            <span>ОТЗЫВЫ</span>
+        </div>
+    </nav>
+
+    <script>
+        const BACKEND_URL = 'https://uyutnydvorik-production.up.railway.app'; 
+
+         
+        const TELEGRAM_BOT_TOKEN = '8852875400:AAHfQrM2pH5ZRKFNIuGSN4XAX5ev0RRAh4I';
+        const TELEGRAM_CHAT_ID = '8458899587'; 
+        
+        async function sendTelegramNotificationToAll(message) {
+            const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        chat_id: TELEGRAM_CHAT_ID,
+                        text: message,
+                        parse_mode: 'HTML'
+                    })
+                });
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    console.error('Ошибка отправки в Telegram:', errorData.description);
+                } else {
+                    console.log('Уведомление успешно отправлено в Telegram');
+                }
+            } catch (error) {
+                console.error('Не удалось отправить уведомление в Telegram:', error);
+            }
+        }
+
+         
+        const NTFY_TOPIC = 'dvorikadminka';
+        const NTFY_URL = `https://ntfy.sh/${NTFY_TOPIC}`;
+
+        async function sendNtfyNotification(message) {
+            try {
+                const response = await fetch(NTFY_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain' },
+                    body: message
+                });
+                if (!response.ok) {
+                    console.error('Ошибка отправки в ntfy.sh:', response.status);
+                } else {
+                    console.log('Уведомление успешно отправлено в ntfy.sh');
+                }
+            } catch (error) {
+                console.error('Не удалось отправить уведомление в ntfy.sh:', error);
+            }
+        }
+
+        const mockDishes = [
+            { id: 1001, category: "breakfast", title: "Глазунья", desc: "Из двух фермерских яиц", price: 170, img: "https://sun9-63.vkuserphoto.ru/s/v1/ig2/_Ay4nURPTPs61ikDAO7Q6maS_No9Zr-hQ57PDVehZeYdC24pZ4ov6l4IvhKA-RCscoRXFzAzdXTwgHmX6x5cls2R.jpg?quality=95&as=32x41,48x62,72x93,108x139,160x207,240x310,360x465,480x620,540x697,640x827,720x930,991x1280&from=bu&u=TliKXiKjwCn0sK5YUrL4MOSUytm8rvhQAEJwZeVWapQ" },
+            { id: 1002, category: "breakfast", title: "Чыгыртма", desc: "Сочное куриное филе с яйцом, свежей зеленью и томатами (250г)", price: 270, img: "https://sun9-25.vkuserphoto.ru/s/v1/ig2/H7DUtEGUjFFCFFp7XkfpMSKmgi5YFa3qjou1TycQd1zcDFqGDTUyNut_oNCovbOmwtuRcK9fgUlPUGb1aFrbyICB.jpg?quality=95&as=32x43,48x64,72x96,108x144,160x213,240x320,360x480,480x640,540x720,640x854,720x960,1080x1440,1280x1707,1440x1921,1792x2390&from=bu&u=yrHzp-YPFtTrVunT6FehbOMEJfPNlpG1h-1_Bq55WO4&cs=1080x0" },
+            { id: 1003, category: "breakfast", title: "Каша манная", desc: "Каша манная с добавлением сливочного масла (200г)", price: 170, img: "kasha.png" },
+            { id: 1004, category: "breakfast", title: "Сырники Домашние", desc: "Нежные творожные сырники, обжаренные до румяной корочки (2 шт.)", price: 190, img: "https://sun9-78.vkuserphoto.ru/s/v1/ig2/EwQ9tbkbBcFPdLYZtXtp5wvOL7mWJckzlEzvyFEhQT8LzUYBsRBunOztIXnMIJVWGwXycc8nqvV1GQhb6lgPkUDE.jpg?quality=95&as=32x41,48x62,72x93,108x139,160x207,240x310,360x465,480x620,540x697,640x827,720x930,991x1280&from=bu&u=G2SfExz5UeHu-9b2rItRtsBdHD6RMqxs4QfNvw2k1zU" },
+            { id: 1005, category: "breakfast", title: "Блинчики", desc: "Классические золотистые блинчики (2 шт.)", price: 100, img: "https://sun9-62.vkuserphoto.ru/s/v1/ig2/xNg-U_toDDWepwKv1XWWBeeGPUVuiMknlvpOM9QvakRdGCBFkV_5ASZ0GhLbfBLgkpUDOuQFw2-ybjEZCO3uj7DB.jpg?quality=95&as=32x41,48x62,72x93,108x140,160x207,240x311,360x467,480x622,540x700,640x830,720x934,987x1280&from=bu&u=IC8TTIya-xzr87l_j716aLqdoZGyaJ_TCGpsYhdC-cc" },
+            { id: 1013, category: "breakfast", title: "Блинчики с творогом и грушей", desc: "Комбо: нежный творог с изюмом и сладкая груша в карамели (2 шт.)", price: 200, img: "blean.jpg" },
+            { id: 1010, category: "breakfast", title: "Блинчики с говядиной", desc: "Сочная начинка из говядины (2 шт.)", price: 200, img: "blean.jpg" },
+            
+            { id: 3, category: "salads", title: "Цезарь с креветками", desc: "Обжаренные тигровые креветки, пармезан, премиальный соус из анчоусов (200г)", price: 500, img: "https://sun9-75.vkuserphoto.ru/s/v1/ig2/bv6RFwsB7qesg7U1kHF5xfJk9-4mqnxcskZUhTqceZ5jmuIUwctNc_-O8DPVxDUw0aoIv_gBZ_3xbYm57FhUnbcf.jpg?quality=95&as=32x41,48x62,72x93,108x140,160x208,240x311,360x467,480x623,540x700,640x830,720x934,1080x1401,1280x1660,1440x1868,1824x2366&from=bu&u=7SfiUYTkOgkiyHaB7f02CEX9lwTzCD4D_304fsrEYYc&cs=1080x0" },
+            { id: 2001, category: "salads", title: "Салат Греческий", desc: "Свежие томаты, огурцы, нежная фета, маслины, красный лук, оливковое масло (200г)", price: 310, img: "https://sun9-80.vkuserphoto.ru/s/v1/ig2/IOmgzmEe3epOAG8a1lkE1Oo1rOsEcKklQC6vrde2N98OWdHSHCd7tKmHeo_aKfR2IjV482CoCqGKUGlNX-u8tfT6.jpg?quality=95&as=32x41,48x62,72x93,108x140,160x207,240x311,360x467,480x622,540x700,640x830,720x934,987x1280&from=bu&u=qWGfaQZVZQslkqW-mMglW9vCwsg1uQuzAqOxB7s7wLQ" },
+            { id: 2002, category: "salads", title: "Цезарь с курицей", desc: "Хрустящие листья салата, гренки, черри, пармезан, фирменный соус (200г)", price: 450, img: "https://sun9-69.vkuserphoto.ru/s/v1/ig2/MgJQHf5JJ3Z0vKyinnuwy_Pfm4FkZQk8cGadg87qziVNG_8QMIhHpNEyHnRtLKHlvqh89dw5QKp6Nux7-7DWNx9g.jpg?quality=95&as=32x41,48x62,72x93,108x140,160x208,240x311,360x467,480x623,540x700,640x830,720x934,986x1279&from=bu&u=3VVpDqKJDYXJdPOn6kGt5_E4WYS8zzg9MGXm8VYgOtU" },
+            { id: 2003, category: "salads", title: "Салат Шеш-Беш", desc: "Сочная говядина, свежие огурцы, ароматная зелень, лимон, соевый соус (200г)", price: 450, img: "https://sun9-17.vkuserphoto.ru/s/v1/ig2/YjIjVdIe_ZXYNPvkdLFez4aWSTdFEXC5f7hXjI_xmhtP6f2wk4LnwXjl1jOQNLNsDjT2qgiQREcr0gQ7rwPr2yuM.jpg?quality=95&as=32x42,48x62,72x94,108x141,160x208,240x313,360x469,480x625,540x703,640x833,720x938,983x1280&from=bu&u=_Li2qgx1b0XfU9CajH-urG1rqbftBQklHGKKj4oDlJ0" },
+            { id: 2004, category: "salads", title: "Салат Мясной с говядиной", desc: "Отварная говядина, лук, томаты, сыр, легкий заправочный майонез (200г)", price: 450, img: "https://sun9-40.vkuserphoto.ru/s/v1/ig2/hyWSwP_N9CBWe2MzYnym3F2-3P3cGPhcmqpjbCoeu148kxH5hlcHX6KeR5IElNdn1f6OzPnSMIinMg_xMod1QKRX.jpg?quality=95&as=32x41,48x62,72x93,108x140,160x207,240x310,360x465,480x621,540x698,640x827,720x931,990x1280&from=bu&u=4LtaC5vyzT0-FF3BFkzeNO6Gq8oWJ9yrXcn47gPtC3U" },
+            { id: 2005, category: "salads", title: "Салат Деревенский", desc: "Спелые грунтовые томаты, огурцы, репчатый лук, домашняя ароматная зелень (200г)", price: 250, img: "https://sun9-49.vkuserphoto.ru/s/v1/ig2/XynhRdO-V0FoP_ZBZI9tTv0tTcrtL-U8gmv0X7igigA9WCBa9opDoORJSW5qquNDD6gPqHUjZGr6pa8o-y_4M6IV.jpg?quality=95&as=32x41,48x62,72x93,108x140,160x207,240x311,360x466,480x621,540x699,640x828,720x932,989x1280&from=bu&u=jhN2x9IjXueUBu7E6QVUlCgPp5wnhXZr10nrJecCsig" },
+            { id: 2006, category: "salads", title: "Овощное ассорти с сыром", desc: "Ассорти из свежих овощей, украшенное зеленью и кавказским сыром (350г)", price: 500, img: "https://avatars.mds.yandex.net/i?id=ffe63483f7b15be57496ed2cef0729586ceca160-5652956-images-thumbs&n=13" },
+            { id: 2007, category: "salads", title: "Селедочка с картофелем", desc: "Пряная сельдь слабого посола с отварным картофелем и луком (200г)", price: 370, img: "https://avatars.mds.yandex.net/i?id=b7a55bb2aa5dfa282ff6f1c2238bfb84162e9b95-11476564-images-thumbs&n=13" },
+            { id: 2010, category: "salads", title: "Сыр Адыгейский", desc: "Нежный кавказский сыр (100г)", price: 200, img: "https://sun9-13.vkuserphoto.ru/s/v1/ig2/hEyykUk6jab0wjyFkkCUSvy8nmE2RY9PIbimcZuungo2HC8PMFeds65ZfAe-gDJtGko_Jw1jnGAYKOO4ElGCFdYY.jpg?quality=95&as=32x41,48x62,72x93,108x140,160x207,240x311,360x467,480x622,540x700,640x830,720x933,959x1243&from=bu&u=vRgs2DNQabokzppUWrydfFjBRc_G_g1kW2Swzgt1d1g" },
+            { id: 2011, category: "salads", title: "Овощное ассорти с зеленью", desc: "Домашние соленья: огурчики, помидоры, капуста (200г)", price: 350, img: "Sol.png" },
+            
+            { id: 1, category: "soups", title: "Грибной суп", desc: "Свежие шампиньоны, фермерские сливки, хрустящие крутоны (350г)", price: 280, img: "https://sun9-40.vkuserphoto.ru/s/v1/ig2/ewcQFEEUj0Mb3drw8o6mAfr-2l5QgUrbcMagKmBzoxOuDRvyEHwvBK1lpBIXAkBBKyTIBLlZXLVjtSCOTFq7MWbt.jpg?quality=95&as=32x43,48x64,72x96,108x144,160x213,240x320,360x480,480x640,540x720,640x854,720x960,1080x1440,1280x1707,1440x1921,1792x2390&from=bu&u=g-uMthoz9qv9cR302v52CdZKMkSxOw2kAlUdZYNvNws&cs=1080x0" },
+            { id: 3001, category: "soups", title: "Суп Солянка", desc: "(350г)", price: 350, img: "https://sun9-53.vkuserphoto.ru/s/v1/ig2/a0gVQhLsZSwSc7NPyx4A8yWeeBo2X9RnanwzoE-YPoTvjAnq8Obg8sxxomUNvjYblRzSl-kO4gCzN-mqLYVdYXqC.jpg?quality=95&as=32x41,48x62,72x93,108x140,160x208,240x311,360x467,480x623,540x700,640x830,720x934,1080x1401,1280x1660,1440x1868,1824x2366&from=bu&u=fPJgDWmc2z6Z31XPthDqPAjkZfgNMYTig91ybldRpYY&cs=1080x0" },
+            { id: 3002, category: "soups", title: "Кюфта-Бозбаш", desc: "Традиционный наваристый суп с крупной тефтелей из говядины и нутом (350г)", price: 430, img: "https://sun9-9.vkuserphoto.ru/s/v1/ig2/KF_23FmIv-nzzmXn9E6Wdjqu8_jp3PnTGrzAZ0HGfUCNasB9I79l_kyuqRqmbW5xCb6ti6ddQtOGEwZ9hdYNcYA5.jpg?quality=95&as=32x42,48x62,72x93,108x140,160x208,240x312,360x467,480x623,540x701,640x831,720x935,986x1280&from=bu&u=RaKSFHVD-Q0V5IeYtCuqKfliVie_UnDlr3aIYHwufDc" },
+            { id: 3003, category: "soups", title: "Шурпа с говядиной", desc: "Классический суп с крупными кусками говядины и овощами (350г)", price: 350, img: "shurpa.png" },
+            { id: 3004, category: "soups", title: "Борщ с говядиной", desc: "Наваристый мясной борщ по старинному рецепту со сметаной (350г)", price: 350, img: "https://sun9-56.vkuserphoto.ru/s/v1/ig2/NiwNuAhQv_6IA52Cdc0t9-wC-sPUsoxsxUm3YPMtaqj6zB3jc1qCpSwtnalQal8oj1_KitkD--0cPr9dXVfxYRxp.jpg?quality=95&as=32x42,48x62,72x94,108x140,160x208,240x312,360x468,480x624,540x702,640x833,720x937,984x1280&from=bu&u=_hiku4lhvzmGbXG-4Uo5ijAresw3-QYSyDi4bpzwqZQ" },
+            { id: 3005, category: "soups", title: "Пити с бараниной", desc: "Аутентичный кавказский суп из баранины с добавлением гороха нут (400г)", price: 400, img: "https://sun9-83.vkuserphoto.ru/s/v1/ig2/yyFhC7uIreOuUbfKoA4jtctly_ZErlg2gRxRmUGakYyysH18XoXqrmQmBqvTF20M42QGghr_UPVHHAgSZ707w06l.jpg?quality=95&as=32x41,48x62,72x93,108x140,160x208,240x311,360x467,480x623,540x700,640x830,720x934,1080x1401,1280x1660,1440x1868,1824x2366&from=bu&u=qlJacTJd2Z9B4yZbKn2JN_DzV-AnfqGPE37W_pO6IXU&cs=1080x0" },
+            { id: 3006, category: "soups", title: "Буглама из баранины", desc: "Томленая нежная баранина со специями, сладким перцем и томатами (350г)", price: 680, img: "https://avatars.mds.yandex.net/i?id=3f4416a7bca2a858aa79674bee15b102d3da67d4-3481291-images-thumbs&n=13" },
+            { id: 3007, category: "soups", title: "Суп куриный с лапшой", desc: "Домашняя лапша в нежном курином бульоне с добавлением зелени (350г)", price: 270, img: "soop.png" },
+            { id: 3008, category: "soups", title: "Лагман с говядиной", desc: "Наваристый суп-лагман с кусочками говядины и овощами (400г)", price: 350, img: "lagman.png" },
+            
+            { id: 2, category: "grill", title: "Каре ягнёнка", desc: "Сочная кавказская мякоть, маринованный лук (300г)", price: 830, img: "https://sun9-17.vkuserphoto.ru/s/v1/ig2/Z5LDRDhQU3pGvpKWLSwzrkxxTmv62JHchtA6eUDADQO_0lSY7GcnQPPb08n1JWYZyFRO8YPezAxf6sZ_qKAYclUL.jpg?quality=95&as=32x41,48x62,72x93,108x140,160x207,240x311,360x466,480x621,540x699,640x828,720x932,959x1241&from=bu&u=2gzV4VAJmQ4odm3oyR7ySqIZVKCTBqmUpuhn3-6R_Jo" },
+            { id: 4001, category: "grill", title: "Шашлык из курицы", desc: "Нежное филе с соусом и луком (250г)", price: 420, img: "kurica.png" },
+            { id: 4002, category: "grill", title: "Люля-Кебаб", desc: "Традиционный купаж говядины и баранины с соусом (250г)", price: 600, img: "https://sun9-60.userapi.com/s/v1/ig2/ZtcbzitUhicpsixOmQZCkqCY5XZ4sRSqCtT-OS1m4ekyROpKK6nTRa-tDLQorOtnimH1vKFIg08hUdUwf_d-KnBR.jpg?quality=95&as=32x24,48x36,72x54,108x81,160x120,240x180,360x269,480x359,540x404,640x479,720x539,1080x808,1280x958,1440x1078,2394x1792&from=bu&u=U7HxDgq3f7YZM0OZAHywc5vEpLeN9z19iUJM18o41L4&cs=1080x0" },
+            { id: 4003, category: "grill", title: "Шашлык из свинины", desc: "Классическая сочная свиная шея на углях с луком и соусом (250г)", price: 380, img: "https://sun9-53.userapi.com/s/v1/ig2/spv4W2IrpcLU75wHB_9B4hgO9IhAtwYGQHyXRUUFw94PQHZ0-SPCHpeULeaTYNS9cN9M321OaEu03siw2TlKAbIr.jpg?quality=95&as=32x43,48x64,72x96,108x144,160x213,240x320,360x480,480x640,540x720,640x854,720x960,1080x1440,1280x1707,1440x1921,1792x2390&from=bu&u=je11SJC9NualvIXJt3l1xn5A6WcFCaWUgfFuj9xW29A&cs=540x0" },
+            { id: 4004, category: "grill", title: "Форель на углях", desc: "Цельная речная форель, бережно запеченная на решетке (1 шт.)", price: 830, img: "https://sun9-53.userapi.com/s/v1/ig2/aRGzxofKGdKrhuO-t2fhh4YtVP-aCFjOPPSrYA1v1WFDf0AF0IgcgmYCgF1bOcV9aX6MMFQ3zFEMDBfjRSki1YVF.jpg?quality=95&as=32x42,48x62,72x94,108x140,160x208,240x312,360x468,480x624,540x702,640x832,720x936,985x1280&from=bu&u=1b1T9TzBfuJLi6_MzAelBzwfa0WxrVkeC-pU4ljW_dE&cs=540x0" },
+            { id: 4005, category: "grill", title: "Дорадо на углях", desc: "Нежная морская рыба гриль с лимоном и специями (100г)", price: 300, img: "https://shivam.ru/d/dorado_na_uglyah.jpg" },
+            { id: 4006, category: "grill", title: "Баклажаны гриль", desc: "(150г)", price: 220, img: "https://sun9-17.userapi.com/s/v1/ig2/txZ9dgofCJIJa9cTe6-KwUwrNhnGVTYWGQwXW3EWxKPsXhoaVI-Rbu0OEKRRSO0r5SwXK1zPW1j1DW-QAwz0QjNC.jpg?quality=95&as=32x42,48x62,72x94,108x140,160x208,240x312,360x468,480x624,540x702,640x832,720x936,985x1280&from=bu&u=52e2OBvetf0ZkPc7BvbAuFM2KDLaf_GP9n5KGKyNJpo&cs=540x0" },
+            { id: 4007, category: "grill", title: "Лаваш", desc: "Грузинский из тандыра , свежевыпеченный (1 шт.)", price: 130, img: "https://sun9-39.userapi.com/s/v1/ig2/yIuu_fswWUbF-tf-1FszewOu6qT16NygsS7gbxcLQF1TA4YP8TiVkEAR1In5h8uZ-UfJHwcUtwW8r_WEMq009Vm1.jpg?quality=95&as=32x40,48x61,72x91,108x137,160x203,240x304,360x456,480x608,540x684,640x810,720x911,959x1214&from=bu&u=PfRvEZvehRg4h6T6DRUWIDfP0oNxHZq5vKQspssa0Jw&cs=540x0" },
+            { id: 4008, category: "grill", title: "Сибас", desc: "Цельный сибас, запечённый на гриле с травами и лимоном (1 шт.)", price: 450, img: "sibas.png" },
+            { id: 4009, category: "grill", title: "Шашлык из крылышек", desc: "Сочные куриные крылышки на мангале, маринованные в специях (250г)", price: 350, img: "wings.jpg" },
+            { id: 4010, category: "grill", title: "Шашлык из окорочка", desc: "Нежный куриный окорочок, приготовленный на углях (250г)", price: 370, img: "okorok.png" },
+            { id: 4011, category: "grill", title: "Жаренные кабачки на углях", desc: "Сочные кабачки, запечённые на мангале (150г)", price: 220, img: "kabac.png" },
+            { id: 4012, category: "grill", title: "Люля-кебаб из курицы", desc: "Нежный куриный люля на углях (250г)", price: 420, img: "kebab.png" },
+            
+            { id: 5001, category: "mains", title: "Бифштекс с яйцом", desc: "Из сочной рубленой говядины, с жареным яйцом и гарниром из картофеля (350г)", price: 650, img: "YAY.png" },
+            { id: 5002, category: "mains", title: "Котлетки из индейки", desc: "Диетические паровые котлетки с нежным картофельным пюре (150г)", price: 470, img: "ind.jpg" },
+            { id: 5003, category: "mains", title: "Лагман жареный", desc: "Домашняя тянутая лапша с говядиной и пикантными овощами (250г)", price: 400, img: "https://sun9-68.vkuserphoto.ru/s/v1/ig2/qm29h4J8APOUq1CAMnaVsqNGHrtjvJLizfgFPd53UoRgqDTmDI1uuE_6RalmHltfGLCJyVOLV3vlxlgCwmGMPw5r.jpg?quality=95&as=32x41,48x62,72x93,108x140,160x207,240x311,360x467,480x622,540x700,640x830,720x934,987x1280&from=bu&u=g-toPDGnxS1ZysqLH0XwwlSeBoVy8n-BAu8WR8pUsRI" },
+            { id: 5004, category: "mains", title: "Узбекский Плов", desc: "Аутентичный рассыпчатый плов с отборной говядиной и барбарисом (250г)", price: 300, img: "https://sun9-35.vkuserphoto.ru/s/v1/ig2/fEcxvz968kmm4_YCySDJJsLEDUYPnXx94rcHIh1AA5tZzjpGQoGIXTXj2lHJNkSsxhL1gqK5p4ArllDSO8OqdwFL.jpg?quality=95&as=32x41,48x62,72x93,108x140,160x208,240x311,360x467,480x623,540x700,640x830,720x934,986x1279&from=bu&u=j3yfadHRdBUwSsKuMKsc_W-pZYTKC_uJb2WU2uOQetM" },
+            { id: 5005, category: "mains", title: "Долма", desc: "Фарш из нежной говядины, завернутый в молодые виноградные листья (200г)", price: 350, img: "https://sun9-12.vkuserphoto.ru/s/v1/ig2/Y8fJZkRFTdvOQPx6CtTZmxmfM3ulTuZDYkIeGQiD7vGvDFXruaZfvKwOXop-XS7I6_nEPuA_5z7r0wJNnDtPKeOB.jpg?quality=95&as=32x42,48x62,72x93,108x140,160x208,240x312,360x467,480x623,540x701,640x831,720x935,986x1280&from=bu&u=JjbggPk0jJbJP6mQsuL9l5j32_6VquJdNlE0HLyQL5M" },
+            { id: 5006, category: "mains", title: "Манты с говядиной", desc: "Традиционные крупные манты ручной лепки сочной начинкой (250г)", price: 320, img: "manti.jpg" },
+            { id: 5007, category: "mains", title: "Пельмени с говядиной", desc: "Пельмени по домашнему, ручной лепки, 15 шт.", price: 280, img: "https://sun9-81.vkuserphoto.ru/s/v1/ig2/dkAB0J2lYHXyaG8-jsn3nbD2PFywAcTWfufG7jbzQYWdIZC2SThrFKHRu0DvEcPOktzwAerZtF78dqbX0bpoD4xX.jpg?quality=95&as=32x41,48x62,72x93,108x140,160x207,240x311,360x467,480x622,540x700,640x830,720x934,987x1280&from=bu&u=RNcchCwFs82yOnkJQgA8sNAAMWjWlp0rrUSlYaurSoI" },
+            { id: 5011, category: "mains", title: "Пельмени с курицей", desc: "Домашние пельмени ручной лепки с курицей, 15 шт.", price: 280, img: "https://sun9-81.vkuserphoto.ru/s/v1/ig2/dkAB0J2lYHXyaG8-jsn3nbD2PFywAcTWfufG7jbzQYWdIZC2SThrFKHRu0DvEcPOktzwAerZtF78dqbX0bpoD4xX.jpg?quality=95&as=32x41,48x62,72x93,108x140,160x207,240x311,360x467,480x622,540x700,640x830,720x934,987x1280&from=bu&u=RNcchCwFs82yOnkJQgA8sNAAMWjWlp0rrUSlYaurSoI" },
+            { id: 5008, category: "mains", title: "Сосиски варёные", desc: "Сочные варёные сосиски, 2 шт.", price: 240, img: "sos.jpg" },
+            { id: 5009, category: "mains", title: "Куриные котлеты", desc: "Рубленые котлеты из куриного филе (1 шт.)", price: 150, img: "kur.jpg" },
+            { id: 5010, category: "mains", title: "Говяжьи котлеты", desc: "Сочные котлеты из отборной говядины (1 шт.)", price: 150, img: "gav.jpg" },
+            
+            { id: 6001, category: "kids", title: "Супчик Куриный", desc: "Легкий золотистый бульон с забавными фигурными макаронами (200г)", price: 180, img: "https://avatars.mds.yandex.net/i?id=ab09b543111c4b79406f21cf1d5cd26e43a3493c-5438832-images-thumbs&n=13" },
+            { id: 6002, category: "kids", title: "Наггетсы хрустящие", desc: "Нежное филе цыпленка в хрустящей панировке (9 шт)", price: 320, img: "nag.jpg" },
+            { id: 6007, category: "kids", title: "Наггетсы хрустящие", desc: "Нежное филе цыпленка в хрустящей панировке (6 шт)", price: 250, img: "nag.jpg" },
+            { id: 6010, category: "kids", title: "Кольца кальмара (6 шт)", desc: "Хрустящие колечки кальмара в панировке с лёгким соусом", price: 250, img: "kal.jpg" },
+            { id: 6011, category: "kids", title: "Кольца кальмара (9 шт)", desc: "Хрустящие колечки кальмара в панировке с лёгким соусом", price: 350, img: "kal.jpg" },
+            { id: 6003, category: "kids", title: "Сосиски-Осьминожки", desc: "Веселые детские сосиски с воздушным домашним картофельным пюре (200г)", price: 300, img: "https://sun9-11.vkuserphoto.ru/s/v1/ig2/cRJZIuHFsMTq12Li56GpaCU-qJ2-TBoG6zDr7ISD0hJ53peOXPXe-u1fT5Sv7n1rb4hXcfU4XiQhhIqqWTIHTZ25.jpg?quality=95&as=32x41,48x62,72x93,108x140,160x207,240x311,360x467,480x622,540x700,640x830,720x933,958x1242&from=bu&u=RUMRM74bx6aOYrYgkAtH6eqpSl_gdYNxnuaGqjjxBf0" },
+            { id: 6005, category: "kids", title: "Картошка фри", desc: "Порция хрустящего картофеля во фритюре (100г)", price: 130, img: "free.jpg" },
+            { id: 6006, category: "kids", title: "Мини шашлычок из куриного филе", desc: "Три небольших шашлычка из сочного куриного филе на шпажках", price: 220, img: "mini.jpg" },
+            
+            { id: 7001, category: "sides", title: "Картофель по-деревенски", desc: "Ароматные дольки картофеля, запеченные с пряными травами (150г)", price: 150, img: "house.jpg" },
+            { id: 7002, category: "sides", title: "Картофель по-домашнему", desc: "Обжаренный до корочки золотистый картофель с репчатым луком (150г)", price: 180, img: "village.jpg" },
+            { id: 7003, category: "sides", title: "Фирменные соусы", desc: "В ассортименте: Красный/Белый чесночный, Сырный, Наршараб, Сметана (50г)", price: 70, img: "https://avatars.mds.yandex.net/i?id=7e447059e0dd0d89820ea8944484b9d1f8822cdc-5878159-images-thumbs&n=13" },
+            { id: 7004, category: "grill", title: "Гриль кукуруза", desc: "Сочная кукуруза, приготовленная на гриле (1 початок)", price: 220, img: "kukuruza.jpg" },
+            { id: 7012, category: "sides", title: "Брокколи жареная с яйцом", desc: "Хрустящие соцветия брокколи, обжаренные на сковороде с фермерским яйцом (150г)", price: 250, img: "kapusta.jpg" },
+            { id: 7013, category: "sides", title: "Цветная капуста жареная с яйцом", desc: "Нежная цветная капуста, обжаренная на сковороде с яйцом (150г)", price: 250, img: "kapustik.jpg" },
+            { id: 7006, category: "sides", title: "Рис", desc: "Рассыпчатый длиннозерный рис (150г)", price: 120, img: "res.jpg" },
+            { id: 7007, category: "sides", title: "Гречка", desc: "Классическая рассыпчатая гречка (150г)", price: 120, img: "gre.jpg" },
+            { id: 7008, category: "sides", title: "Спагетти", desc: "Отварные спагетти с добавлением оливкового масла (150г)", price: 120, img: "mac.jpg" },
+            { id: 7009, category: "sides", title: "Картофельное пюре", desc: "Нежное пюре на молоке и сливочном масле (150г)", price: 150, img: "pure.jpg" },
+            { id: 7010, category: "grill", title: "Шампиньоны", desc: "Обжаренные шампиньоны с луком и специями (150г)", price: 220, img: "grib.jpg" },
+            
+            { id: 8001, category: "drinks", title: "Чай", desc: "(1л)", price: 200, img: "https://sun9-61.vkuserphoto.ru/s/v1/ig2/L7_PnkgFd4cM5Q0pQNhJGkhy3pYobhzzytFzqZWITAftdL9K1Tv3Fu8F4OEDHlWvolO573XyjoQa61310Mu9ZdST.jpg?quality=95&as=32x43,48x64,72x96,108x144,160x213,240x320,360x480,480x640,540x720,640x854,720x960,1080x1440,1280x1707,1440x1921,1792x2390&from=bu&u=CfzWdSnMw0hs6h0SdlsLICJAlLIu871xJC4bpTsEWu4&cs=1080x0" },
+            { id: 8002, category: "drinks", title: "Чай Облепиховый", desc: "Целебный витаминный горячий напиток на основе ягод облепихи (1л)", price: 450, img: "https://avatars.mds.yandex.net/i?id=7b1476a3ba4da76ef6224b12ec6b19598a1943d5-4011233-images-thumbs&n=13" },
+            { id: 8003, category: "drinks", title: "Сок в ассортименте", desc: "На выбор: Мультифрукт, яблочный, персиковый, благородный гранатовый (1л)", price: 220, img: "https://avatars.mds.yandex.net/i?id=f38bce6abc2b34388467d94d2218c4aad13d3c93-9838181-images-thumbs&n=13" },
+            { id: 8004, category: "drinks", title: "Освежающий Морс", desc: "Традиционный ягодный прохладный морс собственного приготовления (1л)", price: 220, img: "https://avatars.mds.yandex.net/i?id=f956994e5ce54614272ed87802d88be87f850c85-8439682-images-thumbs&n=13" },
+            { id: 8005, category: "drinks", title: "Энергетический напиток", desc: "Red Bull / Adrenaline Rush в ассортименте охлажденный (0.5л)", price: 250, img: "https://avatars.mds.yandex.net/i?id=f14f1f614f77c9a215fd2fb6186ed56f14e179fd-4612093-images-thumbs&n=13" },
+            { id: 8006, category: "drinks", title: "Вода негазированная 0.5", desc: "Чистая питьевая вода без газа, 0.5 л", price: 60, img: "https://images.unsplash.com/photo-1523362628745-0c100150b504?w=400" },
+            { id: 8007, category: "drinks", title: "Пепси 0.33", desc: "Охлажденный напиток Pepsi, 0.33 л", price: 150, img: "https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=400" },
+            { id: 8008, category: "drinks", title: "Кола 0.33", desc: "Классическая Coca-Cola, 0.33 л", price: 150, img: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=400" },
+            { id: 8009, category: "drinks", title: "Лимонад 0.5", desc: "Освежающий лимонад, 0.5 л", price: 150, img: "https://avatars.mds.yandex.net/i?id=6c1716de412eb9c96a742521ceafba73ba292f54-13291437-images-thumbs&n=13" },
+            { id: 8012, category: "drinks", title: "Айран 0.2", desc: "Освежающий кисломолочный напиток, 0.2 л", price: 100, img: "https://avatars.mds.yandex.net/i?id=1f3a162d9ef608cdb2b32c44d4090c02_sr-5334041-images-thumbs&n=13" },
+            { id: 8013, category: "drinks", title: "Айран 1.0", desc: "Освежающий кисломолочный напиток, 1.0 л", price: 500, img: "https://avatars.mds.yandex.net/i?id=4f8d6a39500ee695225c6ceb4159fb42c8359fdf-4008503-images-thumbs&n=13" },
+            
+            { id: 9001, category: "desserts", title: "Пахлава Домашняя", desc: "Настоящая восточная многослойная пахлава с грецким орехом и медом (1 шт)", price: 230, img: "pahlava.jpg" },
+            { id: 9002, category: "desserts", title: "Премиум Торты", desc: "На выбор кусочек свежего торта: Медовик, Прага, нежный Красный Бархат (120г)", price: 250, img: "https://avatars.mds.yandex.net/i?id=0f6cf613176c0e221daeb39cb9eebbc6791ad2ff-5342458-images-thumbs&n=13" },
+            { id: 9004, category: "desserts", title: "Мороженое с шоколадной крошкой", desc: "Сливочное мороженое с хрустящей шоколадной крошкой", price: 150, img: "https://avatars.mds.yandex.net/i?id=c1ed66120edbb70aa8800c6fafa5574d21d1a18d-5658205-images-thumbs&n=13" },
+        ];
+
+        let cart = {};
+        let currentUser = localStorage.getItem('userPhone') || null;
+        let authToken = localStorage.getItem('authToken') || null;
+        let currentMenuCategory = 'all';
+        let lastKnownOrderStatus = localStorage.getItem('lastOrderStatusCache') || null;
+        let statusPollingInterval = null;
+        let reviewsPollingInterval = null;
+
+        function showPremiumAlert(title, message, iconType = 'info') {
+            const container = document.getElementById('premium-alert-container');
+            const iconBlock = document.getElementById('p-alert-icon');
+            const titleBlock = document.getElementById('p-alert-title');
+            const textBlock = document.getElementById('p-alert-text');
+            
+            titleBlock.innerText = title;
+            textBlock.innerText = message;
+            
+            iconBlock.className = 'premium-alert-icon';
+            if (iconType === 'success') {
+                iconBlock.classList.add('icon-success');
+                iconBlock.innerHTML = '<i class="fa-solid fa-circle-check"></i>';
+            } else if (iconType === 'alert') {
+                iconBlock.classList.add('icon-alert');
+                iconBlock.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i>';
+            } else {
+                iconBlock.classList.add('icon-info');
+                iconBlock.innerHTML = '<i class="fa-solid fa-bell"></i>';
+            }
+            
+            container.classList.add('active');
+            gsap.fromTo(".premium-alert-card", { scale: 0.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.5)" });
+        }
+
+        function closePremiumAlert() {
+            const container = document.getElementById('premium-alert-container');
+            gsap.to(".premium-alert-card", { scale: 0.8, opacity: 0, duration: 0.25, onComplete: () => {
+                container.classList.remove('active');
+            }});
+        }
+
+        function showStatusFullscreenPopup(status, comment) {
+            const popup = document.getElementById('status-fullscreen-popup');
+            const iconWrapper = document.getElementById('sp-icon-wrapper');
+            const title = document.getElementById('sp-title');
+            const text = document.getElementById('sp-text');
+            const commentBlock = document.getElementById('sp-comment');
+
+            commentBlock.innerText = comment ? `Сообщение от шефа: "${comment}"` : "Ваш заказ в надёжных руках кулинаров.";
+
+            if(status === 'APPROVED') {
+                iconWrapper.className = 'icon-success';
+                iconWrapper.innerHTML = '<i class="fa-solid fa-circle-check"></i>';
+                title.innerText = 'Заказ принят!';
+                title.style.color = '#137333';
+                text.innerText = 'Кухня «Уютного Дворика» уже приступила к приготовлению вашего шедевра!';
+            } else if (status === 'DECLINED') {
+                iconWrapper.className = 'icon-alert';
+                iconWrapper.innerHTML = '<i class="fa-solid fa-circle-xmark"></i>';
+                title.innerText = 'Заказ отклонён';
+                title.style.color = '#c5221f';
+                text.innerText = 'К сожалению, ресторан не может выполнить этот заказ в данный момент.';
+            } else {
+                iconWrapper.className = 'icon-info';
+                iconWrapper.innerHTML = '<i class="fa-solid fa-hourglass-half"></i>';
+                title.innerText = 'Рассмотрение заказа';
+                title.style.color = '#b06000';
+                text.innerText = 'Менеджер верифицирует параметры вашего премиального отправления.';
+            }
+
+            popup.style.display = 'flex';
+            gsap.fromTo(popup, { opacity: 0 }, { opacity: 1, duration: 0.3 });
+            gsap.fromTo(".status-popup-card", { scale: 0.7, y: 50 }, { scale: 1, y: 0, duration: 0.5, ease: "power4.out" });
+        }
+
+        function closeStatusPopup() {
+            const popup = document.getElementById('status-fullscreen-popup');
+            gsap.to(".status-popup-card", { scale: 0.8, opacity: 0, duration: 0.3 });
+            gsap.to(popup, { opacity: 0, duration: 0.3, onComplete: () => {
+                popup.style.display = 'none';
+            }});
+        }
+
+        function handleOrdersNavClick() {
+            switchPage('profile');
+        }
+
+        function startReviewsPolling() {
+            if (reviewsPollingInterval) clearInterval(reviewsPollingInterval);
+            reviewsPollingInterval = setInterval(renderReviews, 1000);
+            renderReviews();
+        }
+
+        function stopReviewsPolling() {
+            if (reviewsPollingInterval) {
+                clearInterval(reviewsPollingInterval);
+                reviewsPollingInterval = null;
+            }
+        }
+
+        function switchPage(pageId) {
+            const allPages = document.querySelectorAll('.page');
+            const targetPage = document.getElementById(pageId);
+            
+            if (targetPage.classList.contains('active')) return;
+
+            if (document.getElementById('reviews').classList.contains('active')) {
+                stopReviewsPolling();
+            }
+
+            gsap.to(".page.active", {
+                opacity: 0, y: -25, duration: 0.3, ease: "power2.in",
+                onComplete: () => {
+                    allPages.forEach(p => p.classList.remove('active'));
+                    targetPage.classList.add('active');
+                    
+                    gsap.fromTo(targetPage, 
+                        { opacity: 0, y: 30 }, 
+                        { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }
+                    );
+
+                    if (pageId === 'reviews') {
+                        startReviewsPolling();
+                    }
+                }
+            });
+
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            
+            let navTargetId = 'nav-' + pageId;
+            if(pageId === 'profile') navTargetId = 'nav-profile'; 
+            const targetNav = document.getElementById(navTargetId);
+            if(targetNav) targetNav.classList.add('active');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if(pageId === 'profile') renderProfile();
+            if(pageId === 'menu') filterMenu('all');
+        }
+
+        function logout() {
+            if (statusPollingInterval) {
+                clearInterval(statusPollingInterval);
+                statusPollingInterval = null;
+            }
+            stopReviewsPolling();
+            localStorage.clear();
+            location.reload();
+        }
+
+        function startStatusPolling() {
+            if (statusPollingInterval) {
+                clearInterval(statusPollingInterval);
+            }
+            statusPollingInterval = setInterval(checkGlobalStatus, 2000);
+            checkGlobalStatus();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const tl = gsap.timeline({
+                onComplete: () => {
+                    gsap.to("#intro-screen", {
+                        clipPath: "circle(0% at 50% 50%)", duration: 0.9, ease: "power4.inOut",
+                        onComplete: () => {
+                            document.getElementById('intro-screen').style.display = 'none';
+                            gsap.from("header", { y: -90, opacity: 0, duration: 0.7, ease: "power3.out" });
+                            gsap.from(".bottom-nav", { y: 90, opacity: 0, duration: 0.7, ease: "power3.out" });
+                            gsap.to(".page.active", { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" });
+                        }
+                    });
+                }
+            });
+
+            tl.to(".intro-logo-wrapper", { opacity: 1, scale: 1, duration: 0.8, ease: "back.out(1.6)" })
+              .to(".intro-title", { opacity: 1, translateY: 0, duration: 0.6 }, "-=0.3")
+              .to(".intro-subtitle", { opacity: 1, translateY: 0, duration: 0.6 }, "-=0.4")
+              .to({}, { duration: 0.8 }); 
+
+            renderFeaturedMenu();
+            if(currentUser) {
+                startStatusPolling();
+            }
+            if(document.getElementById('reviews').classList.contains('active')) {
+                startReviewsPolling();
+            }
+        });
+
+        function renderFeaturedMenu() {
+            const featuredContainer = document.getElementById('featured-menu');
+            if(!featuredContainer) return;
+            const featuredItems = mockDishes.filter(d => [1, 2, 3].includes(d.id));
+            featuredContainer.innerHTML = generateMenuHtml(featuredItems);
+        }
+
+        function filterMenu(category) {
+            currentMenuCategory = category;
+            const tabs = document.querySelectorAll('.category-tab');
+            
+            tabs.forEach(tab => {
+                if(tab.getAttribute('onclick').includes(`'${category}'`)) {
+                    tab.classList.add('active');
+                } else {
+                    tab.classList.remove('active');
+                }
+            });
+
+            const fullContainer = document.getElementById('full-menu');
+            if(!fullContainer) return;
+
+            const filtered = category === 'all' ? mockDishes : mockDishes.filter(d => d.category === category);
+            
+            gsap.to(fullContainer, {
+                opacity: 0, y: 20, duration: 0.2, ease: "power2.in",
+                onComplete: () => {
+                    fullContainer.innerHTML = generateMenuHtml(filtered);
+                    gsap.fromTo(fullContainer.querySelectorAll('.dish-card'), 
+                        { y: 35, opacity: 0 },
+                        { y: 0, opacity: 1, duration: 0.5, stagger: 0.05, ease: "power3.out" }
+                    );
+                    gsap.to(fullContainer, { opacity: 1, y: 0, duration: 0.2 });
+                }
+            });
+        }
+
+        function generateMenuHtml(itemsList) {
+            let html = '';
+            itemsList.forEach(dish => {
+                let priceDisplay = (dish.price === 0) ? '???' : dish.price + ' ₽';
+                html += `
+                    <div class="dish-card">
+                        <div class="dish-img-wrapper">
+                            <img src="${dish.img}" class="dish-img" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500'">
+                        </div>
+                        <div class="dish-info">
+                            <div>
+                                <div class="dish-title">${dish.title}</div>
+                                <div class="dish-desc">${dish.desc}</div>
+                            </div>
+                            <div class="dish-footer">
+                                <span class="dish-price">${priceDisplay}</span>
+                                <button class="btn-prime" onclick="addToCart(${dish.id}, event)">
+                                    <i class="fa-solid fa-plus" style="font-size: 0.9rem;"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            return html;
+        }
+
+        function addToCart(id, event) {
+            cart[id] = (cart[id] || 0) + 1;
+            updateCartUI();
+            if(event && event.currentTarget) {
+                gsap.to(event.currentTarget, { scale: 1.25, rotation: 90, duration: 0.15, yoyo: true, repeat: 1 });
+            }
+        }
+
+        function changeCartQuantity(id, delta) {
+            if (cart[id]) {
+                cart[id] += delta;
+                if (cart[id] <= 0) delete cart[id];
+                updateCartUI();
+            }
+        }
+
+        function closeCart() {
+            const cartBox = document.getElementById('cart-box');
+            gsap.to(cartBox, { y: 40, opacity: 0, duration: 0.3, onComplete: () => {
+                cartBox.style.display = 'none';
+            }});
+        }
+
+        function updateCartUI() {
+            const cartBox = document.getElementById('cart-box');
+            const itemsContainer = document.getElementById('cart-items');
+            const totalLabel = document.getElementById('cart-total-price');
+            
+            if(!cartBox || !itemsContainer || !totalLabel) return;
+
+            let total = 0;
+            let html = '';
+            
+            Object.keys(cart).forEach(id => {
+                const count = cart[id];
+                const dish = mockDishes.find(d => d.id == id);
+                if(dish && count > 0) {
+                    let itemTotalDisplay = (dish.price === 0) ? '???' : (dish.price * count) + ' ₽';
+                    total += dish.price * count;
+                    html += `
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; background: rgba(141,110,83,0.05); padding: 14px; border-radius: var(--radius-sm); border: 1px solid rgba(141,110,83,0.08);">
+                            <div style="flex:1; display:flex; flex-direction:column; gap:3px;">
+                                <span style="font-size:0.9rem; font-weight:600; color:var(--text-dark);">${dish.title}</span>
+                                <span style="font-weight:700; font-size:0.9rem; color:var(--primary-dark);">${itemTotalDisplay}</span>
+                            </div>
+                            <div class="cart-item-control">
+                                <button class="cart-btn-mini" onclick="changeCartQuantity(${dish.id}, -1)">-</button>
+                                <span style="font-weight:700; font-size:0.9rem; color:var(--primary); width:24px; text-align:center;">${count}</span>
+                                <button class="cart-btn-mini" onclick="changeCartQuantity(${dish.id}, 1)">+</button>
+                            </div>
+                        </div>`;
+                }
+            });
+
+            if(total > 0 || Object.keys(cart).length > 0) {
+                if(cartBox.style.display !== 'block') {
+                    cartBox.style.display = 'block';
+                    gsap.fromTo(cartBox, { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" });
+                }
+                itemsContainer.innerHTML = html;
+                totalLabel.innerText = total;
+            } else {
+                gsap.to(cartBox, { y: 40, opacity: 0, duration: 0.3, onComplete: () => cartBox.style.display = 'none' });
+            }
+        }
+
+        function getFallbackData(actionType, payload = {}) {
+            console.warn(`[Fallback Engine]: Активирован резервный сценарий для ${actionType}`);
+            if (actionType === 'login') {
+                return { token: "mock_jwt_token_premium_" + Date.now(), phone: payload.phone || "+7 (999) 999-99-99" };
+            }
+            if (actionType === 'get_orders') {
+                return [
+                    { id: 101, details: "Шашлык из баранины x1, Цезарь с креветками x1", total: "1170₽", status: "APPROVED", client_comment: "Пожалуйста, погорячее", admin_comment: "Уже упаковываем в термобокс!" },
+                    { id: 102, details: "Грибной крем-суп x2", total: "700₽", status: "PENDING", client_comment: "" }
+                ];
+            }
+            if (actionType === 'get_reviews') {
+                return [
+                    { name: "Александр", text: "Шашлык просто тает во рту! Доставка прибыла на 15 минут раньше, упаковка премиальная." },
+                    { name: "Елена", text: "Прекрасный ужин! Очень вкусно и аутентично. Спасибо!" }
+                ];
+            }
+            return { status: "success" };
+        }
+
+        async function handleAuth(event) {
+            event.preventDefault();
+            const phone = document.getElementById('auth-phone').value;
+            let data;
+            try {
+                if(!BACKEND_URL) throw new Error("Empty backend URL");
+                const res = await fetch(`${BACKEND_URL}/api/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ phone })
+                });
+                data = await res.json();
+            } catch(e) {
+                data = getFallbackData('login', { phone });
+            }
+
+            if(data && data.token) {
+                currentUser = data.phone;
+                authToken = data.token;
+                localStorage.setItem('userPhone', data.phone);
+                localStorage.setItem('authToken', data.token);
+
+                showPremiumAlert("Успешный вход", "Добро пожаловать в закрытый клуб привилегий Уютного Дворика!", "success");
+
+                renderProfile();
+                startStatusPolling();
+                
+                gsap.to("#auth-box", { scale: 0.9, opacity: 0, duration: 0.3, onComplete: () => {
+                    document.getElementById('auth-box').style.display = 'none';
+                }});
+            }
+        }
+
+        async function checkoutOrder() {
+            if(!currentUser) { 
+                showPremiumAlert("Требуется вход", "Пожалуйста, авторизуйтесь для оформления премиум-доставки.", "info");
+                switchPage('profile'); 
+                return; 
+            }
+            let summary = []; let total = 0;
+            Object.keys(cart).forEach(id => {
+                const dish = mockDishes.find(d => d.id == id);
+                if(dish) {
+                    summary.push(`${dish.title} x${cart[id]}`);
+                    total += dish.price * cart[id];
+                }
+            });
+            const comment = document.getElementById('order-comment').value;
+            try {
+                if(!BACKEND_URL) throw new Error("Empty backend URL");
+                await fetch(`${BACKEND_URL}/api/orders`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${authToken}` },
+                    body: JSON.stringify({
+                        type: 'ORDER', phone: currentUser,
+                        details: summary.join(', '), total: total + '₽',
+                        comment: comment
+                    })
+                });
+            } catch(e) {
+                console.log('Заказ сохранен локально (Резервный режим)');
+            }
+            
+            const notificationMessage = `Новый заказ!\nКлиент: ${currentUser}\nСостав: ${summary.join(', ')}\nСумма: ${total}₽\nКомментарий: ${comment || 'нет'}\nАдмин-панель: https://uyutnydvorik-production.up.railway.app/admin.html`;
+            sendTelegramNotificationToAll(notificationMessage);
+            sendNtfyNotification(notificationMessage);  
+
+            showPremiumAlert("Заказ отправлен", "Ваша заявка на покупку успешно зарегистрирована!", "success");
+            cart = {}; updateCartUI(); switchPage('profile');
+        }
+
+        async function handleBooking(event) {
+            event.preventDefault();
+            if(!currentUser) { 
+                showPremiumAlert("Авторизация", "Войдите в личный кабинет для бронирования столов.", "info");
+                switchPage('profile'); 
+                return; 
+            }
+            const date = document.getElementById('book-date').value;
+            const guests = document.getElementById('book-guests').value;
+            const comment = document.getElementById('book-comment').value;
+            try {
+                if(!BACKEND_URL) throw new Error("Empty backend URL");
+                await fetch(`${BACKEND_URL}/api/orders`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${authToken}` },
+                    body: JSON.stringify({
+                        type: 'BOOKING', phone: currentUser,
+                        details: `Дата: ${date}, Гостей: ${guests}`,
+                        total: '—', comment: comment
+                    })
+                });
+            } catch(e) {
+                console.log('Бронь проведена через резервный шлюз');
+            }
+            
+            const notificationMessage = `Новое бронирование!\nКлиент: ${currentUser}\nДата: ${date}\nГостей: ${guests}\nПожелания: ${comment || 'нет'}\nАдмин-панель: https://uyutnydvorik-production.up.railway.app/admin.html`;
+            sendTelegramNotificationToAll(notificationMessage);
+            sendNtfyNotification(notificationMessage);  
+
+            showPremiumAlert("Стол забронирован", "Менеджер ресторана свяжется с вами для подтверждения параметров брони.", "success");
+            switchPage('profile');
+        }
+
+        async function handleReview(event) {
+            event.preventDefault();
+            const name = document.getElementById('rev-name').value;
+            const text = document.getElementById('rev-text').value;
+            try {
+                if(!BACKEND_URL) throw new Error("Empty backend URL");
+                await fetch(`${BACKEND_URL}/api/reviews`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, text })
+                });
+            } catch(e) {
+                console.log('Отзыв опубликован локально');
+            }
+            
+            showPremiumAlert("Благодарим вас", "Ваш отзыв успешно опубликован в нашей системе.", "success");
+            document.getElementById('review-form').reset();
+            renderReviews();
+        }
+
+        async function renderProfile() {
+            if(!currentUser) {
+                document.getElementById('auth-box').style.display = 'block';
+                document.getElementById('profile-box').style.display = 'none';
+                return;
+            }
+            document.getElementById('auth-box').style.display = 'none';
+            const profileBox = document.getElementById('profile-box');
+            profileBox.style.display = 'block';
+            document.getElementById('profile-phone-lbl').innerText = `Кабинет: ${currentUser}`;
+            
+            const historyContainer = document.getElementById('user-history');
+            let orders = [];
+            try {
+                if(!BACKEND_URL) throw new Error("Empty backend URL");
+                const res = await fetch(`${BACKEND_URL}/api/orders/my/${encodeURIComponent(currentUser)}`, {
+                    headers: { Authorization: `Bearer ${authToken}` }
+                });
+                orders = await res.json();
+            } catch(e) {
+                orders = getFallbackData('get_orders');
+            }
+
+            if(orders.length === 0) {
+                historyContainer.innerHTML = `<p style="color:var(--text-light); font-style:italic; font-size:0.95rem; text-align:center; padding: 20px;">У вас пока нет активных заказов.</p>`;
+                return;
+            }
+
+            let html = '';
+            orders.forEach(o => {
+                let statusText = "Рассматривается";
+                if (o.status === "APPROVED") statusText = "Принят";
+                else if (o.status === "DECLINED") statusText = "Отклонён";
+
+                html += `
+                    <div class="order-panel-item">
+                        <div style="display:flex; justify-content:space-between; margin-bottom:12px; font-weight:700;">
+                            <span style="font-family:'Playfair Display', serif; color:var(--primary-dark);">Заказ #${o.id}</span>
+                            <span style="color:var(--accent);">${o.total}</span>
+                        </div>
+                        <div class="status-badge status-${o.status}">
+                            ${statusText}
+                        </div>
+                        <p style="margin-top:12px; font-size:0.95rem; color:var(--text-dark); line-height:1.5;">
+                            ${o.details}
+                        </p>
+                        ${o.admin_comment ? `
+                            <div style="margin-top:12px; color:var(--primary); font-size:0.88rem; background:rgba(141,110,83,0.04); padding:10px 14px; border-radius:var(--radius-sm); border-left:2px solid var(--accent);">
+                                <strong>Менеджер:</strong> ${o.admin_comment}
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            });
+            historyContainer.innerHTML = html;
+        }
+
+        async function renderReviews() {
+            const container = document.getElementById('reviews-container');
+            if(!container) return;
+            let reviews = [];
+            try {
+                if(!BACKEND_URL) throw new Error("Empty backend URL");
+                const res = await fetch(`${BACKEND_URL}/api/reviews`);
+                reviews = await res.json();
+            } catch(e) {
+                reviews = getFallbackData('get_reviews');
+            }
+
+            let html = '';
+            reviews.forEach(r => {
+                html += `
+                    <div class="review-item">
+                        <h3 style="font-size:1.2rem; margin-bottom:6px;">${r.name}</h3>
+                        <p style="color:var(--text-dark); font-size:0.95rem; line-height:1.6;">${r.text}</p>
+                    </div>`;
+            });
+            container.innerHTML = html;
+        }
+
+        async function checkGlobalStatus() {
+            if(!currentUser) return;
+
+            const ticker = document.getElementById('status-ticker');
+            const badge = document.getElementById('ticker-badge');
+            const text = document.getElementById('ticker-text');
+            const comment = document.getElementById('ticker-comment');
+
+            try {
+                if(!BACKEND_URL) throw new Error("Empty backend URL");
+
+                const res = await fetch(`${BACKEND_URL}/api/status?phone=${currentUser}`);
+                const statusData = await res.json();
+
+                if(statusData && statusData.active) {
+                    ticker.style.display = 'block';
+
+                    if(statusData.status === 'APPROVED') {
+                        badge.innerText = 'Заказ принят';
+                        badge.className = 'status-badge status-APPROVED';
+                    } else if(statusData.status === 'DECLINED') {
+                        badge.innerText = 'Заказ отклонён';
+                        badge.className = 'status-badge status-DECLINED';
+                    } else {
+                        badge.innerText = 'Заказ рассматривается';
+                        badge.className = 'status-badge status-PENDING';
+                    }
+
+                    text.innerText = `Текущий статус вашего отправления: ${statusData.status}`;
+                    comment.innerText = statusData.comment || '';
+
+                    if(lastKnownOrderStatus !== statusData.status) {
+                        showStatusFullscreenPopup(statusData.status, statusData.comment);
+                        lastKnownOrderStatus = statusData.status;
+                        localStorage.setItem('lastOrderStatusCache', statusData.status);
+                    }
+                } else {
+                    ticker.style.display = 'none';
+                    lastKnownOrderStatus = null;
+                    localStorage.removeItem('lastOrderStatusCache');
+                }
+
+                if(document.getElementById('profile').classList.contains('active')) {
+                    await renderProfile();
+                }
+            } catch(e) {
+                ticker.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
